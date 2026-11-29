@@ -1,4 +1,6 @@
 data,albufeira,volume_hm3,volume_pct,capacidade_hm3
+2026-11-24,beliche,30.92,64.17,48.18
+2026-11-25,beliche,30.92,64.17,48.18
 2026-11-26,alto_lindoso,236.03,60.52,390.01
 2026-11-26,touvedo,13.04,84.13,15.50
 2026-11-26,alto_rabagao,228.33,40.15,568.68
@@ -32,6 +34,7 @@ data,albufeira,volume_hm3,volume_pct,capacidade_hm3
 2026-11-26,belver,15.87,77.04,20.60
 2026-11-26,alqueva,3322.89,80.07,4149.99
 2026-11-26,pedrogao,84.01,79.26,106.00
+2026-11-26,beliche,30.92,64.17,48.18
 2026-11-27,alto_lindoso,232.33,59.57,390.01
 2026-11-27,touvedo,13.18,85.03,15.50
 2026-11-27,alto_rabagao,228.61,40.20,568.68
@@ -62,6 +65,7 @@ data,albufeira,volume_hm3,volume_pct,capacidade_hm3
 2026-11-27,belver,17.27,83.83,20.60
 2026-11-27,alqueva,3308.78,79.73,4149.99
 2026-11-27,pedrogao,97.36,91.85,106.00
+2026-11-27,beliche,30.90,64.13,48.18
 2026-11-28,alto_lindoso,230.69,59.15,390.01
 2026-11-28,touvedo,11.63,75.03,15.50
 2026-11-28,alto_rabagao,229.12,40.29,568.68
@@ -95,3 +99,4 @@ data,albufeira,volume_hm3,volume_pct,capacidade_hm3
 2026-11-28,belver,19.62,95.24,20.60
 2026-11-28,alqueva,3312.52,79.82,4149.99
 2026-11-28,pedrogao,95.50,90.10,106.00
+2026-11-28,beliche,30.88,64.08,48.18
