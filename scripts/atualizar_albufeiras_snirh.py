@@ -28,8 +28,12 @@ Corre uma vez por dia (10:50), com 3 s entre pedidos: a 26/11/2026, com duas cor
 USO
 ---
   python atualizar_albufeiras_snirh.py              # últimos 30 dias de cada albufeira (revisões incluídas)
+  python atualizar_albufeiras_snirh.py --desde AAAA-MM-DD   # desde esse dia (mesmos 86 pedidos, janelas maiores)
   python atualizar_albufeiras_snirh.py --backfill   # tudo desde 2001
   Uma albufeira acrescentada à lista (sem valores no ficheiro) é recolhida desde 2001 mesmo sem --backfill.
+  Depois de uma paragem (o PC desligado, o SNIRH sem responder), a janela recua sozinha: começa 30 dias antes do
+  último dia do ficheiro, para apanhar os dias em falta e as revisões que chegaram entretanto (até 400 dias; para
+  mais, --backfill). O número de pedidos é o mesmo; só cada pedido traz mais dias.
 
 SAÍDA
 -----
@@ -83,6 +87,7 @@ URL_CSV = ("https://snirh.apambiente.pt/snirh/_dadosbase/site/paraCSV/dados_csv.
 PAR_VOLUME_DIARIO = "354895398"   # Volume armazenado na última hora (dam3)
 INICIO_BACKFILL = date(2001, 1, 1)   # antes de 2001 o SNIRH só tem um valor por mês
 DIAS_INCREMENTAL = 30   # as albufeiras semanais recebem valores até 30 dias depois: não encurtar
+DIAS_MAX_RECUPERAR = 400   # depois de uma paragem, a janela recua no máximo até aqui (mais do que isso: --backfill)
 PAUSA = 3     # segundos entre pedidos (eram 0,5: ver ONDE CORRE)
 
 # coluna, código SNIRH, site (id interno do SNIRH), nome, bacia, capacidade total (dam3, do boletim semanal
@@ -534,13 +539,41 @@ def gravar(caminho, novo):
     print(f"✓ {os.path.relpath(caminho, ROOT_DIR)} ({len(novo.splitlines()) - 1} linhas)")
 
 
+def inicio_da_janela(hoje, dias, desde=None):
+    """O primeiro dia a pedir: os últimos 30 dias ou, depois de uma paragem, desde 30 dias antes do último dia do
+    ficheiro (até DIAS_MAX_RECUPERAR para trás); com --desde, esse dia."""
+    if desde:
+        return desde, "pedido (--desde)"
+    normal = hoje - timedelta(days=DIAS_INCREMENTAL)
+    # Em dia, o último dia do ficheiro é o de ontem ou de anteontem (o valor de cada dia chega na manhã seguinte)
+    if not dias or date.fromisoformat(max(dias)) >= hoje - timedelta(days=3):
+        return normal, ""
+    recuperar = date.fromisoformat(max(dias)) - timedelta(days=DIAS_INCREMENTAL)
+    limite = hoje - timedelta(days=DIAS_MAX_RECUPERAR)
+    if recuperar < limite:
+        return limite, f"o ficheiro acaba a {max(dias)}: só até {DIAS_MAX_RECUPERAR} dias para trás (para o resto, --backfill)"
+    return recuperar, f"o ficheiro acaba a {max(dias)}: a recuperar os dias em falta"
+
+
 def main():
     backfill = "--backfill" in sys.argv
+    desde = None
+    if "--desde" in sys.argv:
+        k = sys.argv.index("--desde")
+        try:
+            desde = date.fromisoformat(sys.argv[k + 1])
+        except (IndexError, ValueError):
+            print("ERRO: --desde precisa de uma data AAAA-MM-DD")
+            sys.exit(2)
     hoje = datetime.now(timezone.utc).date()
-    inicio = INICIO_BACKFILL if backfill else hoje - timedelta(days=DIAS_INCREMENTAL)
-    print(f"Albufeiras (SNIRH): {inicio} → {hoje}{' (backfill)' if backfill else ''}")
 
     dias = {} if backfill else ler_diario()
+    if backfill:
+        inicio, porque = INICIO_BACKFILL, "backfill"
+    else:
+        inicio, porque = inicio_da_janela(hoje, dias, desde)
+    print(f"Albufeiras (SNIRH): {inicio} → {hoje}" + (f" ({porque})" if porque else ""))
+
     # Albufeiras sem nenhum valor no ficheiro (acabadas de acrescentar à lista): a série toda, desde 2001
     sem_serie = set() if backfill else {a[0] for a in ALBUFEIRAS if not any(a[0] in v for v in dias.values())}
     falhas = recolhidos = 0

@@ -15,15 +15,22 @@ em hm3, para os dias depois do último valor do SNIRH de cada albufeira.
 CONVERSÃO
 ---------
 A percentagem do InfoÁgua é a do volume face à capacidade que a APA usa, que nem sempre é a do albufeiras_snirh.csv
-(no Alto Lindoso, na Caniçada e na Daivões é outra). Por isso a capacidade sai dos próprios dados: em cada dia em que
-há as duas coisas, hm3 do SNIRH ÷ (% das 23:00 do InfoÁgua ÷ 100); fica a mediana dos últimos 30 dias em comum (pelo
-menos 3). Às 23:00 de Lisboa, os dois batem: nos 7 dias de 19 a 25/11/2026, o erro mediano do valor assim calculado
-foi de 0,003 p.p. (as de fio de água pequenas, como Belver, Picote e Miranda, chegaram a desviar-se vários p.p.
-num dia).
+(no Alto Lindoso, na Caniçada, na Daivões e no Funcho é outra). Por isso a capacidade sai dos próprios dados: em cada
+dia em que há as duas coisas, hm3 do SNIRH ÷ (% das 23:00 do InfoÁgua ÷ 100); fica a mediana dos últimos 30 dias em
+comum. Às 23:00 de Lisboa, os dois batem: nos 7 dias de 19 a 25/11/2026, o erro mediano do valor assim calculado foi
+de 0,003 p.p. (as de fio de água pequenas, como Belver, Picote e Miranda, chegaram a desviar-se vários p.p. num dia);
+no Alqueva, de 26 a 28/11/2026, os provisórios ficaram a 0,02–0,18 hm3 do valor que o SNIRH veio a publicar.
 
-Só as albufeiras com um valor por dia no SNIRH (frequencia = diária): as de rega só têm um valor por semana, e no
-InfoÁgua várias só dão um valor às 07:00. Se a capacidade calculada se afastar mais de 25% da do
-albufeiras_snirh.csv, a albufeira fica de fora (e o log diz porquê).
+Basta um dia em comum: as albufeiras com um valor por semana no SNIRH só têm um por semana, e o histórico do InfoÁgua
+começa a 19/11/2026. Com poucos dias, a capacidade é menos segura; vai melhorando à medida que há mais dias em comum.
+Se a capacidade calculada se afastar mais de 25% da do albufeiras_snirh.csv, a albufeira fica de fora (e o log diz
+porquê; a Fagilde, com 3,8 hm3, sobe e desce vários p.p. em poucas horas).
+
+QUE DIAS
+--------
+Nas albufeiras com um valor por dia no SNIRH (frequencia = diária), todos os dias; nas que têm um por semana
+(semanal), só as segundas-feiras, como o SNIRH. Ficam de fora as que o InfoÁgua não tem, e as que lá só têm um valor às
+07:00 (as de rega do Alentejo, que deixaram de aparecer a 24/11/2026).
 
 Quando o SNIRH publicar os dias em falta, os valores provisórios desses dias saem do ficheiro na corrida seguinte:
 o ficheiro só tem os dias depois do último valor do SNIRH de cada albufeira (com o SNIRH em dia, fica só o cabeçalho).
@@ -61,8 +68,9 @@ COLUNAS = ["data", "albufeira", "volume_hm3", "volume_pct", "capacidade_hm3"]
 
 HORA = "23:00"          # a hora do valor diário do SNIRH («volume armazenado na última hora»), em hora de Lisboa
 DIAS_CALIBRACAO = 30    # os últimos N dias em que há SNIRH e InfoÁgua
-MIN_DIAS = 3            # com menos dias em comum, a albufeira fica de fora
+MIN_DIAS = 1            # sem nenhum dia em comum, a albufeira fica de fora
 DESVIO_MAX = 0.25       # capacidade calculada face à do albufeiras_snirh.csv
+SEGUNDA = 0             # date.weekday(): o dia do valor semanal do SNIRH
 
 
 def ler_lista():
@@ -103,21 +111,21 @@ def num(v, casas=2):
 
 
 def main():
-    lista = ler_lista()
-    diarias = [a for a in lista if a.get("frequencia") == "diária"]
-    snirh = ler_diario([a["coluna"] for a in diarias])
+    lista = [a for a in ler_lista() if a.get("frequencia") in ("diária", "semanal")]
+    snirh = ler_diario([a["coluna"] for a in lista])
     p23 = ler_horario()
 
     linhas, fora = [], []
-    for a in diarias:
+    for a in lista:
         col = a["coluna"]
+        semanal = a["frequencia"] == "semanal"
         pct, val = p23.get(col), snirh.get(col)
         if not pct or not val:
             continue
         ult = max(val)
         comuns = sorted(d for d in pct if d in val and pct[d] > 0)[-DIAS_CALIBRACAO:]
         if len(comuns) < MIN_DIAS:
-            fora.append(f"{col}: só {len(comuns)} dia(s) em comum com o SNIRH")
+            fora.append(f"{col}: nenhum dia em comum com o SNIRH")
             continue
         cap = statistics.median(val[d] / (pct[d] / 100) for d in comuns)
         ref = float(a.get("capacidade_hm3") or a.get("referencia_hm3") or 0)
@@ -125,6 +133,8 @@ def main():
             fora.append(f"{col}: capacidade calculada {cap:.1f} hm3, longe dos {ref:.1f} hm3 da lista")
             continue
         for d in sorted(x for x in pct if x > ult):
+            if semanal and date.fromisoformat(d).weekday() != SEGUNDA:
+                continue
             linhas.append([d, col, num(pct[d] / 100 * cap), num(pct[d]), num(cap)])
 
     linhas.sort(key=lambda l: l[0])   # estável: dentro de cada dia, fica a ordem do albufeiras_snirh.csv

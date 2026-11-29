@@ -480,17 +480,21 @@ REGISTO = [
     dict(id="producao-albufeiras-provisorio", grupo="producao",
          caminho="data/producao/albufeiras_provisorio_diario.csv",
          titulo="Albufeiras — valores provisórios dos dias que o SNIRH ainda não publicou",
-         descricao="Para cada albufeira com um valor por dia no producao-albufeiras-snirh e com estação no InfoÁgua, "
-                   "os dias depois do último valor do SNIRH: a % das 23:00 (hora de Lisboa) do "
-                   "producao-albufeiras-horario convertida em hm3 com a capacidade que bate com o SNIRH nos dias em "
-                   "comum (a mediana dos últimos 30). Fonte: APA (InfoÁgua; SNIRH para a conversão).",
+         descricao="Para cada albufeira do producao-albufeiras-snirh com estação no InfoÁgua, os dias depois do "
+                   "último valor do SNIRH (nas que o SNIRH só dá uma vez por semana, as segundas-feiras): a % das "
+                   "23:00 (hora de Lisboa) do producao-albufeiras-horario convertida em hm3 com a capacidade que bate "
+                   "com o SNIRH nos dias em comum (a mediana dos últimos 30). Fonte: APA (InfoÁgua; SNIRH para a "
+                   "conversão).",
          cadencia="de hora a hora (só há linhas com o SNIRH atrasado)", tolerancia_dias=400, deteccao="estatico",
          avisos=["Provisório: quando o SNIRH publica um dia, esse dia sai deste ficheiro na corrida seguinte. "
                  "Com o SNIRH em dia, o ficheiro só tem o cabeçalho.",
                  "Às 23:00 os dois batem: de 19 a 25/11/2026, erro mediano de 0,003 p.p.; nas albufeiras de fio de "
-                 "água pequenas (Belver, Picote, Miranda) houve dias com vários p.p. de diferença.",
-                 "Ficam de fora as albufeiras semanais, as que o InfoÁgua só dá às 07:00 e as que têm menos de "
-                 "3 dias em comum com o SNIRH."]),
+                 "água pequenas (Belver, Picote, Miranda) houve dias com vários p.p. de diferença. No Alqueva, de 26 "
+                 "a 28/11/2026, os provisórios ficaram a menos de 0,2 hm3 do valor que o SNIRH veio a publicar.",
+                 "Basta um dia em comum com o SNIRH para calcular a capacidade (as semanais só têm um por semana): "
+                 "com poucos dias, a conversão é menos segura.",
+                 "Ficam de fora as albufeiras sem estação no InfoÁgua, as que o InfoÁgua só dá às 07:00 e as que "
+                 "dariam uma capacidade mais de 25% longe da da lista."]),
     dict(id="producao-centrais-hidricas", grupo="producao",
          caminho="data/producao/centrais_hidricas.csv",
          titulo="Centrais hídricas de cada albufeira",
