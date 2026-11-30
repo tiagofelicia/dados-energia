@@ -818,7 +818,7 @@
     "A maioria das estações dá um valor por hora; algumas (as de Espanha, por exemplo) de 15 em 15 minutos e as de rega do Alentejo um por dia. As horas são o início do intervalo, em UTC (data_utc). O InfoÁgua dá a hora sem fuso: é tratada como hora de Lisboa. A chave de cada albufeira é a coluna do producao-albufeiras-snirh ou, nas que lá não estão, o nome com a mesma regra (minúsculas, sem acentos, «_»).",
     "Valores de tempo real, como a APA os publica no InfoÁgua: a percentagem pode diferir um pouco da do producao-albufeiras-snirh (valor diário do SNIRH), e o caudal afluente nem sempre vem em todas as horas."
    ],
-   "bytes": 106582,
+   "bytes": 106475,
    "cadencia": "de hora a hora",
    "caminho": "data/producao/albufeiras_agora.json",
    "descricao": "Volume armazenado (% da capacidade, como a APA o publica), cota (m) e caudais afluente e efluente (m3/s), de hora a hora, nas últimas 48 horas, nas albufeiras do todas as estações de albufeira do InfoÁgua (62 em novembro de 2026, 9 delas em Espanha, junto à fronteira). Fonte: APA (InfoÁgua).",
@@ -837,7 +837,7 @@
     "Uma linha por valor publicado: na maioria das estações, um por hora; nalgumas, de 15 em 15 minutos; nas de rega do Alentejo, um por dia.",
     "Começa com as 48 horas antes da primeira recolha (21/11/2026): o InfoÁgua não guarda mais. Uma hora que a APA não publicou, ou que caiu numa corrida falhada há mais de 48 h, fica em falta."
    ],
-   "bytes": 818838,
+   "bytes": 821864,
    "cadencia": "de hora a hora",
    "caminho": "data/producao/albufeiras-horario/",
    "colunas": [
@@ -854,7 +854,7 @@
    "formato": "csv",
    "grupo": "producao",
    "id": "producao-albufeiras-horario",
-   "linhas": 12677,
+   "linhas": 12724,
    "padrao": "data/producao/albufeiras-horario/albufeiras_horario_*.csv",
    "titulo": "Albufeiras — histórico de hora a hora",
    "tolerancia_dias": 1,
@@ -1861,6 +1861,40 @@
    "url": "https://dados.tiagofelicia.pt/data/erc/erc_agentes.csv"
   },
   {
+   "avisos": [
+    "Deriva dos outros ficheiros deste repositório: não há nada de novo, só as contas feitas.",
+    "No OMIE, um quarto de hora conta se o seu dia de mercado já foi leiloado: em hora de Portugal, o último dia publicado acaba às 23:00.",
+    "Os blocos que falharam vêm a null e são listados em 'erros'."
+   ],
+   "bytes": 20131,
+   "cadencia": "a cada actualização",
+   "caminho": "data/resumo/resumo_dia.json",
+   "descricao": "Para a página Resumo do dia do site, tudo já calculado num só ficheiro (~20 KB): o OMIE PT de hoje, de amanhã e dos últimos 14 dias em hora de Portugal e em hora de mercado (CET), com o OMIE ES do dia de mercado e o contexto desde 2010; o preço final nos tarifários indexados (mediana e intervalo); Portugal entre as zonas de preço europeias; o índice MIBGAS PT e ES; os futuros OMIP PT e MIBGAS ES do mês, do trimestre e do ano seguintes, com a variação face à sessão anterior e a uma semana; o ERC (último dia, 7 dias, mês e a previsão própria); a produção por fonte do último dia completo da REN (com o perfil quarto-horário, os picos, os recordes desde 2010 e as comparações), as emissões de CO2 e a de hoje até agora, o consumo e o abastecimento; a água nas albufeiras (SNIRH e InfoÁgua); as reservas de gás PT, ES e UE; e os leilões de CO2.",
+   "ficheiros": 1,
+   "formato": "json",
+   "grupo": "resumo",
+   "id": "resumo-dia",
+   "titulo": "Resumo do dia dos mercados de energia",
+   "tolerancia_dias": 1,
+   "ultima_data": "2026-11-30",
+   "url": "https://dados.tiagofelicia.pt/data/resumo/resumo_dia.json"
+  },
+  {
+   "bytes": 20131,
+   "cadencia": "1 ficheiro por dia",
+   "caminho": "data/resumo/",
+   "descricao": "O resumo de cada dia, como ficou na última atualização desse dia, num ficheiro por dia (resumo_AAAA-MM-DD.json), numa pasta por ano. O mesmo formato do resumo_dia.json.",
+   "ficheiros": 1,
+   "formato": "json",
+   "grupo": "resumo",
+   "id": "resumo-dia-arquivo",
+   "padrao": "data/resumo/*/resumo_*.json",
+   "titulo": "Resumo do dia — arquivo",
+   "tolerancia_dias": 1,
+   "ultima_data": "2026-11-30",
+   "url": "https://dados.tiagofelicia.pt/data/resumo/"
+  },
+  {
    "bytes": 9773,
    "cadencia": "quando as fontes mudam",
    "caminho": "data/referencia/tecnologias.json",
@@ -1924,7 +1958,7 @@
    "url": "https://dados.tiagofelicia.pt/data/regulado/tos_municipios.json"
   }
  ],
- "gerado_em": "2026-11-30T10:17:16+00:00",
+ "gerado_em": "2026-11-30T10:55:45+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -1935,7 +1969,8 @@
   "precos-consumidor": "Preços ao consumidor na Europa (Eurostat)",
   "producao": "Produção elétrica",
   "referencia": "Tabelas de referência",
-  "regulado": "Dados regulados (ERSE / E-Redes)"
+  "regulado": "Dados regulados (ERSE / E-Redes)",
+  "resumo": "Resumo do dia"
  },
  "licenca": "CC BY 4.0",
  "licenca_excecoes": [
@@ -1948,8 +1983,8 @@
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 596745616,
-  "datasets": 65,
-  "ficheiros": 2210
+  "bytes": 596788797,
+  "datasets": 67,
+  "ficheiros": 2212
  }
 }
