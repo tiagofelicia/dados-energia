@@ -175,6 +175,9 @@ const recordes = await r.json();</code></pre>
     <tr><td><code>entsoe-pt-diario/entsoe_pt_diario_<em>AAAA</em>.csv</code></td>
         <td>Portugal segundo a ENTSO-E, dia a dia, desde 2015: produção por tipo, consumo das bombas e das baterias, consumo e fluxos físicos com Espanha (GWh), com as horas com dados de cada dia, para comparar com a REN. Ex.: <a href="data/producao/entsoe-pt-diario/entsoe_pt_diario_2025.csv">2025</a>. Fonte: ENTSO-E.</td>
         <td>Diária</td></tr>
+    <tr><td><code>entsoe-es-fr-horario/entsoe_es_fr_horario_<em>AAAA</em>.csv</code></td>
+        <td>Espanha e França segundo a ENTSO-E, hora a hora, desde 2015: produção por tecnologia e fluxos físicos França–Espanha (MW médios), para saber de onde vem o que Portugal importa. Ex.: <a href="data/producao/entsoe-es-fr-horario/entsoe_es_fr_horario_2025.csv">2025</a>. Fonte: ENTSO-E.</td>
+        <td>Diária</td></tr>
     <tr><td><a href="data/producao/albufeiras_semanal.csv">albufeiras_semanal.csv</a></td>
         <td>Energia guardada nas albufeiras e centrais de bombagem (GWh), semana a semana, desde 2015. Fonte: ENTSO-E.</td>
         <td>3×/semana</td></tr>
@@ -341,6 +344,15 @@ const recordes = await r.json();</code></pre>
         <td>Média por hora do dia e por ano — quando é que a eletricidade é mais limpa.</td><td>6 KB</td></tr>
     <tr><td><a href="data/emissoes/fatores_emissao.csv">fatores_emissao.csv</a></td>
         <td>Os fatores usados (IPCC AR5, WG3 Annex III) e a sua proveniência.</td><td>1 KB</td></tr>
+    <tr><td><a href="data/emissoes/origem_importacoes_diaria.csv">origem_importacoes_diaria.csv</a></td>
+        <td>De onde vem a eletricidade importada (renovável, nuclear, fóssil; quanto passou por França) e a
+            intensidade carbónica do <strong>consumo</strong>, com as importações, por dia desde 2015. Também
+            <a href="data/emissoes/origem_importacoes_mensal.csv">por mês</a> e
+            <a href="data/emissoes/origem_importacoes_anual.csv">por ano</a>, com os
+            <a href="data/emissoes/origem_importacoes_fatores.csv">fatores</a> usados.</td><td>0,5 MB</td></tr>
+    <tr><td><code>origem_importacoes_horaria/<em>AAAA-MM</em>.csv</code></td>
+        <td>A mistura do que sai de Espanha, hora a hora: parte renovável, nuclear, fóssil, vinda de França, e a
+            intensidade carbónica.</td><td>35 KB/mês</td></tr>
     <tr><td><a href="data/emissoes/eua_co2.csv">eua_co2.csv</a></td>
         <td>Leilões primários de licenças de CO₂ da UE (EU ETS), desde 2020: preço de fecho em
             €/tCO₂, volume, rácio de cobertura e a receita que cabe a Portugal. Fonte: EEX.</td><td>176 KB</td></tr>
