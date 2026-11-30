@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>data/emissoes/ — Dados Abertos de Energia | Tiago Felícia</title>
-<meta name="description" content="Ficheiros de Intensidade carbónica da produção elétrica. Licença CC BY 4.0.">
+<meta name="description" content="Ficheiros de Intensidade carbónica da produção elétrica; De onde vem a eletricidade importada, e a intensidade do consumo. Licença CC BY 4.0.">
 <meta name="robots" content="noindex, follow">
 <link rel="icon" type="image/svg+xml" href="https://www.tiagofelicia.pt/images/favicon.svg">
 <style>
@@ -41,9 +41,20 @@ ul.ficheiros.em-linha { display: flex; flex-wrap: wrap; gap: 2px 16px; }
 <section id="emissoes">
 <h2>Intensidade carbónica da produção elétrica</h2>
 <p>gCO2eq/kWh da produção nacional, a 15 minutos desde 2010, agregada por dia, mês, ano e hora do dia. Fatores IPCC AR5.</p>
-<ul><li>São emissões de CICLO DE VIDA, não diretas: não comparáveis com o Inventário Nacional da APA nem com o indicador da EEA.</li><li>Cobre a produção nacional, não o consumo: as importações de Espanha (25% do consumo em 2024) não estão incluídas.</li></ul>
+<ul><li>São emissões de CICLO DE VIDA, não diretas: não comparáveis com o Inventário Nacional da APA nem com o indicador da EEA.</li><li>Cobre a produção nacional, não o consumo: as importações de Espanha (25% do consumo em 2024) não estão incluídas. A intensidade do consumo, com as importações, está em origem_importacoes_*.csv (desde 2015).</li></ul>
 <p class="nota">4 ficheiros · <code>data/emissoes/intensidade_*.csv</code> · 1x/dia</p>
 <ul class="ficheiros"><li><a href="intensidade_anual.csv">intensidade_anual.csv</a></li><li><a href="intensidade_diaria.csv">intensidade_diaria.csv</a></li><li><a href="intensidade_mensal.csv">intensidade_mensal.csv</a></li><li><a href="intensidade_perfil_horario.csv">intensidade_perfil_horario.csv</a></li></ul>
+</section>
+<section id="emissoes-origem-importacoes">
+<h2>De onde vem a eletricidade importada, e a intensidade do consumo</h2>
+<p>Por dia, mês e ano desde 2015: a eletricidade que Portugal importou, repartida em renovável, nuclear, fóssil e outros (e quanto passou por França), a intensidade carbónica da importação, da produção e do consumo, e a mistura do consumo. Fatores IPCC AR5 (mais o nuclear) em origem_importacoes_fatores.csv.</p>
+<ul><li>Em cada hora, o que sai de Espanha leva a mistura do que lá se produziu mais o que entrou de França (com a mistura francesa). O armazenamento fica de fora, como no Abastecimento da REN; Marrocos não está na ENTSO-E.</li><li>O saldo importador é o da REN, quarto de hora a quarto de hora. Quando Portugal exporta, o que sai leva a mistura portuguesa desse momento.</li><li>Emissões de CICLO DE VIDA, como em intensidade_*.csv.</li></ul>
+<p class="nota">4 ficheiros · <code>data/emissoes/origem_importacoes_*.csv</code> · diária</p>
+<ul class="ficheiros"><li><a href="origem_importacoes_anual.csv">origem_importacoes_anual.csv</a></li><li><a href="origem_importacoes_diaria.csv">origem_importacoes_diaria.csv</a></li><li><a href="origem_importacoes_fatores.csv">origem_importacoes_fatores.csv</a></li><li><a href="origem_importacoes_mensal.csv">origem_importacoes_mensal.csv</a></li></ul>
+</section>
+<section>
+<h2>Pastas dentro desta</h2>
+<ul><li><a href="origem_importacoes_horaria/">origem_importacoes_horaria/</a> — A mistura do que sai de Espanha, hora a hora</li></ul>
 </section>
 </main>
 </body>

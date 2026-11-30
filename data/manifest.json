@@ -658,6 +658,57 @@
    "url": "https://dados.tiagofelicia.pt/data/producao/entsoe-pt-diario/"
   },
   {
+   "avisos": [
+    "Em Espanha, o gás inclui a cogeração e o solar junta a fotovoltaica e a solar térmica. O consumo próprio das outras centrais não entra.",
+    "A fronteira Espanha–Marrocos não está na ENTSO-E.",
+    "Uma tecnologia sem valor numa hora fica vazia, e não a zero."
+   ],
+   "bytes": 12819170,
+   "cadencia": "diária",
+   "caminho": "data/producao/entsoe-es-fr-horario/",
+   "colunas": [
+    "data_utc",
+    "es_hidrica",
+    "es_eolica",
+    "es_solar",
+    "es_biomassa",
+    "es_outras_renov",
+    "es_nuclear",
+    "es_gas",
+    "es_carvao",
+    "es_petroleo",
+    "es_residuos",
+    "es_outros",
+    "es_armazenamento",
+    "es_armazenamento_consumo",
+    "fr_hidrica",
+    "fr_eolica",
+    "fr_solar",
+    "fr_biomassa",
+    "fr_outras_renov",
+    "fr_nuclear",
+    "fr_gas",
+    "fr_carvao",
+    "fr_petroleo",
+    "fr_residuos",
+    "fr_outros",
+    "fr_armazenamento",
+    "fr_armazenamento_consumo",
+    "fluxo_fr_es",
+    "fluxo_es_fr"
+   ],
+   "descricao": "Produção de Espanha e de França por tecnologia (hídrica, eólica, solar, biomassa, outras renováveis, nuclear, gás, carvão, petróleo, resíduos, outros e armazenamento, nos dois sentidos) e fluxos físicos França → Espanha e Espanha → França, em MW médios de cada hora (UTC), desde 2015. Um ficheiro por ano. Fonte: ENTSO-E (A75, A11).",
+   "ficheiros": 12,
+   "formato": "csv",
+   "grupo": "producao",
+   "id": "producao-entsoe-es-fr-horario",
+   "padrao": "data/producao/entsoe-es-fr-horario/entsoe_es_fr_horario_*.csv",
+   "titulo": "Espanha e França segundo a ENTSO-E — hora a hora",
+   "tolerancia_dias": 3,
+   "ultima_data": "2026-11-29",
+   "url": "https://dados.tiagofelicia.pt/data/producao/entsoe-es-fr-horario/"
+  },
+  {
    "bytes": 3389528,
    "cadencia": "1x/dia (num PC em Portugal)",
    "caminho": "data/producao/albufeiras_snirh_diario.csv",
@@ -1480,7 +1531,7 @@
   {
    "avisos": [
     "São emissões de CICLO DE VIDA, não diretas: não comparáveis com o Inventário Nacional da APA nem com o indicador da EEA.",
-    "Cobre a produção nacional, não o consumo: as importações de Espanha (25% do consumo em 2024) não estão incluídas."
+    "Cobre a produção nacional, não o consumo: as importações de Espanha (25% do consumo em 2024) não estão incluídas. A intensidade do consumo, com as importações, está em origem_importacoes_*.csv (desde 2015)."
    ],
    "bytes": 482331,
    "cadencia": "1x/dia",
@@ -1508,6 +1559,73 @@
    "tolerancia_dias": 3,
    "ultima_data": "2026-11-29",
    "url": "https://dados.tiagofelicia.pt/data/emissoes/"
+  },
+  {
+   "avisos": [
+    "Em cada hora, o que sai de Espanha leva a mistura do que lá se produziu mais o que entrou de França (com a mistura francesa). O armazenamento fica de fora, como no Abastecimento da REN; Marrocos não está na ENTSO-E.",
+    "O saldo importador é o da REN, quarto de hora a quarto de hora. Quando Portugal exporta, o que sai leva a mistura portuguesa desse momento.",
+    "Emissões de CICLO DE VIDA, como em intensidade_*.csv."
+   ],
+   "bytes": 536243,
+   "cadencia": "diária",
+   "caminho": "data/emissoes/",
+   "colunas": [
+    "ano",
+    "dias",
+    "importacao_gwh",
+    "imp_renovavel_gwh",
+    "imp_nuclear_gwh",
+    "imp_fossil_gwh",
+    "imp_outros_gwh",
+    "imp_via_franca_gwh",
+    "imp_nuclear_franca_gwh",
+    "imp_sem_origem_gwh",
+    "horas_importacao",
+    "energia_consumo_gwh",
+    "abastecimento_gwh",
+    "intensidade_importacao",
+    "intensidade_producao",
+    "intensidade_consumo",
+    "consumo_renovavel_perc",
+    "consumo_nuclear_perc",
+    "consumo_fossil_perc",
+    "consumo_outros_perc"
+   ],
+   "descricao": "Por dia, mês e ano desde 2015: a eletricidade que Portugal importou, repartida em renovável, nuclear, fóssil e outros (e quanto passou por França), a intensidade carbónica da importação, da produção e do consumo, e a mistura do consumo. Fatores IPCC AR5 (mais o nuclear) em origem_importacoes_fatores.csv.",
+   "ficheiros": 4,
+   "formato": "csv",
+   "grupo": "emissoes",
+   "id": "emissoes-origem-importacoes",
+   "padrao": "data/emissoes/origem_importacoes_*.csv",
+   "titulo": "De onde vem a eletricidade importada, e a intensidade do consumo",
+   "tolerancia_dias": 3,
+   "ultima_data": "2026-11-29",
+   "url": "https://dados.tiagofelicia.pt/data/emissoes/"
+  },
+  {
+   "bytes": 5014784,
+   "cadencia": "diária",
+   "caminho": "data/emissoes/origem_importacoes_horaria/",
+   "colunas": [
+    "data_utc",
+    "renovavel",
+    "nuclear",
+    "fossil",
+    "outros",
+    "via_franca",
+    "nuclear_franca",
+    "intensidade_gco2_kwh"
+   ],
+   "descricao": "Em cada hora (UTC) desde 2015, a parte renovável, nuclear, fóssil e outros da eletricidade que sai de Espanha, a parte que veio de França (e a nuclear francesa) e a intensidade carbónica (gCO2eq/kWh). Um ficheiro por mês, para as páginas repartirem a importação de qualquer dia.",
+   "ficheiros": 143,
+   "formato": "csv",
+   "grupo": "emissoes",
+   "id": "emissoes-origem-importacoes-horaria",
+   "padrao": "data/emissoes/origem_importacoes_horaria/*.csv",
+   "titulo": "A mistura do que sai de Espanha, hora a hora",
+   "tolerancia_dias": 3,
+   "ultima_data": "2026-11-29",
+   "url": "https://dados.tiagofelicia.pt/data/emissoes/origem_importacoes_horaria/"
   },
   {
    "avisos": [
@@ -1866,7 +1984,7 @@
     "No OMIE, um quarto de hora conta se o seu dia de mercado já foi leiloado: em hora de Portugal, o último dia publicado acaba às 23:00.",
     "Os blocos que falharam vêm a null e são listados em 'erros'."
    ],
-   "bytes": 25048,
+   "bytes": 25767,
    "cadencia": "a cada actualização",
    "caminho": "data/resumo/resumo_dia.json",
    "descricao": "Para a página Resumo do dia do site, tudo já calculado num só ficheiro (~20 KB): o OMIE PT de hoje, de amanhã e dos últimos 14 dias em hora de Portugal e em hora de mercado (CET), com o OMIE ES do dia de mercado, o contexto desde 2010 e os novos máximos e mínimos quarto-horários; o preço final nos tarifários indexados (mediana e intervalo); Portugal entre as zonas de preço europeias; o índice MIBGAS PT e ES; os futuros OMIP PT e MIBGAS ES do mês, do trimestre e do ano seguintes, com a variação face à sessão anterior e a uma semana; o ERC (último dia, 7 dias, mês e a previsão própria); a produção por fonte do último dia completo da REN (com o perfil quarto-horário, os picos, os recordes desde 2010 e as comparações), as emissões de CO2 e a de hoje até agora, o consumo e o abastecimento; a água nas albufeiras (SNIRH e InfoÁgua); as reservas de gás PT, ES e UE; e os leilões de CO2.",
@@ -1884,7 +2002,7 @@
     "Os dias de 23/10 a 29/11/2026, antes da página, foram reconstruídos com o estado deste repositório no fim de cada dia (o último commit antes da meia-noite de Lisboa). Antes de 23/10/2026 os ficheiros ainda não tinham data_utc e não dá para os reconstruir.",
     "Nesses dias faltam as albufeiras até 30/10 e as reservas de gás até 22/11 (o bloco vem a null e o motivo em 'erros')."
    ],
-   "bytes": 958019,
+   "bytes": 958738,
    "cadencia": "1 ficheiro por dia",
    "caminho": "data/resumo/",
    "descricao": "O resumo de cada dia, como ficou na última atualização desse dia, num ficheiro por dia (resumo_AAAA-MM-DD.json), numa pasta por ano, desde 23/10/2026. O mesmo formato do resumo_dia.json.",
@@ -1962,7 +2080,7 @@
    "url": "https://dados.tiagofelicia.pt/data/regulado/tos_municipios.json"
   }
  ],
- "gerado_em": "2026-11-30T19:32:27+00:00",
+ "gerado_em": "2026-11-30T19:40:16+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -1987,8 +2105,8 @@
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 598863151,
-  "datasets": 67,
-  "ficheiros": 2252
+  "bytes": 617234786,
+  "datasets": 70,
+  "ficheiros": 2411
  }
 }
