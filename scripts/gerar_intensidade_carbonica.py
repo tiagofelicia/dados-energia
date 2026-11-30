@@ -66,9 +66,9 @@ quanto maior a importação, menos a intensidade da produção representa o que 
 consumidor final realmente consumiu. Em anos de forte importação a diferença é
 material.
 
-Calcular a intensidade do consumo exigiria o mix espanhol à mesma granularidade.
-O repositório só o tem desde 2026-01 (data/mapas/producao/, diário), o que
-cobriria 6 % do período — ficou de fora em vez de se publicar meia série.
+A intensidade do consumo, com as importações, é do gerar_origem_importacoes.py:
+usa a mistura espanhola hora a hora (com o que entra de França), que a ENTSO-E
+só tem desde 2015, e escreve data/emissoes/origem_importacoes_*.csv.
 
 USO
 ---

@@ -29,8 +29,10 @@ O QUE TEM
               publicado acaba às 23:00 (reais = 92), e no fuso cet está inteiro.
               O OMIE ES é sempre o do dia de mercado, como no omie-diario.
               Em cada fuso, o contexto: há quanto tempo não havia um dia tão caro
-              (ou tão barato), com os agregados desde 2010; e as horas com o OMIE
-              PT negativo no ano.
+              (ou tão barato), com os agregados desde 2010; os novos máximos e
+              mínimos quarto-horários de hoje e de amanhã (o quarto de hora mais
+              caro ou mais barato do dia, quando passaram 30 dias ou mais desde um
+              preço tão alto ou tão baixo); e as horas com o OMIE PT negativo no ano.
   indexados   o preço final nos tarifários indexados (precos-horarios.csv: a
               energia com a TAR de energia, sem IVA) de amanhã, ou de hoje se
               amanhã ainda não saiu: na opção simples, a média do dia e os blocos
@@ -111,6 +113,7 @@ DATA = os.path.join(ROOT_DIR, "data")
 PASTA_RESUMO = os.path.join(DATA, "resumo")
 
 DIAS_OMIE = 14          # dias para trás na lista do OMIE (o gráfico e as médias de 7 dias)
+LIMIAR_EXTREMOS = 30    # dias sem um preço tão alto (ou tão baixo) para dar um novo máximo (ou mínimo)
 MESES_OMIP = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 MESES_PT = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto",
             "setembro", "outubro", "novembro", "dezembro"]
@@ -179,6 +182,11 @@ def omie(alvo):
 
     inicio = alvo - timedelta(days=DIAS_OMIE + 7)
     out = {"ultimo_real": ultimo_real.isoformat()}
+    try:
+        hist_ext = _historico_extremos(df, loc)
+    except Exception as e:     # os extremos são um extra
+        hist_ext = None
+        print(f"   ⚠️  OMIE, histórico dos extremos: {type(e).__name__}: {e}")
     for fuso in ("pt", "cet"):
         d = df.assign(dia=loc[fuso].dt.date, hora=loc[fuso].dt.strftime("%H:%M"))
         d = d[d["dia"] >= inicio]
@@ -231,6 +239,11 @@ def omie(alvo):
             out[fuso]["contexto"] = _contexto_omie(fuso, {d: l["medio"] for d, (_, l) in por_dia.items()}, alvo)
         except Exception as e:     # o contexto é um extra
             print(f"   ⚠️  OMIE, contexto ({fuso}): {type(e).__name__}: {e}")
+        if hist_ext is not None:
+            try:
+                out[fuso]["extremos"] = _extremos_qh(d, alvo, hist_ext)
+            except Exception as e:
+                print(f"   ⚠️  OMIE, extremos ({fuso}): {type(e).__name__}: {e}")
 
     # As horas com o OMIE PT negativo no ano: horas de Portugal com a média dos seus quartos de hora
     # abaixo de zero, a definição dos agregados e dos recordes (gerar_agregados.py)
@@ -240,6 +253,61 @@ def omie(alvo):
         chave = loc["pt"][ano.index].dt.strftime("%Y-%m-%d %H")
         out["negativos_ano"] = {"ano": alvo.year, "horas": int((ano["pt"].groupby(chave).mean() < 0).sum()),
                                 "ate": max(d_pt[ano.index]).isoformat()}
+    return out
+
+
+def _historico_extremos(df, loc):
+    """{dia de Portugal: (máx, data_utc do máx, mín, data_utc do mín)} desde 2010: os agregados
+    (omie_diario.csv; até 30/09/2025 o mercado era horário) e, por cima, os dias reais do ficheiro atual.
+    O data_utc é o do primeiro quarto de hora com esse preço, como nos agregados."""
+    hist = {}
+    try:
+        h = ler_csv("agregados/omie_diario.csv", usecols=["data_iso", "pt_max", "pt_max_utc", "pt_min", "pt_min_utc"], dtype=str)
+        for r in h.itertuples(index=False):
+            try:
+                hist[date.fromisoformat(r.data_iso)] = (float(r.pt_max), str(r.pt_max_utc).strip(),
+                                                        float(r.pt_min), str(r.pt_min_utc).strip())
+            except (TypeError, ValueError):
+                continue
+    except Exception as e:
+        print(f"   ⚠️  OMIE, agregados para os extremos: {type(e).__name__}: {e}")
+    reais = df[df["real"] & df["pt"].notna()]
+    dias_pt = loc["pt"][reais.index].dt.date
+    utc_txt = reais["utc"].dt.strftime("%Y-%m-%d %H:%M")
+    for dia, g in reais.groupby(dias_pt):
+        i_max, i_min = g["pt"].idxmax(), g["pt"].idxmin()
+        hist[dia] = (float(g.loc[i_max, "pt"]), utc_txt[i_max], float(g.loc[i_min, "pt"]), utc_txt[i_min])
+    return hist
+
+
+def _extremos_qh(d, alvo, hist):
+    """Os novos máximos e mínimos quarto-horários de hoje e de amanhã (no fuso de d): o quarto de hora
+    mais caro (ou mais barato) do dia, quando passaram LIMIAR_EXTREMOS dias ou mais desde a última vez
+    que houve um preço tão alto (ou tão baixo); sem nenhum, desde que há registos (2010). A procura
+    começa no próprio dia de Portugal (em hora CET o dia de mercado começa na véspera) e salta o mesmo
+    quarto de hora."""
+    out = []
+    for dia in (alvo, alvo + timedelta(days=1)):
+        g = d[(d["dia"] == dia) & d["real"] & d["pt"].notna()]
+        if g.empty:
+            continue
+        for tipo, sinal in (("max", 1), ("min", -1)):
+            i = g["pt"].idxmax() if sinal > 0 else g["pt"].idxmin()
+            v = float(g.loc[i, "pt"])
+            utc = g.loc[i, "utc"].strftime("%Y-%m-%d %H:%M")
+            desde, k = None, dia
+            while k >= date(2010, 1, 1):
+                x = hist.get(k)
+                if x:
+                    vv, uu = (x[0], x[1]) if sinal > 0 else (x[2], x[3])
+                    if uu != utc and sinal * vv >= sinal * v:
+                        desde = k
+                        break
+                k -= timedelta(days=1)
+            dias = (dia - desde).days if desde else None
+            if (desde and dias >= LIMIAR_EXTREMOS) or (not desde and dia.year >= 2011):
+                out.append({"dia": dia.isoformat(), "tipo": tipo, "valor": num(v), "hora": g.loc[i, "hora"],
+                            "utc": utc, "desde": desde.isoformat() if desde else None, "dias": dias})
     return out
 
 
