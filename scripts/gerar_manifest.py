@@ -895,6 +895,79 @@ REGISTO = [
                  "impostos_taxas inclui o IVA: o preço sem IVA é energia_fornecimento + redes + "
                  "impostos_taxas − iva."]),
 
+    # ---------- Renováveis e metas 2030 (Eurostat, PNEC 2030) ----------
+    # A última data é o fim do último ano de Portugal (o metadata.json da pasta). O Eurostat publica as
+    # quotas de um ano no ano seguinte (2025 saiu em 2026) e a potência instalada ~22 meses depois do fim
+    # do ano (a de 2025 ainda não saiu a 30/11/2026): daí as tolerâncias.
+    dict(id="renovaveis-quotas", grupo="renovaveis",
+         caminho="data/renovaveis/quota_renovaveis.csv",
+         titulo="Quota de renováveis por país (como a conta a meta)",
+         descricao="Por ano desde 2004 e por país europeu: a percentagem de renováveis no consumo "
+                   "final bruto de energia, na eletricidade, nos transportes e no aquecimento e "
+                   "arrefecimento, na conta da Diretiva das Renováveis (hídrica e eólica "
+                   "normalizadas). Fonte: Eurostat (nrg_ind_ren).",
+         cadencia="anual (verificada 1x/semana)", tolerancia_dias=700,
+         deteccao="meta:grupos.quotas.data_fim",
+         avisos=[AVISO_EUROSTAT_MEDIAS, AVISO_EUROSTAT_ESTADO,
+                 "Não é a percentagem da produção: a eletricidade conta a hídrica e a eólica de um "
+                 "ano médio, sobre o consumo bruto com as importações, e sem a bombagem.",
+                 "O último ano sai primeiro só com o total e a eletricidade (provisórios)."]),
+    dict(id="renovaveis-potencia", grupo="renovaveis",
+         caminho="data/renovaveis/potencia_renovavel.csv",
+         titulo="Potência renovável instalada por país",
+         descricao="Por ano desde 1995 e por país europeu: a potência elétrica instalada no fim do "
+                   "ano (MW) da hídrica (pura, mista e bombagem pura), da eólica (em terra e no mar), "
+                   "da solar fotovoltaica e térmica, da geotérmica, das ondas, da biomassa sólida, do "
+                   "biogás e dos resíduos urbanos. Fonte: Eurostat (nrg_inf_epcrw).",
+         cadencia="anual (verificada 1x/semana)", tolerancia_dias=760,
+         deteccao="meta:grupos.potencia.data_fim",
+         avisos=[AVISO_EUROSTAT_MEDIAS, AVISO_EUROSTAT_ESTADO,
+                 "As baterias não estão nesta série."]),
+    dict(id="renovaveis-producao-eletricidade", grupo="renovaveis",
+         caminho="data/renovaveis/producao_eletricidade.csv",
+         titulo="Produção bruta de eletricidade por fonte, por país",
+         descricao="Por ano desde 1995 e por país europeu: a produção bruta de eletricidade (GWh), "
+                   "a parte renovável, a hídrica sem a bombagem, a de bombagem, a eólica e a solar "
+                   "fotovoltaica. Fonte: Eurostat (nrg_bal_peh).",
+         cadencia="anual (verificada 1x/semana)", tolerancia_dias=760,
+         deteccao="meta:grupos.producao.data_fim",
+         avisos=[AVISO_EUROSTAT_MEDIAS, AVISO_EUROSTAT_ESTADO,
+                 "Produção BRUTA: com o consumo das próprias centrais e o solar em autoconsumo; "
+                 "não bate com a produção da REN (líquida, só a que entra na rede)."]),
+    dict(id="renovaveis-balanco-eletricidade", grupo="renovaveis",
+         caminho="data/renovaveis/balanco_eletricidade.csv",
+         titulo="Produção bruta, importação e exportação de eletricidade, por país",
+         descricao="Por ano desde 1995 e por país europeu: a produção bruta, a importação e a "
+                   "exportação de eletricidade (GWh). O consumo bruto da meta das renováveis é "
+                   "producao_bruta + importacao − exportacao. Fonte: Eurostat (nrg_cb_e).",
+         cadencia="anual (verificada 1x/semana)", tolerancia_dias=700,
+         deteccao="meta:grupos.balanco.data_fim",
+         avisos=[AVISO_EUROSTAT_MEDIAS, AVISO_EUROSTAT_ESTADO]),
+    dict(id="renovaveis-estimativa-eletricidade", grupo="renovaveis",
+         caminho="data/renovaveis/estimativa_eletricidade.csv",
+         titulo="Estimativa própria da eletricidade renovável na conta da meta",
+         descricao="Por ano desde 2014: a percentagem de eletricidade renovável de Portugal na conta "
+                   "da Diretiva das Renováveis (hídrica e eólica normalizadas), estimada com os dados "
+                   "diários da REN para o ano em curso e para os anos que o Eurostat ainda não "
+                   "publicou; ao lado, a conta da REN sem normalização e, nos anos já publicados, o "
+                   "valor oficial e o erro da estimativa.",
+         # corre no gerar_agregados.yml (1x/dia, com a REN de ontem)
+         cadencia="diária", tolerancia_dias=3, deteccao="csv_col_iso:ate",
+         avisos=["É uma previsão própria, não o valor oficial: de 2014 a 2025, com o ano anterior "
+                 "como base, falhou o oficial em 0,7 pontos em média (no máximo 1,5).",
+                 "Num ano a meio, só é fiável a partir de 30 de setembro (coluna fiavel): o inverno "
+                 "pesa muito, e até março falha 13 pontos em média."]),
+    dict(id="renovaveis-metas-pnec2030", grupo="renovaveis",
+         caminho="data/renovaveis/metas_pnec2030.json",
+         titulo="Metas de Portugal para 2030 (PNEC 2030)",
+         descricao="As metas do Plano Nacional de Energia e Clima 2030 revisto: renováveis na "
+                   "eletricidade (93%), no consumo final de energia (51%), no aquecimento e "
+                   "arrefecimento (63%) e nos transportes (29%), potência solar, eólica, de baterias, "
+                   "de bombagem e de eletrolisadores, interligações e emissões, com a meta anterior, "
+                   "o que o plano previa para os anos intermédios, a série que mede cada uma e a "
+                   "tabela e a página do plano.",
+         cadencia="quando o plano muda", tolerancia_dias=400, deteccao="estatico"),
+
     # ---------- ERC (REN) ----------
     # Em cada período, Σ brp = erc_total_eur do isp, e Σ tipo = soma das
     # componentes do isp. As duas coincidem em todos os períodos menos 137 (ver
@@ -1026,6 +1099,7 @@ GRUPOS = {
     "resumo": "Resumo do dia",
     "emissoes": "Emissões",
     "precos-consumidor": "Preços ao consumidor na Europa (Eurostat)",
+    "renovaveis": "Renováveis e metas 2030 (Eurostat, PNEC 2030)",
     "erc": "Encargos de regulação (REN)",
     "referencia": "Tabelas de referência",
     "regulado": "Dados regulados (ERSE / E-Redes)",

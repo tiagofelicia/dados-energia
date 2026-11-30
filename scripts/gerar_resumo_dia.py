@@ -69,7 +69,14 @@ O QUE TEM
               e de onde veio a eletricidade importada (renovável, nuclear, fóssil,
               quanto passou por França) e a intensidade do consumo, do
               emissoes/origem_importacoes_diaria.csv (chega na manhã seguinte, com a
-              ENTSO-E de Espanha e de França; até lá vem "pendente": true)
+              ENTSO-E de Espanha e de França; até lá vem "pendente": true); e a
+              meta de 2030 (meta_2030): as renováveis no consumo desde 1 de janeiro
+              (a conta do abastecimento, nos agregados) e no mesmo período do ano
+              anterior, o último valor oficial do Eurostat (critério da meta, do
+              renovaveis/quota_renovaveis.csv), a estimativa própria na mesma conta
+              (renovaveis/estimativa_eletricidade.csv: a do ano em curso a partir de
+              30 de setembro; antes, a do ano anterior, enquanto não há o oficial) e a
+              meta do PNEC 2030 (renovaveis/metas_pnec2030.json)
   albufeiras  a água guardada nas albufeiras do SNIRH no último dia (com os
               provisórios do InfoÁgua), com as contas da página /albufeiras
   erros       os blocos que falharam (cada bloco é independente: um ficheiro em
@@ -717,6 +724,12 @@ def producao(alvo):
     except Exception as e:     # é um extra
         print(f"   ⚠️  origem das importações: {type(e).__name__}: {e}")
 
+    # A meta de 2030: as renováveis no consumo desde 1 de janeiro, face ao valor oficial e à meta do PNEC
+    try:
+        out["meta_2030"] = _meta_2030(dia, ag)
+    except Exception as e:     # é um extra
+        print(f"   ⚠️  meta 2030: {type(e).__name__}: {e}")
+
     # Recordes: o dia bate todos os dias anteriores (de sempre) ou todos os do mesmo mês do ano, desde 2010
     antes = ag[ag.index < dia]
     mesmo_mes = antes[[d.month == dia.month for d in antes.index]]
@@ -750,6 +763,63 @@ def producao(alvo):
                            "agora_renovavel_pct": num(a.get("perc_renovavel"))}
     except Exception as e:     # o dia de hoje é um extra: sem ele, o bloco fica com o de ontem
         print(f"   ⚠️  produção de hoje: {type(e).__name__}: {e}")
+    return out
+
+
+def _meta_2030(dia, ag):
+    """As renováveis no consumo desde 1 de janeiro até ao dia (a conta do abastecimento da REN, como no quadro do
+    consumo) e no mesmo período do ano anterior; o último valor oficial de Portugal (Eurostat, na conta da meta,
+    com a hídrica e a eólica normalizadas); e a meta do PNEC 2030 para a eletricidade."""
+    fim = min(dia, max(ag.index))
+
+    def desde_janeiro(ate):
+        x = ag[(ag.index >= ate.replace(month=1, day=1)) & (ag.index <= ate)]
+        if x.empty:
+            return None, 0
+        ab = _abastecimento(float(x["renovavel_gwh"].sum()),
+                            float((x["gas_natural_gwh"] + x["carvao_gwh"] + x["outra_termica_gwh"]).sum()),
+                            float(x["saldo_importador_gwh"].sum()))
+        return (ab["renovavel_pct"] if ab else None), len(x)
+
+    pct_ano, dias = desde_janeiro(fim)
+    try:
+        um_ano = fim.replace(year=fim.year - 1)
+    except ValueError:
+        um_ano = fim.replace(year=fim.year - 1, day=28)
+    pct_ant, _ = desde_janeiro(um_ano)
+    out = {"ano": fim.year, "ate": fim.isoformat(), "dias": dias, "renovavel_pct": pct_ano,
+           "ano_anterior_pct": pct_ant, "oficial": None, "estimativa": None, "meta_pct": None}
+    q = ler_csv("renovaveis/quota_renovaveis.csv", dtype={"ano": str, "pais": str, "estado": str})
+    q = q[(q["pais"] == "PT") & q["eletricidade"].notna()].sort_values("ano")
+    if len(q):
+        u = q.iloc[-1]
+        out["oficial"] = {"ano": u["ano"], "pct": num(u["eletricidade"]),
+                          "provisorio": "p" in (u["estado"] if isinstance(u["estado"], str) else ""),
+                          "previsto_pct": None}
+    # A estimativa própria na conta da meta: a do ano em curso quando já é fiável (período até 30/09 ou
+    # mais); senão, a do ano anterior completo, enquanto o Eurostat não publica o oficial
+    try:
+        est = ler_csv("renovaveis/estimativa_eletricidade.csv", dtype={"ate": str, "oficial": str})
+        est = est.set_index("ano")
+        escolha = None
+        if fim.year in est.index and int(est.loc[fim.year, "fiavel"]) == 1:
+            escolha = fim.year
+        elif (fim.year - 1) in est.index and str(est.loc[fim.year - 1, "oficial"]).strip() in ("", "nan"):
+            escolha = fim.year - 1
+        if escolha is not None:
+            e = est.loc[escolha]
+            out["estimativa"] = {"ano": int(escolha), "ate": e["ate"], "pct": num(e["estimativa"]),
+                                 "ano_completo": int(e["ano_completo"]) == 1}
+    except (OSError, KeyError, ValueError) as e:
+        print(f"   ⚠️  estimativa da meta 2030: {type(e).__name__}: {e}")
+    with open(os.path.join(DATA, "renovaveis", "metas_pnec2030.json"), encoding="utf-8") as f:
+        metas = json.load(f)
+    m = next((x for x in metas.get("metas", []) if x.get("id") == "renovaveis_eletricidade"), None)
+    if m:
+        out["meta_pct"] = num(m.get("meta_2030"))
+        # O que o plano previa para o ano do último valor oficial (a trajetória do PNEC), se previa
+        if out["oficial"] and str(out["oficial"]["ano"]) in (m.get("trajetoria") or {}):
+            out["oficial"]["previsto_pct"] = num(m["trajetoria"][str(out["oficial"]["ano"])])
     return out
 
 
