@@ -869,7 +869,7 @@
     "A maioria das estações dá um valor por hora; algumas (as de Espanha, por exemplo) de 15 em 15 minutos e as de rega do Alentejo um por dia. As horas são o início do intervalo, em UTC (data_utc). O InfoÁgua dá a hora sem fuso: é tratada como hora de Lisboa. A chave de cada albufeira é a coluna do producao-albufeiras-snirh ou, nas que lá não estão, o nome com a mesma regra (minúsculas, sem acentos, «_»).",
     "Valores de tempo real, como a APA os publica no InfoÁgua: a percentagem pode diferir um pouco da do producao-albufeiras-snirh (valor diário do SNIRH), e o caudal afluente nem sempre vem em todas as horas."
    ],
-   "bytes": 105399,
+   "bytes": 105320,
    "cadencia": "de hora a hora",
    "caminho": "data/producao/albufeiras_agora.json",
    "descricao": "Volume armazenado (% da capacidade, como a APA o publica), cota (m) e caudais afluente e efluente (m3/s), de hora a hora, nas últimas 48 horas, nas albufeiras do todas as estações de albufeira do InfoÁgua (62 em novembro de 2026, 9 delas em Espanha, junto à fronteira). Fonte: APA (InfoÁgua).",
@@ -888,7 +888,7 @@
     "Uma linha por valor publicado: na maioria das estações, um por hora; nalgumas, de 15 em 15 minutos; nas de rega do Alentejo, um por dia.",
     "Começa com as 48 horas antes da primeira recolha (21/11/2026): o InfoÁgua não guarda mais. Uma hora que a APA não publicou, ou que caiu numa corrida falhada há mais de 48 h, fica em falta."
    ],
-   "bytes": 852589,
+   "bytes": 855681,
    "cadencia": "de hora a hora",
    "caminho": "data/producao/albufeiras-horario/",
    "colunas": [
@@ -905,7 +905,7 @@
    "formato": "csv",
    "grupo": "producao",
    "id": "producao-albufeiras-horario",
-   "linhas": 13199,
+   "linhas": 13246,
    "padrao": "data/producao/albufeiras-horario/albufeiras_horario_*.csv",
    "titulo": "Albufeiras — histórico de hora a hora",
    "tolerancia_dias": 1,
@@ -1816,6 +1816,180 @@
   },
   {
    "avisos": [
+    "EU27_2020 (União Europeia a 27) e EA (zona euro) são médias calculadas pelo Eurostat, pesadas pelo consumo de cada país; EL é a Grécia.",
+    "estado junta as marcas do Eurostat dos valores da linha: e estimado, p provisório, d definição diferente, b quebra de série, n pouco significativo, u pouco fiável.",
+    "Não é a percentagem da produção: a eletricidade conta a hídrica e a eólica de um ano médio, sobre o consumo bruto com as importações, e sem a bombagem.",
+    "O último ano sai primeiro só com o total e a eletricidade (provisórios)."
+   ],
+   "bytes": 27558,
+   "cadencia": "anual (verificada 1x/semana)",
+   "caminho": "data/renovaveis/quota_renovaveis.csv",
+   "colunas": [
+    "ano",
+    "pais",
+    "total",
+    "eletricidade",
+    "transportes",
+    "aquecimento_arrefecimento",
+    "estado"
+   ],
+   "descricao": "Por ano desde 2004 e por país europeu: a percentagem de renováveis no consumo final bruto de energia, na eletricidade, nos transportes e no aquecimento e arrefecimento, na conta da Diretiva das Renováveis (hídrica e eólica normalizadas). Fonte: Eurostat (nrg_ind_ren).",
+   "ficheiros": 1,
+   "formato": "csv",
+   "grupo": "renovaveis",
+   "id": "renovaveis-quotas",
+   "linhas": 795,
+   "titulo": "Quota de renováveis por país (como a conta a meta)",
+   "tolerancia_dias": 700,
+   "ultima_data": "2025-12-31",
+   "url": "https://dados.tiagofelicia.pt/data/renovaveis/quota_renovaveis.csv"
+  },
+  {
+   "avisos": [
+    "EU27_2020 (União Europeia a 27) e EA (zona euro) são médias calculadas pelo Eurostat, pesadas pelo consumo de cada país; EL é a Grécia.",
+    "estado junta as marcas do Eurostat dos valores da linha: e estimado, p provisório, d definição diferente, b quebra de série, n pouco significativo, u pouco fiável.",
+    "As baterias não estão nesta série."
+   ],
+   "bytes": 73768,
+   "cadencia": "anual (verificada 1x/semana)",
+   "caminho": "data/renovaveis/potencia_renovavel.csv",
+   "colunas": [
+    "ano",
+    "pais",
+    "hidrica",
+    "hidrica_pura",
+    "hidrica_mista",
+    "hidrica_bombagem_pura",
+    "eolica",
+    "eolica_terra",
+    "eolica_mar",
+    "solar_fv",
+    "solar_termica",
+    "geotermica",
+    "ondas",
+    "biomassa_solida",
+    "biogas",
+    "residuos_urbanos",
+    "estado"
+   ],
+   "descricao": "Por ano desde 1995 e por país europeu: a potência elétrica instalada no fim do ano (MW) da hídrica (pura, mista e bombagem pura), da eólica (em terra e no mar), da solar fotovoltaica e térmica, da geotérmica, das ondas, da biomassa sólida, do biogás e dos resíduos urbanos. Fonte: Eurostat (nrg_inf_epcrw).",
+   "ficheiros": 1,
+   "formato": "csv",
+   "grupo": "renovaveis",
+   "id": "renovaveis-potencia",
+   "linhas": 1195,
+   "titulo": "Potência renovável instalada por país",
+   "tolerancia_dias": 760,
+   "ultima_data": "2024-12-31",
+   "url": "https://dados.tiagofelicia.pt/data/renovaveis/potencia_renovavel.csv"
+  },
+  {
+   "avisos": [
+    "EU27_2020 (União Europeia a 27) e EA (zona euro) são médias calculadas pelo Eurostat, pesadas pelo consumo de cada país; EL é a Grécia.",
+    "estado junta as marcas do Eurostat dos valores da linha: e estimado, p provisório, d definição diferente, b quebra de série, n pouco significativo, u pouco fiável.",
+    "Produção BRUTA: com o consumo das próprias centrais e o solar em autoconsumo; não bate com a produção da REN (líquida, só a que entra na rede)."
+   ],
+   "bytes": 55148,
+   "cadencia": "anual (verificada 1x/semana)",
+   "caminho": "data/renovaveis/producao_eletricidade.csv",
+   "colunas": [
+    "ano",
+    "pais",
+    "total",
+    "renovavel",
+    "hidrica",
+    "hidrica_bombagem",
+    "eolica",
+    "solar_fv",
+    "estado"
+   ],
+   "descricao": "Por ano desde 1995 e por país europeu: a produção bruta de eletricidade (GWh), a parte renovável, a hídrica sem a bombagem, a de bombagem, a eólica e a solar fotovoltaica. Fonte: Eurostat (nrg_bal_peh).",
+   "ficheiros": 1,
+   "formato": "csv",
+   "grupo": "renovaveis",
+   "id": "renovaveis-producao-eletricidade",
+   "linhas": 1154,
+   "titulo": "Produção bruta de eletricidade por fonte, por país",
+   "tolerancia_dias": 760,
+   "ultima_data": "2024-12-31",
+   "url": "https://dados.tiagofelicia.pt/data/renovaveis/producao_eletricidade.csv"
+  },
+  {
+   "avisos": [
+    "EU27_2020 (União Europeia a 27) e EA (zona euro) são médias calculadas pelo Eurostat, pesadas pelo consumo de cada país; EL é a Grécia.",
+    "estado junta as marcas do Eurostat dos valores da linha: e estimado, p provisório, d definição diferente, b quebra de série, n pouco significativo, u pouco fiável."
+   ],
+   "bytes": 35676,
+   "cadencia": "anual (verificada 1x/semana)",
+   "caminho": "data/renovaveis/balanco_eletricidade.csv",
+   "colunas": [
+    "ano",
+    "pais",
+    "producao_bruta",
+    "importacao",
+    "exportacao",
+    "estado"
+   ],
+   "descricao": "Por ano desde 1995 e por país europeu: a produção bruta, a importação e a exportação de eletricidade (GWh). O consumo bruto da meta das renováveis é producao_bruta + importacao − exportacao. Fonte: Eurostat (nrg_cb_e).",
+   "ficheiros": 1,
+   "formato": "csv",
+   "grupo": "renovaveis",
+   "id": "renovaveis-balanco-eletricidade",
+   "linhas": 1234,
+   "titulo": "Produção bruta, importação e exportação de eletricidade, por país",
+   "tolerancia_dias": 700,
+   "ultima_data": "2025-12-31",
+   "url": "https://dados.tiagofelicia.pt/data/renovaveis/balanco_eletricidade.csv"
+  },
+  {
+   "avisos": [
+    "É uma previsão própria, não o valor oficial: de 2014 a 2025, com o ano anterior como base, falhou o oficial em 0,7 pontos em média (no máximo 1,5).",
+    "Num ano a meio, só é fiável a partir de 30 de setembro (coluna fiavel): o inverno pesa muito, e até março falha 13 pontos em média."
+   ],
+   "bytes": 948,
+   "cadencia": "diária",
+   "caminho": "data/renovaveis/estimativa_eletricidade.csv",
+   "colunas": [
+    "ano",
+    "ate",
+    "dias",
+    "ano_completo",
+    "fiavel",
+    "estimativa",
+    "estimativa_sem_correcao",
+    "correcao",
+    "ano_base",
+    "sem_normalizacao",
+    "oficial",
+    "erro"
+   ],
+   "descricao": "Por ano desde 2014: a percentagem de eletricidade renovável de Portugal na conta da Diretiva das Renováveis (hídrica e eólica normalizadas), estimada com os dados diários da REN para o ano em curso e para os anos que o Eurostat ainda não publicou; ao lado, a conta da REN sem normalização e, nos anos já publicados, o valor oficial e o erro da estimativa.",
+   "ficheiros": 1,
+   "formato": "csv",
+   "grupo": "renovaveis",
+   "id": "renovaveis-estimativa-eletricidade",
+   "linhas": 13,
+   "titulo": "Estimativa própria da eletricidade renovável na conta da meta",
+   "tolerancia_dias": 3,
+   "ultima_data": "2026-11-29",
+   "url": "https://dados.tiagofelicia.pt/data/renovaveis/estimativa_eletricidade.csv"
+  },
+  {
+   "bytes": 3558,
+   "cadencia": "quando o plano muda",
+   "caminho": "data/renovaveis/metas_pnec2030.json",
+   "descricao": "As metas do Plano Nacional de Energia e Clima 2030 revisto: renováveis na eletricidade (93%), no consumo final de energia (51%), no aquecimento e arrefecimento (63%) e nos transportes (29%), potência solar, eólica, de baterias, de bombagem e de eletrolisadores, interligações e emissões, com a meta anterior, o que o plano previa para os anos intermédios, a série que mede cada uma e a tabela e a página do plano.",
+   "ficheiros": 1,
+   "formato": "json",
+   "grupo": "renovaveis",
+   "id": "renovaveis-metas-pnec2030",
+   "titulo": "Metas de Portugal para 2030 (PNEC 2030)",
+   "tolerancia_dias": 400,
+   "ultima_data": null,
+   "url": "https://dados.tiagofelicia.pt/data/renovaveis/metas_pnec2030.json"
+  },
+  {
+   "avisos": [
     "Os dias são dias de MERCADO (hora de Espanha): o período 1 começa às 23:00 do dia anterior em hora de Portugal.",
     "A chave é (data_iso, periodo). Nos dias de mudança de hora o 'intervalo' repete-se ou salta; o 'data_utc' não.",
     "Em 137 períodos de 18 dias (fevereiro de 2026 e 09/05/2026) o erc_total_eur publicado pela REN fica abaixo da soma das componentes (241 371 EUR no conjunto). Os valores são guardados como a fonte os dá; nos restantes períodos a diferença é de arredondamento (< 0,01 EUR)."
@@ -1984,7 +2158,7 @@
     "No OMIE, um quarto de hora conta se o seu dia de mercado já foi leiloado: em hora de Portugal, o último dia publicado acaba às 23:00.",
     "Os blocos que falharam vêm a null e são listados em 'erros'."
    ],
-   "bytes": 25767,
+   "bytes": 26041,
    "cadencia": "a cada actualização",
    "caminho": "data/resumo/resumo_dia.json",
    "descricao": "Para a página Resumo do dia do site, tudo já calculado num só ficheiro (~20 KB): o OMIE PT de hoje, de amanhã e dos últimos 14 dias em hora de Portugal e em hora de mercado (CET), com o OMIE ES do dia de mercado, o contexto desde 2010 e os novos máximos e mínimos quarto-horários; o preço final nos tarifários indexados (mediana e intervalo); Portugal entre as zonas de preço europeias; o índice MIBGAS PT e ES; os futuros OMIP PT e MIBGAS ES do mês, do trimestre e do ano seguintes, com a variação face à sessão anterior e a uma semana; o ERC (último dia, 7 dias, mês e a previsão própria); a produção por fonte do último dia completo da REN (com o perfil quarto-horário, os picos, os recordes desde 2010 e as comparações), as emissões de CO2 e a de hoje até agora, o consumo e o abastecimento; a água nas albufeiras (SNIRH e InfoÁgua); as reservas de gás PT, ES e UE; e os leilões de CO2.",
@@ -2002,7 +2176,7 @@
     "Os dias de 23/10 a 29/11/2026, antes da página, foram reconstruídos com o estado deste repositório no fim de cada dia (o último commit antes da meia-noite de Lisboa). Antes de 23/10/2026 os ficheiros ainda não tinham data_utc e não dá para os reconstruir.",
     "Nesses dias faltam as albufeiras até 30/10 e as reservas de gás até 22/11 (o bloco vem a null e o motivo em 'erros')."
    ],
-   "bytes": 958738,
+   "bytes": 959012,
    "cadencia": "1 ficheiro por dia",
    "caminho": "data/resumo/",
    "descricao": "O resumo de cada dia, como ficou na última atualização desse dia, num ficheiro por dia (resumo_AAAA-MM-DD.json), numa pasta por ano, desde 23/10/2026. O mesmo formato do resumo_dia.json.",
@@ -2080,7 +2254,7 @@
    "url": "https://dados.tiagofelicia.pt/data/regulado/tos_municipios.json"
   }
  ],
- "gerado_em": "2026-11-30T21:16:54+00:00",
+ "gerado_em": "2026-11-30T21:51:54+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -2092,6 +2266,7 @@
   "producao": "Produção elétrica",
   "referencia": "Tabelas de referência",
   "regulado": "Dados regulados (ERSE / E-Redes)",
+  "renovaveis": "Renováveis e metas 2030 (Eurostat, PNEC 2030)",
   "resumo": "Resumo do dia"
  },
  "licenca": "CC BY 4.0",
@@ -2105,8 +2280,8 @@
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 617246452,
-  "datasets": 70,
-  "ficheiros": 2411
+  "bytes": 617446669,
+  "datasets": 76,
+  "ficheiros": 2417
  }
 }
