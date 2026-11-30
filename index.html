@@ -411,6 +411,38 @@ const recordes = await r.json();</code></pre>
 </section>
 
 <section>
+  <h2>🌱 Renováveis e metas 2030 — <code>data/renovaveis/</code></h2>
+  <p>A percentagem de renováveis e a potência renovável instalada em cada país europeu, como as conta o
+     Eurostat (a mesma conta das metas europeias), e as metas de Portugal para 2030 (PNEC 2030). Na página
+     <a href="https://www.tiagofelicia.pt/meta-2030" rel="noopener">Meta 2030 das renováveis</a>.</p>
+  <table>
+    <tr><th>Ficheiro</th><th>Conteúdo</th><th>Atualização</th></tr>
+    <tr><td><a href="data/renovaveis/quota_renovaveis.csv">quota_renovaveis.csv</a></td>
+        <td>Renováveis no consumo final de energia, na eletricidade, nos transportes e no aquecimento e arrefecimento, por ano desde 2004 e por país, em %. Fonte: Eurostat (nrg_ind_ren).</td>
+        <td>Anual</td></tr>
+    <tr><td><a href="data/renovaveis/potencia_renovavel.csv">potencia_renovavel.csv</a></td>
+        <td>Potência instalada no fim de cada ano, desde 1995, por país e tecnologia (hídrica, eólica em terra e no mar, solar, geotérmica, ondas, biomassa, biogás, resíduos), em MW. Fonte: Eurostat (nrg_inf_epcrw).</td>
+        <td>Anual</td></tr>
+    <tr><td><a href="data/renovaveis/producao_eletricidade.csv">producao_eletricidade.csv</a>,
+            <a href="data/renovaveis/balanco_eletricidade.csv">balanco_eletricidade.csv</a></td>
+        <td>Produção bruta de eletricidade por fonte, importação e exportação, por ano desde 1995 e por país, em GWh. Fonte: Eurostat (nrg_bal_peh, nrg_cb_e).</td>
+        <td>Anual</td></tr>
+    <tr><td><a href="data/renovaveis/estimativa_eletricidade.csv">estimativa_eletricidade.csv</a></td>
+        <td>Estimativa própria da eletricidade renovável de Portugal na conta da meta, para o ano em curso (fiável a partir de 30 de setembro) e os anos que o Eurostat ainda não publicou, com a conta da REN ao lado e o erro nos anos já publicados (0,7 pontos em média, 2014–2025).</td>
+        <td>Diária</td></tr>
+    <tr><td><a href="data/renovaveis/metas_pnec2030.json">metas_pnec2030.json</a></td>
+        <td>As metas de Portugal para 2030 (eletricidade 93%, consumo final 51%, aquecimento e arrefecimento 63%, transportes 29%, solar, eólica, baterias, bombagem, eletrolisadores, interligações, emissões), com a meta anterior, o que o plano previa para os anos intermédios e a tabela e a página do plano.</td>
+        <td>Quando o plano muda</td></tr>
+    <tr><td><a href="data/renovaveis/metadata.json">metadata.json</a></td>
+        <td>A data da última atualização do Eurostat e o primeiro e o último ano de cada ficheiro.</td>
+        <td>Quando os dados mudam</td></tr>
+  </table>
+  <p class="nota">Não é a percentagem da produção: na eletricidade, a hídrica e a eólica entram com a
+     produção de um ano médio (normalizadas) e a base é o consumo bruto, com as importações. O último ano
+     sai primeiro provisório (<code>p</code> no <code>estado</code>).</p>
+</section>
+
+<section>
   <h2>🔤 Referência — <code>data/referencia/</code></h2>
   <table>
     <tr><th>Ficheiro</th><th>Conteúdo</th><th>Atualização</th></tr>

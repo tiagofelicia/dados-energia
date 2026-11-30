@@ -57,6 +57,7 @@ data/
 ├── resumo/      O resumo de cada dia dos mercados de energia, já calculado
 ├── emissoes/     Intensidade carbónica (da produção e do consumo), origem das importações e preço do CO2
 ├── precos-consumidor/  Preços da eletricidade e do gás nas famílias e nas empresas, por país (Eurostat)
+├── renovaveis/   Quota de renováveis e potência instalada por país (Eurostat), e as metas do PNEC 2030
 ├── erc/          Encargos de regulação imputados ao consumo (REN)
 ├── referencia/   Tabelas de referência (tecnologias, vocabulários)
 ├── regulado/     Dados regulados ERSE/E-Redes (atualização anual)
@@ -431,6 +432,26 @@ Colunas dos componentes (€/kWh, por `ano`, `pais` e `banda`): `energia_forneci
 - As médias da UE e da zona euro são do Eurostat, pesadas pelo consumo de cada país (não são a média simples dos países).
 - Uma faixa que um país não publica (confidencial ou sem consumidores) não tem linha. Um preço pode ser negativo: nos Países Baixos, as famílias da faixa DA pagaram −0,92 €/kWh em 2022, porque a devolução fixa do imposto sobre a energia é maior do que a conta.
 - Os valores são os do Eurostat, sem alterações; a moeda nacional (NAC) não entra.
+
+### `data/renovaveis/` — Renováveis e metas 2030 (Eurostat, PNEC 2030)
+
+A percentagem de renováveis e a potência renovável instalada em cada país europeu, como as conta o Eurostat (a mesma conta das metas europeias), e as metas de Portugal para 2030 do Plano Nacional de Energia e Clima (PNEC 2030). É a página [/meta-2030](https://www.tiagofelicia.pt/meta-2030) do site, e entra no Balanço Histórico e no Resumo do dia.
+
+| Ficheiro | Conteúdo | Atualização |
+|---|---|---|
+| `quota_renovaveis.csv` | **Quota de renováveis**, por ano desde 2004 e por país: `total` (no consumo final bruto de energia), `eletricidade` (RES-E), `transportes` (RES-T) e `aquecimento_arrefecimento` (RES-H&C), em %, e o `estado` (marcas do Eurostat). Fonte: Eurostat, `nrg_ind_ren` | Anual (verificada 1×/semana) |
+| `potencia_renovavel.csv` | **Potência instalada** no fim de cada ano, desde 1995, por país, em MW: `hidrica` (= `hidrica_pura` + `hidrica_mista` + `hidrica_bombagem_pura`), `eolica` (= `eolica_terra` + `eolica_mar`), `solar_fv`, `solar_termica`, `geotermica`, `ondas`, `biomassa_solida`, `biogas`, `residuos_urbanos` e o `estado`. Fonte: Eurostat, `nrg_inf_epcrw` | Anual (verificada 1×/semana) |
+| `producao_eletricidade.csv` | **Produção bruta de eletricidade**, por ano desde 1995 e por país, em GWh: `total`, `renovavel` (sem a bombagem), `hidrica` (sem a bombagem), `hidrica_bombagem`, `eolica`, `solar_fv` e o `estado`. Fonte: Eurostat, `nrg_bal_peh` | Anual (verificada 1×/semana) |
+| `balanco_eletricidade.csv` | **O balanço da eletricidade**, por ano desde 1995 e por país, em GWh: `producao_bruta`, `importacao`, `exportacao` e o `estado`. O consumo bruto da meta é `producao_bruta + importacao − exportacao`. Fonte: Eurostat, `nrg_cb_e` | Anual (verificada 1×/semana) |
+| `estimativa_eletricidade.csv` | **Estimativa própria da eletricidade renovável de Portugal na conta da meta**, por ano desde 2014: `ano`, `ate` e `dias` (o período, de 1 de janeiro), `ano_completo`, `fiavel` (1 se o período chega a 30 de setembro ou o ano está completo), `estimativa` (%), `estimativa_sem_correcao`, `correcao`, `ano_base` (o ano do Eurostat de onde vêm os fatores), `sem_normalizacao` (a conta da REN do mesmo período), `oficial` e `erro` (nos anos já publicados). Gerada por `scripts/gerar_estimativa_renovaveis.py` | Diária |
+| `metas_pnec2030.json` | **As metas de Portugal para 2030**: por meta, o `id`, o `nome`, a `unidade`, a `meta_2030`, a meta `anterior` (do PNEC de 2020), o `previsto_2025` e a `trajetoria` (o que o plano previa para os anos intermédios), uma `nota`, a `serie` deste conjunto que a mede (`ficheiro:coluna`) e a `fonte` (a tabela e a página do plano); e o plano, o diploma que o aprovou e a ligação para o PDF | Quando o plano muda |
+| `metadata.json` | Por ficheiro: o código e o título do Eurostat, a data da última atualização lá, o primeiro e o último ano, as linhas e os países. Em `grupos`, o último ano de Portugal (`quotas`: eletricidade; `potencia`: solar) e o dia em que acaba | Quando os dados mudam |
+
+- **Não é a percentagem da produção.** A conta da Diretiva das Renováveis (a das metas) usa, na eletricidade, a hídrica e a eólica de um ano médio (normalizadas: a hídrica com a média de 15 anos por MW instalado, a eólica com a de 5), não conta a bombagem e divide pelo consumo bruto de eletricidade, com as importações. A conta da REN («as renováveis abasteceram X% do consumo») usa a produção real: num ano seco, como 2022, dá muito menos (49,3% contra 61,0%); num ano chuvoso, mais.
+- O Eurostat publica as quotas de um ano no ano seguinte, primeiro só o `total` e a `eletricidade`, provisórios (`p`), e revê-os depois; a potência instalada sai perto de dois anos depois do fim do ano.
+- **A estimativa própria** faz a conta da meta com os dados diários da REN (`data/agregados/producao_diario.csv`): a hídrica com a média dos últimos 15 anos por MW instalado e a eólica com a dos últimos 5, cada ano no mesmo período (de 1 de janeiro até ao mesmo dia); cada parcela passa à escala do Eurostat (produção bruta, autoconsumo, consumo bruto com as importações) com os números do `ano_base`, e corrige-se o desvio que a conta teve nesse ano face ao oficial. Nos anos já publicados, a linha é a estimativa que se teria feito com o ano anterior como base: de 2014 a 2025 falhou o oficial em 0,7 pontos em média (no máximo 1,5). Num ano a meio, o inverno pesa muito: até 31 de março falha 13 pontos em média, até 30 de setembro 0,5; por isso a coluna `fiavel`.
+- As metas do PNEC 2030 revisto: aprovado pela Resolução da Assembleia da República n.º 127/2025, de 10 de abril (versão final entregue à Comissão Europeia em novembro de 2024). A meta da eletricidade (93%) é na conta do Eurostat (SHARES) e não conta a eletricidade usada para produzir hidrogénio; o plano prevê ainda que 96% da eletricidade produzida em 2030 seja renovável, contando com essa. As trajetórias vêm das Tabelas 9 e 10 do plano (p. 50–51; para 2025, 86% na eletricidade e 40% em toda a energia) e a potência da Tabela 11 (p. 61).
+- Os valores são os do Eurostat, sem alterações. `EU27_2020` é a UE a 27; `EL` é a Grécia.
 
 ### `data/erc/` — Encargos de regulação imputados ao consumo (REN)
 
