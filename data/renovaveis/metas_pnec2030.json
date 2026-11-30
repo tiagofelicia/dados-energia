@@ -1,0 +1,131 @@
+{
+ "plano": "Plano Nacional de Energia e Clima 2030 (PNEC 2030), revisto",
+ "aprovacao": "Resolução da Assembleia da República n.º 127/2025, de 10 de abril",
+ "url": "https://apambiente.pt/sites/default/files/_Clima/20241118_pnec2030_para_aprov_ar.pdf",
+ "metas": [
+  {
+   "id": "renovaveis_eletricidade",
+   "nome": "Renováveis na eletricidade",
+   "unidade": "%",
+   "meta_2030": 93,
+   "anterior": 80,
+   "previsto_2025": 86,
+   "trajetoria": {
+    "2025": 86,
+    "2030": 93
+   },
+   "nota": "na conta do Eurostat (SHARES), sem a eletricidade para produzir hidrogénio; o plano prevê que 96% da eletricidade produzida em 2030 seja renovável, contando com essa",
+   "serie": "quota_renovaveis.csv:eletricidade",
+   "fonte": "Tabela 10, p. 51"
+  },
+  {
+   "id": "renovaveis_consumo_final",
+   "nome": "Renováveis no consumo final de energia",
+   "unidade": "%",
+   "meta_2030": 51,
+   "anterior": 47,
+   "previsto_2025": 40,
+   "trajetoria": {
+    "2020": 31,
+    "2022": 34,
+    "2025": 40,
+    "2027": 44,
+    "2030": 51
+   },
+   "serie": "quota_renovaveis.csv:total",
+   "fonte": "Tabela 9, p. 50"
+  },
+  {
+   "id": "renovaveis_aquecimento",
+   "nome": "Renováveis no aquecimento e arrefecimento",
+   "unidade": "%",
+   "meta_2030": 63,
+   "anterior": 38,
+   "previsto_2025": 46,
+   "trajetoria": {
+    "2025": 46,
+    "2030": 63
+   },
+   "serie": "quota_renovaveis.csv:aquecimento_arrefecimento",
+   "fonte": "Tabela 10, p. 51"
+  },
+  {
+   "id": "renovaveis_transportes",
+   "nome": "Renováveis nos transportes",
+   "unidade": "%",
+   "meta_2030": 29,
+   "anterior": 20,
+   "previsto_2025": 19,
+   "trajetoria": {
+    "2025": 19,
+    "2030": 29
+   },
+   "nota": "com pelo menos 1,9% de biocombustíveis e biogás do anexo IX, parte B, da Diretiva das Renováveis",
+   "serie": "quota_renovaveis.csv:transportes",
+   "fonte": "Tabela 10, p. 51"
+  },
+  {
+   "id": "solar",
+   "nome": "Solar fotovoltaico",
+   "unidade": "GW",
+   "meta_2030": 20.8,
+   "previsto_2025": 8.4,
+   "nota": "15,1 GW centralizado e 5,7 GW descentralizado (autoconsumo); inclui o solar para produzir hidrogénio",
+   "serie": "potencia_renovavel.csv:solar_fv",
+   "fonte": "Tabela 11, p. 61"
+  },
+  {
+   "id": "eolica",
+   "nome": "Eólica",
+   "unidade": "GW",
+   "meta_2030": 12.4,
+   "previsto_2025": 6.3,
+   "nota": "10,4 GW em terra e 2,0 GW no mar; inclui a eólica para produzir hidrogénio",
+   "serie": "potencia_renovavel.csv:eolica",
+   "fonte": "Tabela 11, p. 61"
+  },
+  {
+   "id": "baterias",
+   "nome": "Baterias",
+   "unidade": "GW",
+   "meta_2030": 2.0,
+   "previsto_2025": 0.5,
+   "fonte": "Tabela 27, p. 79"
+  },
+  {
+   "id": "bombagem",
+   "nome": "Hídrica com bombagem",
+   "unidade": "GW",
+   "meta_2030": 3.9,
+   "previsto_2025": 3.6,
+   "nota": "de 8,1 GW de hídrica",
+   "fonte": "Tabela 27, p. 79"
+  },
+  {
+   "id": "eletrolisadores",
+   "nome": "Eletrolisadores (hidrogénio)",
+   "unidade": "GW",
+   "meta_2030": 3.0,
+   "nota": "capacidade de produção (output), com cerca de 8,6 GW de renováveis novas dedicadas",
+   "fonte": "p. 55"
+  },
+  {
+   "id": "interligacoes",
+   "nome": "Interligações elétricas",
+   "unidade": "%",
+   "meta_2030": 15,
+   "anterior": 15,
+   "nota": "capacidade de interligação face à potência instalada",
+   "fonte": "Tabela 29, p. 80"
+  },
+  {
+   "id": "emissoes",
+   "nome": "Emissões de gases com efeito de estufa",
+   "unidade": "%",
+   "meta_2030": -55,
+   "anterior": "−45% a −55%",
+   "nota": "face a 2005, sem o uso do solo e as florestas (LULUCF)",
+   "fonte": "Tabela 2, p. 21"
+  }
+ ]
+}

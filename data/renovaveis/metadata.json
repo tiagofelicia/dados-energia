@@ -1,0 +1,64 @@
+{
+ "fonte": "Eurostat (nrg_ind_ren, nrg_inf_epcrw, nrg_bal_peh, nrg_cb_e); metas: PNEC 2030",
+ "nota": "Quotas em % (critério da Diretiva das Renováveis), potência em MW, produção e balanço em GWh. Ver o README.",
+ "grupos": {
+  "balanco": {
+   "ultimo_ano": "2025",
+   "data_fim": "2025-12-31"
+  },
+  "potencia": {
+   "ultimo_ano": "2024",
+   "data_fim": "2024-12-31"
+  },
+  "producao": {
+   "ultimo_ano": "2024",
+   "data_fim": "2024-12-31"
+  },
+  "quotas": {
+   "ultimo_ano": "2025",
+   "data_fim": "2025-12-31"
+  }
+ },
+ "ficheiros": {
+  "quota_renovaveis.csv": {
+   "codigo_eurostat": "nrg_ind_ren",
+   "titulo_eurostat": "Main indicators - share of renewable energy",
+   "url_eurostat": "https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ren/default/table?lang=en",
+   "atualizado_eurostat": "2026-09-15T23:00:00+0200",
+   "primeiro_ano": "2004",
+   "ultimo_ano": "2025",
+   "linhas": 795,
+   "paises": 38
+  },
+  "potencia_renovavel.csv": {
+   "codigo_eurostat": "nrg_inf_epcrw",
+   "titulo_eurostat": "Renewables and wastes' electricity production capacities",
+   "url_eurostat": "https://ec.europa.eu/eurostat/databrowser/view/nrg_inf_epcrw/default/table?lang=en",
+   "atualizado_eurostat": "2026-10-09T23:00:00+0200",
+   "primeiro_ano": "1995",
+   "ultimo_ano": "2024",
+   "linhas": 1195,
+   "paises": 43
+  },
+  "producao_eletricidade.csv": {
+   "codigo_eurostat": "nrg_bal_peh",
+   "titulo_eurostat": "Electricity and derived heat production by type of fuel",
+   "url_eurostat": "https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_peh/default/table?lang=en",
+   "atualizado_eurostat": "2026-06-02T23:00:00+0200",
+   "primeiro_ano": "1995",
+   "ultimo_ano": "2024",
+   "linhas": 1154,
+   "paises": 41
+  },
+  "balanco_eletricidade.csv": {
+   "codigo_eurostat": "nrg_cb_e",
+   "titulo_eurostat": "Electricity supply, transformation and consumption - annual data",
+   "url_eurostat": "https://ec.europa.eu/eurostat/databrowser/view/nrg_cb_e/default/table?lang=en",
+   "atualizado_eurostat": "2026-10-22T23:00:00+0200",
+   "primeiro_ano": "1995",
+   "ultimo_ano": "2025",
+   "linhas": 1234,
+   "paises": 43
+  }
+ }
+}
