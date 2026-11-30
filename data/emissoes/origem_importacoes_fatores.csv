@@ -1,0 +1,12 @@
+tecnologia,categoria,gco2eq_kwh,proveniencia
+hidrica,renovavel,24,IPCC AR5 — Hydropower
+eolica,renovavel,11,IPCC AR5 — Wind onshore
+solar,renovavel,48,IPCC AR5 — Solar PV utility
+biomassa,renovavel,230,IPCC AR5 — Biomass dedicated
+outras_renov,renovavel,230,"Assunção: como a biomassa (em Espanha, sobretudo biogás)"
+nuclear,nuclear,12,IPCC AR5 — Nuclear
+gas,fossil,490,IPCC AR5 — Gas combined cycle
+carvao,fossil,820,IPCC AR5 — Coal PC
+petroleo,fossil,700,Assunção: como a Outra Térmica portuguesa
+residuos,outros,700,Assunção: como a Outra Térmica portuguesa
+outros,outros,700,Assunção: como a Outra Térmica portuguesa
