@@ -233,7 +233,7 @@
    "url": "https://dados.tiagofelicia.pt/data/omie/records_omie.json"
   },
   {
-   "bytes": 8159,
+   "bytes": 6896,
    "cadencia": "a cada actualização",
    "caminho": "data/omie/hoje.json",
    "descricao": "Preços de hoje e de amanhã para dashboards e widgets (~8 KB).",
@@ -255,7 +255,7 @@
    ],
    "titulo": "Instantâneo OMIE do dia",
    "tolerancia_dias": 1,
-   "ultima_data": "2026-11-29",
+   "ultima_data": "2026-11-30",
    "url": "https://dados.tiagofelicia.pt/data/omie/hoje.json"
   },
   {
@@ -818,7 +818,7 @@
     "A maioria das estações dá um valor por hora; algumas (as de Espanha, por exemplo) de 15 em 15 minutos e as de rega do Alentejo um por dia. As horas são o início do intervalo, em UTC (data_utc). O InfoÁgua dá a hora sem fuso: é tratada como hora de Lisboa. A chave de cada albufeira é a coluna do producao-albufeiras-snirh ou, nas que lá não estão, o nome com a mesma regra (minúsculas, sem acentos, «_»).",
     "Valores de tempo real, como a APA os publica no InfoÁgua: a percentagem pode diferir um pouco da do producao-albufeiras-snirh (valor diário do SNIRH), e o caudal afluente nem sempre vem em todas as horas."
    ],
-   "bytes": 100756,
+   "bytes": 100751,
    "cadencia": "de hora a hora",
    "caminho": "data/producao/albufeiras_agora.json",
    "descricao": "Volume armazenado (% da capacidade, como a APA o publica), cota (m) e caudais afluente e efluente (m3/s), de hora a hora, nas últimas 48 horas, nas albufeiras do todas as estações de albufeira do InfoÁgua (62 em novembro de 2026, 9 delas em Espanha, junto à fronteira). Fonte: APA (InfoÁgua).",
@@ -837,7 +837,7 @@
     "Uma linha por valor publicado: na maioria das estações, um por hora; nalgumas, de 15 em 15 minutos; nas de rega do Alentejo, um por dia.",
     "Começa com as 48 horas antes da primeira recolha (21/11/2026): o InfoÁgua não guarda mais. Uma hora que a APA não publicou, ou que caiu numa corrida falhada há mais de 48 h, fica em falta."
    ],
-   "bytes": 776289,
+   "bytes": 778710,
    "cadencia": "de hora a hora",
    "caminho": "data/producao/albufeiras-horario/",
    "colunas": [
@@ -854,7 +854,7 @@
    "formato": "csv",
    "grupo": "producao",
    "id": "producao-albufeiras-horario",
-   "linhas": 12021,
+   "linhas": 12058,
    "padrao": "data/producao/albufeiras-horario/albufeiras_horario_*.csv",
    "titulo": "Albufeiras — histórico de hora a hora",
    "tolerancia_dias": 1,
@@ -868,7 +868,7 @@
     "Basta um dia em comum com o SNIRH para calcular a capacidade (as semanais só têm um por semana): com poucos dias, a conversão é menos segura.",
     "Ficam de fora as albufeiras sem estação no InfoÁgua, as que o InfoÁgua só dá às 07:00 e as que dariam uma capacidade mais de 25% longe da da lista."
    ],
-   "bytes": 4056,
+   "bytes": 5212,
    "cadencia": "de hora a hora (só há linhas com o SNIRH atrasado)",
    "caminho": "data/producao/albufeiras_provisorio_diario.csv",
    "colunas": [
@@ -883,7 +883,7 @@
    "formato": "csv",
    "grupo": "producao",
    "id": "producao-albufeiras-provisorio",
-   "linhas": 101,
+   "linhas": 130,
    "titulo": "Albufeiras — valores provisórios dos dias que o SNIRH ainda não publicou",
    "tolerancia_dias": 400,
    "ultima_data": null,
@@ -930,7 +930,7 @@
    "url": "https://dados.tiagofelicia.pt/data/producao/records_producao.json"
   },
   {
-   "bytes": 14430,
+   "bytes": 14431,
    "cadencia": "a cada actualização",
    "caminho": "data/producao/hoje.json",
    "descricao": "Mix quarto-horário, resumo diário e estado no último intervalo, para dashboards (~15 KB).",
@@ -954,11 +954,11 @@
    "avisos": [
     "A resolução varia por país e cada ficheiro declara a sua em interval_minutes: 15 minutos em 20 países, 60 em 13 (entre eles Portugal, que na ENTSO-E é horário apesar de a REN publicar a 15 minutos) e 30 em Chipre e Irlanda."
    ],
-   "bytes": 174094856,
+   "bytes": 174110049,
    "cadencia": "cada 4h (PT/ES) · 2x/dia (todos)",
    "caminho": "data/producao/producao-entsoe/",
    "descricao": "Geração por tecnologia, consumo, previsões day-ahead e intradiárias, preços e fluxos transfronteiriços, para 35 países. Um ficheiro por país e semana ISO.",
-   "ficheiros": 1636,
+   "ficheiros": 1637,
    "formato": "json",
    "grupo": "producao",
    "id": "producao-entsoe",
@@ -1039,7 +1039,7 @@
     "Só entram dias com a produção real completa; eólica = onshore + offshore.",
     "Para somar dias: preço capturado do período = Σ(preço × GWh) / Σ GWh."
    ],
-   "bytes": 645320,
+   "bytes": 645382,
    "cadencia": "cada 4h · 2x/dia",
    "caminho": "data/mapas/captura/",
    "descricao": "Por zona e dia: o preço day-ahead pesado pela produção solar e pela eólica do país (preço capturado) e essa produção em GWh. Um ficheiro por mês, desde 2026-01.",
@@ -1050,7 +1050,7 @@
    "padrao": "data/mapas/captura/*.json",
    "titulo": "Preço capturado solar e eólico",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-11-28",
+   "ultima_data": "2026-11-29",
    "url": "https://dados.tiagofelicia.pt/data/mapas/captura/"
   },
   {
@@ -1120,7 +1120,7 @@
    "url": "https://dados.tiagofelicia.pt/data/gas/mibgas_spot.csv"
   },
   {
-   "bytes": 1839,
+   "bytes": 1840,
    "cadencia": "a cada actualização",
    "caminho": "data/gas/hoje.json",
    "descricao": "Último índice diário PT e ES, variação face ao dia anterior, médias e extremos de 30 dias e a série desses 30 dias, para dashboards e widgets (~2 KB).",
@@ -1924,7 +1924,7 @@
    "url": "https://dados.tiagofelicia.pt/data/regulado/tos_municipios.json"
   }
  ],
- "gerado_em": "2026-11-29T23:32:26+00:00",
+ "gerado_em": "2026-11-30T00:10:40+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -1948,8 +1948,8 @@
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 596223350,
+  "bytes": 596240916,
   "datasets": 65,
-  "ficheiros": 2179
+  "ficheiros": 2180
  }
 }
