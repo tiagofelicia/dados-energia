@@ -54,6 +54,7 @@ data/
 ├── gas/          Mercado ibérico de gás natural (MIBGAS)
 ├── mapas/        Preços e mix de produção por país/zona europeia
 ├── agregados/    Médias e totais pré-calculados (diário, mensal, anual)
+├── resumo/      O resumo de cada dia dos mercados de energia, já calculado
 ├── emissoes/     Intensidade carbónica e preço do CO2 (leilões EU ETS)
 ├── precos-consumidor/  Preços da eletricidade e do gás nas famílias e nas empresas, por país (Eurostat)
 ├── erc/          Encargos de regulação imputados ao consumo (REN)
@@ -340,6 +341,17 @@ Os agregados OMIE acabam com a **diferença entre o meio-dia e o fim da tarde**:
 Os `omie_es_*.csv` são os mesmos preços agrupados pelo **dia espanhol** (CET/CEST, o dia de mercado do OMIE, que começa às 23:00 do dia anterior em Portugal), como o OMIE publica as médias de Espanha. Têm `es_medio`, `es_min`, `es_max`, `es_desvio`, `horas_negativas` (contadas nas horas de Espanha), `es_min_utc`, `es_min_n`, `es_max_utc` e `es_max_n`, mais o preço de Portugal nas mesmas horas (`pt_medio`) e a diferença média `spread_es_pt`. Não têm os períodos BTN, que são da tarifa portuguesa. O 1.º dia, 01/01/2010, tem 23 horas: a hora 00:00–01:00 CET é 31/12/2009 em Portugal, antes do início da série. Nos `omie_*.csv` (dia português), o `es_medio` é Espanha nas horas do dia português.
 
 **Os dias futuros estimados a partir dos futuros OMIP estão excluídos** — estes ficheiros contêm apenas dias com preço real de mercado. No último desses dias fica também de fora a última hora de Portugal (23:00–24:00, que é 00:00–01:00 CET do dia seguinte, ainda por leiloar): esse dia aparece com menos 4 quartos de hora (92 num dia normal) até sair o leilão seguinte. Nos `omie_es_*.csv` esse dia fica completo, porque essa hora já é do dia seguinte em Espanha.
+
+### `data/resumo/` — Resumo do dia
+
+O resumo de cada dia dos mercados de energia, num só ficheiro leve, para a página [Resumo do dia](https://www.tiagofelicia.pt/resumo-do-dia) do site. Deriva dos outros ficheiros deste repositório: não há nada de novo, só as contas feitas.
+
+| Ficheiro | Conteúdo | Atualização |
+|---|---|---|
+| `resumo_dia.json` | O resumo de hoje (~20 KB): o OMIE PT de hoje, de amanhã e dos últimos 14 dias, com as médias da semana e do mês, em hora de Portugal (`omie.pt`) e em hora de mercado (`omie.cet`), e o OMIE ES do dia de mercado, com o contexto desde 2010 («o dia mais caro desde…») e as horas negativas do ano; o preço final nos tarifários indexados (a mediana e o intervalo entre tarifários, sem nomes, na opção simples e no bi-horário de ciclo diário); Portugal entre as zonas de preço europeias (a posição e a média europeia pesada pelo consumo, como no mapa de preços); o índice MIBGAS PT e ES; os futuros OMIP PT e MIBGAS ES do mês, do trimestre e do ano seguintes, com a variação face à sessão anterior e a uma semana, sempre para a mesma entrega; o ERC (último dia, 7 dias, mês, componentes e a previsão própria dos dias seguintes); a produção por fonte do último dia completo da REN (com o perfil quarto-horário, os picos, os recordes desde 2010 e a comparação com uma semana e um ano antes), as emissões de CO2 de ciclo de vida e a de hoje até agora, o consumo e o abastecimento; a água nas albufeiras (as contas da página das albufeiras, com os provisórios do InfoÁgua); as reservas de gás PT, ES e UE; e os leilões de CO2 | A cada atualização |
+| `AAAA/resumo_AAAA-MM-DD.json` | O arquivo: o resumo de cada dia, como ficou na última atualização desse dia | 1 ficheiro por dia |
+
+No OMIE, um quarto de hora só conta se o seu **dia de mercado** já foi leiloado. Em hora de Portugal (`omie.pt`), o último dia publicado acaba por isso às 23:00 (`reais` = 92 de 96 `quartos`); em hora de mercado (`omie.cet`), das 23:00 da véspera às 23:00 em Portugal, está completo e as médias são as que o OMIE publica. Os valores vêm com 4 casas decimais, para serem arredondados uma só vez. Cada bloco é independente: se a sua fonte faltar, vem a `null` e o motivo fica em `erros`.
 
 ### `data/emissoes/` — Intensidade carbónica e preço do CO₂
 

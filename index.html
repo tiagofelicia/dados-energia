@@ -306,6 +306,26 @@ const recordes = await r.json();</code></pre>
      <strong>Os dias futuros estimados a partir dos futuros OMIP estão excluídos.</strong></p>
 </section>
 
+<section id="resumo">
+  <h2>📰 Resumo do dia — <code>data/resumo/</code></h2>
+  <p>O resumo de cada dia dos mercados de energia num só ficheiro leve, para a página
+     <a href="https://www.tiagofelicia.pt/resumo-do-dia">Resumo do dia</a>. Deriva dos outros
+     ficheiros deste repositório.</p>
+  <table>
+    <tr><th>Ficheiro</th><th>Conteúdo</th><th>Atualização</th></tr>
+    <tr><td><a href="data/resumo/resumo_dia.json">resumo_dia.json</a></td>
+        <td>O resumo de hoje: o OMIE PT de hoje, de amanhã e dos últimos 14 dias, em hora de Portugal e em
+            hora de mercado (CET), com o contexto desde 2010; o preço final nos tarifários indexados; Portugal entre
+            os preços europeus; o índice MIBGAS; os futuros OMIP e MIBGAS do mês, do trimestre e do ano
+            seguintes; o ERC e a previsão própria; a produção por fonte, o consumo e o abastecimento do último dia completo e a produção de hoje
+            até agora; as albufeiras; as reservas de gás; e o CO₂ (~20 KB).</td>
+        <td>A cada atualização</td></tr>
+    <tr><td><a href="data/resumo/">AAAA/resumo_AAAA-MM-DD.json</a></td>
+        <td>O arquivo: o resumo de cada dia, como ficou na última atualização desse dia.</td>
+        <td>1 ficheiro por dia</td></tr>
+  </table>
+</section>
+
 <section>
   <h2>🌱 Intensidade carbónica e preço do CO₂ — <code>data/emissoes/</code></h2>
   <p>Emissões da produção elétrica nacional, calculadas a 15 minutos desde 2010 a partir de
