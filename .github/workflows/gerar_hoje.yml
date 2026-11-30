@@ -5,6 +5,10 @@
 #   → data/producao/hoje.json   mix de produção de hoje      (~15 KB)
 #   → data/gas/hoje.json        índice MIBGAS do dia         (~2 KB)
 #
+# gerar_resumo_dia.py
+#   → data/resumo/resumo_dia.json               o resumo do dia, para a página /resumo-do-dia (~20 KB)
+#   → data/resumo/AAAA/resumo_AAAA-MM-DD.json   o arquivo, um por dia (como ficou na última corrida do dia)
+#
 # gerar_manifest.py
 #   → data/manifest.json        catálogo legível por máquina, que o status.html lê
 #   → data/**/index.html        a lista dos ficheiros de cada pasta com vários
@@ -126,13 +130,34 @@ jobs:
           mkdir -p logs
           python scripts/gerar_hoje.py 2>&1 | tee logs/hoje.log
 
-      # O manifesto corre DEPOIS do hoje.json, para o apanhar já actualizado.
+      # O resumo do dia (data/resumo/) junta os mercados todos para a página
+      # /resumo-do-dia do site. continue-on-error: um erro no resumo não pode
+      # impedir o hoje.json e o manifesto de saírem; um resumo parado é apanhado
+      # pela validação diária (tolerância de 1 dia no manifesto).
+      - name: Gerar resumo do dia
+        id: resumo
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python scripts/gerar_resumo_dia.py 2>&1 | tee -a logs/hoje.log
+
+      # O manifesto corre DEPOIS do hoje.json e do resumo, para os apanhar já actualizados.
       - name: Gerar manifesto
         run: |
           set -o pipefail
           python scripts/gerar_manifest.py 2>&1 | tee -a logs/hoje.log
 
-      # Ambos ignoram o carimbo gerado_em ao comparar, por isso só reescrevem
+      # O git add falha com um caminho que não existe: data/resumo só entra no
+      # commit se a pasta existir (se o resumo falhar antes do primeiro ficheiro,
+      # o hoje.json e o manifesto continuam a sair).
+      - name: Ficheiros do commit
+        id: ficheiros
+        run: |
+          p="data/omie/hoje.json data/producao/hoje.json data/gas/hoje.json data/manifest.json data/*index.html"
+          if [ -d data/resumo ]; then p="$p data/resumo"; fi
+          echo "padrao=$p" >> "$GITHUB_OUTPUT"
+
+      # Os scripts ignoram o carimbo gerado_em ao comparar, por isso só reescrevem
       # quando os dados mudam — nenhum commit vazio. Os índices das pastas só
       # mudam quando aparece um ficheiro novo.
       # "data/*index.html": o '*' de um pathspec do git atravessa as pastas, e
@@ -142,7 +167,7 @@ jobs:
         uses: ./.github/actions/commit-with-retry
         with:
           commit_message: "🕒 BOT: Atualizar hoje.json + manifesto"
-          file_pattern: "data/omie/hoje.json data/producao/hoje.json data/gas/hoje.json data/manifest.json data/*index.html"
+          file_pattern: ${{ steps.ficheiros.outputs.padrao }}
 
       - name: Fazer upload do log como artefacto
         if: always()
