@@ -66,6 +66,7 @@ import glob
 import html
 import json
 import os
+import re
 import sys
 from datetime import date, datetime, timezone
 
@@ -911,6 +912,35 @@ REGISTO = [
                    "revistos todas as semanas.",
          cadencia="quando há agentes novos", tolerancia_dias=400, deteccao="estatico"),
 
+    # ---------- Resumo do dia ----------
+    dict(id="resumo-dia", grupo="resumo", caminho="data/resumo/resumo_dia.json",
+         titulo="Resumo do dia dos mercados de energia",
+         descricao="Para a página Resumo do dia do site, tudo já calculado num só "
+                   "ficheiro (~20 KB): o OMIE PT de hoje, de amanhã e dos últimos 14 "
+                   "dias em hora de Portugal e em hora de mercado (CET), com o OMIE ES "
+                   "do dia de mercado e o contexto desde 2010; o preço final nos tarifários "
+                   "indexados (mediana e intervalo); Portugal entre as zonas de preço "
+                   "europeias; o índice MIBGAS PT e ES; os futuros OMIP PT e "
+                   "MIBGAS ES do mês, do trimestre e do ano seguintes, com a variação "
+                   "face à sessão anterior e a uma semana; o ERC (último dia, 7 dias, "
+                   "mês e a previsão própria); a produção por fonte do último dia completo "
+                   "da REN (com o perfil quarto-horário, os picos, os recordes desde 2010 e "
+                   "as comparações), as emissões de CO2 e a de hoje até agora, o consumo e o "
+                   "abastecimento; a água nas albufeiras (SNIRH e InfoÁgua); as reservas "
+                   "de gás PT, ES e UE; e os leilões de CO2.",
+         cadencia="a cada actualização", tolerancia_dias=1, deteccao="meta:dia",
+         avisos=["Deriva dos outros ficheiros deste repositório: não há nada de novo, "
+                 "só as contas feitas.",
+                 "No OMIE, um quarto de hora conta se o seu dia de mercado já foi "
+                 "leiloado: em hora de Portugal, o último dia publicado acaba às 23:00.",
+                 "Os blocos que falharam vêm a null e são listados em 'erros'."]),
+    dict(id="resumo-dia-arquivo", grupo="resumo", caminho="data/resumo/*/resumo_*.json",
+         titulo="Resumo do dia — arquivo",
+         descricao="O resumo de cada dia, como ficou na última atualização desse dia, "
+                   "num ficheiro por dia (resumo_AAAA-MM-DD.json), numa pasta por ano. "
+                   "O mesmo formato do resumo_dia.json.",
+         cadencia="1 ficheiro por dia", tolerancia_dias=1, deteccao="nome_data"),
+
     # ---------- Referência ----------
     dict(id="referencia-tecnologias", grupo="referencia",
          caminho="data/referencia/tecnologias.json",
@@ -946,6 +976,7 @@ GRUPOS = {
     "mapas": "Europa",
     "gas": "Mercado de gás natural",
     "agregados": "Séries pré-calculadas",
+    "resumo": "Resumo do dia",
     "emissoes": "Emissões",
     "precos-consumidor": "Preços ao consumidor na Europa (Eurostat)",
     "erc": "Encargos de regulação (REN)",
@@ -1030,6 +1061,10 @@ def ultima_data(entrada, ficheiros):
         if not ficheiros:
             return None
         return _de_csv([ficheiros[-1]], "dia", iso=False)
+    if d == "nome_data":   # um ficheiro por dia, com a data no nome (o arquivo do resumo)
+        datas = [m.group(0) for f in ficheiros
+                 for m in [re.search(r"\d{4}-\d{2}-\d{2}", os.path.basename(f))] if m]
+        return max(datas) if datas else None
     if d.startswith("csv_col_iso:"):
         return _de_csv(ficheiros, d.split(":", 1)[1], iso=True)
     if d.startswith("csv_col:"):
