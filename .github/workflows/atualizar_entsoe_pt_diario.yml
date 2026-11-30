@@ -1,8 +1,16 @@
 # Produção, consumo e trocas de Portugal segundo a ENTSO-E, dia a dia, desde 2015
-# (para comparar com a REN na página /ren-vs-entsoe do site).
+# (para comparar com a REN na página /ren-vs-entsoe do site), e, no mesmo workflow, Espanha e
+# França hora a hora, para saber de onde vem a eletricidade que Portugal importa.
 #
 # scripts/atualizar_entsoe_pt_diario.py
 #   -> data/producao/entsoe-pt-diario/entsoe_pt_diario_AAAA.csv
+# scripts/atualizar_entsoe_es_fr_horario.py (mesmos dias que o de Portugal)
+#   -> data/producao/entsoe-es-fr-horario/entsoe_es_fr_horario_AAAA.csv
+# scripts/gerar_origem_importacoes.py (deriva do anterior e dos dados da REN)
+#   -> data/emissoes/origem_importacoes_{diaria,mensal,anual,fatores}.csv
+#   -> data/emissoes/origem_importacoes_horaria/AAAA-MM.csv
+# Espanha e França correm depois de Portugal e com continue-on-error: uma falha deles não
+# impede o commit de Portugal.
 #
 # Requer o secret ENTSOE_TOKEN (o mesmo do Atualizar Producao (ENTSO-E)).
 #
@@ -15,7 +23,9 @@
 #   - 50 5 * * 0   -> últimos 400 dias, ao domingo: a ENTSO-E completa e revê dias antigos
 #                     (em 2026, agosto ficou semanas com horas de consumo em falta)
 # A execução manual (workflow_dispatch) usa os inputs abaixo. Sem ficheiros na pasta, o
-# script faz sozinho o backfill desde 2015 (um pedido de cada tipo por mês, ~4 x 140).
+# script de Portugal faz sozinho o backfill desde 2015 (um pedido de cada tipo por mês,
+# ~4 x 140). O de Espanha e França não: o backfill dele (~4 x 140 pedidos, perto de uma hora)
+# pede-se com o input backfill_es_fr, e até lá cada corrida só lhe junta os últimos dias.
 #
 # O nome não pode ter * ? + [ ] ! : é para entrar no workflow_run do gerar_hoje.yml,
 # que refaz o manifesto depois de cada corrida.
@@ -35,7 +45,12 @@ on:
         required: false
         default: '14'
       backfill:
-        description: 'Reconstruir tudo desde 2015'
+        description: 'Reconstruir Portugal desde 2015'
+        type: boolean
+        required: false
+        default: false
+      backfill_es_fr:
+        description: 'Reconstruir Espanha e França (hora a hora) desde 2015'
         type: boolean
         required: false
         default: false
@@ -53,10 +68,10 @@ jobs:
   atualizar-entsoe-pt-diario:
     name: Recolher Portugal dia a dia (ENTSO-E)
     runs-on: ubuntu-26.04
-    # Diária ~2 min, domingo ~15 min, backfill (manual) ~1 h. A diária chega de fora
+    # Diária ~3 min, domingo ~30 min, cada backfill (manual) ~1 h. A diária chega de fora
     # (workflow_dispatch) e fica com os 60 min do domingo, que também servem a uma
     # corrida manual com muitos dias.
-    timeout-minutes: ${{ github.event.inputs.backfill == 'true' && 180 || 60 }}
+    timeout-minutes: ${{ (github.event.inputs.backfill == 'true' || github.event.inputs.backfill_es_fr == 'true') && 240 || 60 }}
     permissions:
       contents: write
 
@@ -70,8 +85,9 @@ jobs:
           python-version: '3.11'
 
       - name: Instalar dependências
-        # entsoe_client.py usa requests; tzdata garante o zoneinfo em qualquer runner.
-        run: python -m pip install --upgrade pip requests tzdata
+        # entsoe_client.py usa requests; tzdata garante o zoneinfo em qualquer runner;
+        # o gerar_origem_importacoes.py usa pandas.
+        run: python -m pip install --upgrade pip requests tzdata pandas
 
       - name: Verificar secret ENTSOE_TOKEN
         env:
@@ -94,8 +110,41 @@ jobs:
             python scripts/atualizar_entsoe_pt_diario.py --dias "${{ github.event.inputs.dias || '14' }}"
           fi
 
+      - name: Atualizar Espanha e França hora a hora
+        continue-on-error: true
+        env:
+          ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
+        run: |
+          if [ "${{ github.event.inputs.backfill_es_fr }}" = "true" ]; then
+            python scripts/atualizar_entsoe_es_fr_horario.py --backfill
+          elif [ "${{ github.event.schedule }}" = "50 5 * * 0" ]; then
+            python scripts/atualizar_entsoe_es_fr_horario.py --dias 400
+          else
+            python scripts/atualizar_entsoe_es_fr_horario.py --dias "${{ github.event.inputs.dias || '14' }}"
+          fi
+
+      - name: Gerar a origem das importações
+        continue-on-error: true
+        run: |
+          if ls data/producao/entsoe-es-fr-horario/*.csv >/dev/null 2>&1; then
+            python scripts/gerar_origem_importacoes.py
+          else
+            echo "Ainda sem data/producao/entsoe-es-fr-horario/ (falta o backfill_es_fr)."
+          fi
+
+      - name: Ficheiros do commit
+        id: ficheiros
+        # Um caminho que não existe faz falhar o git add: só entram as pastas que já existem
+        run: |
+          padrao="data/producao/entsoe-pt-diario"
+          for p in data/producao/entsoe-es-fr-horario data/emissoes/origem_importacoes_horaria; do
+            [ -d "$p" ] && padrao="$padrao $p"
+          done
+          ls data/emissoes/origem_importacoes_*.csv >/dev/null 2>&1 && padrao="$padrao data/emissoes/origem_importacoes_*.csv"
+          echo "padrao=$padrao" >> "$GITHUB_OUTPUT"
+
       - name: Fazer commit dos dados atualizados (com retry)
         uses: ./.github/actions/commit-with-retry
         with:
           commit_message: "BOT: Atualizar Portugal dia a dia (ENTSO-E)"
-          file_pattern: "data/producao/entsoe-pt-diario"
+          file_pattern: ${{ steps.ficheiros.outputs.padrao }}
