@@ -966,6 +966,14 @@ def gravar(dados, caminho):
     return True
 
 
+def _erro(e):
+    """A mensagem de um bloco que falhou, para a lista 'erros' do ficheiro publicado: sem os caminhos
+    do disco onde o script correu (um ficheiro em falta diz só qual, relativo à raiz do repositório)."""
+    if isinstance(e, FileNotFoundError) and getattr(e, "filename", None):
+        return "falta " + os.path.relpath(str(e.filename), ROOT_DIR).replace(os.sep, "/")
+    return f"{type(e).__name__}: " + str(e).replace(ROOT_DIR + os.sep, "").replace(ROOT_DIR, "")
+
+
 def primeiro_dia(alvo):
     datas = [m.group(1) for f in glob.glob(os.path.join(PASTA_RESUMO, "*", "resumo_*.json"))
              for m in [re.search(r"resumo_(\d{4}-\d{2}-\d{2})\.json$", f)] if m]
@@ -999,7 +1007,7 @@ def main():
             print(f"   ok  {nome}")
         except Exception as e:    # um bloco que falha não apaga os outros
             out[nome] = None
-            out["erros"].append(f"{nome}: {type(e).__name__}: {e}")
+            out["erros"].append(f"{nome}: {_erro(e)}")
             print(f"   ⚠️  {nome}: {type(e).__name__}: {e}")
             traceback.print_exc()
 

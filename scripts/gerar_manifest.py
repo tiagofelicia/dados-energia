@@ -937,9 +937,15 @@ REGISTO = [
     dict(id="resumo-dia-arquivo", grupo="resumo", caminho="data/resumo/*/resumo_*.json",
          titulo="Resumo do dia — arquivo",
          descricao="O resumo de cada dia, como ficou na última atualização desse dia, "
-                   "num ficheiro por dia (resumo_AAAA-MM-DD.json), numa pasta por ano. "
-                   "O mesmo formato do resumo_dia.json.",
-         cadencia="1 ficheiro por dia", tolerancia_dias=1, deteccao="nome_data"),
+                   "num ficheiro por dia (resumo_AAAA-MM-DD.json), numa pasta por ano, desde "
+                   "23/10/2026. O mesmo formato do resumo_dia.json.",
+         cadencia="1 ficheiro por dia", tolerancia_dias=1, deteccao="nome_data",
+         avisos=["Os dias de 23/10 a 29/11/2026, antes da página, foram reconstruídos com o "
+                 "estado deste repositório no fim de cada dia (o último commit antes da "
+                 "meia-noite de Lisboa). Antes de 23/10/2026 os ficheiros ainda não tinham "
+                 "data_utc e não dá para os reconstruir.",
+                 "Nesses dias faltam as albufeiras até 30/10 e as reservas de gás até 22/11 "
+                 "(o bloco vem a null e o motivo em 'erros')."]),
 
     # ---------- Referência ----------
     dict(id="referencia-tecnologias", grupo="referencia",
