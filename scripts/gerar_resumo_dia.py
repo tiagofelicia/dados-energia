@@ -65,7 +65,11 @@ O QUE TEM
               somam 100%), tudo face ao mesmo dia da semana anterior e ao mesmo
               dia do ano anterior; e o dia de hoje até ao último quarto de hora
               publicado (a conta do producao/hoje.json); e as emissões de CO2 de
-              ciclo de vida da produção (a conta do gerar_intensidade_carbonica.py)
+              ciclo de vida da produção (a conta do gerar_intensidade_carbonica.py);
+              e de onde veio a eletricidade importada (renovável, nuclear, fóssil,
+              quanto passou por França) e a intensidade do consumo, do
+              emissoes/origem_importacoes_diaria.csv (chega na manhã seguinte, com a
+              ENTSO-E de Espanha e de França; até lá vem "pendente": true)
   albufeiras  a água guardada nas albufeiras do SNIRH no último dia (com os
               provisórios do InfoÁgua), com as contas da página /albufeiras
   erros       os blocos que falharam (cada bloco é independente: um ficheiro em
@@ -706,6 +710,13 @@ def producao(alvo):
     except Exception as e:     # as emissões são um extra
         print(f"   ⚠️  emissões: {type(e).__name__}: {e}")
 
+    # De onde veio a eletricidade importada, e a intensidade do consumo (gerar_origem_importacoes.py,
+    # que corre no workflow da ENTSO-E de Portugal: o dia chega na manhã seguinte)
+    try:
+        out["origem_importacoes"] = _origem_importacoes(dia, um_ano)
+    except Exception as e:     # é um extra
+        print(f"   ⚠️  origem das importações: {type(e).__name__}: {e}")
+
     # Recordes: o dia bate todos os dias anteriores (de sempre) ou todos os do mesmo mês do ano, desde 2010
     antes = ag[ag.index < dia]
     mesmo_mes = antes[[d.month == dia.month for d in antes.index]]
@@ -739,6 +750,41 @@ def producao(alvo):
                            "agora_renovavel_pct": num(a.get("perc_renovavel"))}
     except Exception as e:     # o dia de hoje é um extra: sem ele, o bloco fica com o de ontem
         print(f"   ⚠️  produção de hoje: {type(e).__name__}: {e}")
+    return out
+
+
+def _origem_importacoes(dia, um_ano):
+    oi = ler_csv("emissoes/origem_importacoes_diaria.csv").set_index("data_iso")
+    k = dia.isoformat()
+    if k not in oi.index:
+        # Ainda não chegou (ou a ENTSO-E falhou nesse dia): a página diz que vem depois
+        return {"dia": k, "pendente": True, "ultimo_dia": oi.index.max() if len(oi) else None}
+
+    def linha(d, completa):
+        if d.isoformat() not in oi.index:
+            return None
+        x = oi.loc[d.isoformat()]
+        f = lambda c: num(x[c]) if c in x and pd.notna(x[c]) else None
+        r = {"dia": d.isoformat(), "importacao_gwh": f("importacao_gwh"),
+             "intensidade_consumo": f("intensidade_consumo"), "consumo_renovavel_pct": f("consumo_renovavel_perc")}
+        if completa:
+            r.update({"horas_importacao": f("horas_importacao"),
+                      "renovavel_gwh": f("imp_renovavel_gwh"), "nuclear_gwh": f("imp_nuclear_gwh"),
+                      "fossil_gwh": f("imp_fossil_gwh"), "outros_gwh": f("imp_outros_gwh"),
+                      "via_franca_gwh": f("imp_via_franca_gwh"), "nuclear_franca_gwh": f("imp_nuclear_franca_gwh"),
+                      "sem_origem_gwh": f("imp_sem_origem_gwh"),
+                      "intensidade_importacao": f("intensidade_importacao"),
+                      "intensidade_producao": f("intensidade_producao"),
+                      "consumo_nuclear_pct": f("consumo_nuclear_perc"), "consumo_fossil_pct": f("consumo_fossil_perc"),
+                      "consumo_outros_pct": f("consumo_outros_perc")})
+        else:
+            imp = f("importacao_gwh")
+            r["renovavel_pct"] = num(100 * f("imp_renovavel_gwh") / imp) if imp and f("imp_renovavel_gwh") is not None else None
+        return r
+
+    out = linha(dia, True)
+    out["semana_anterior"] = linha(dia - timedelta(days=7), False)
+    out["ano_anterior"] = linha(um_ano, False)
     return out
 
 

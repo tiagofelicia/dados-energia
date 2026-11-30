@@ -407,6 +407,21 @@ REGISTO = [
                  "ficam abaixo dos da REN.",
                  "Um tipo que não veio num dia fica vazio, e não a zero; horas_producao, "
                  "horas_consumo e horas_trocas dizem se o dia está completo."]),
+    # Para saber de onde vem o que Portugal importa (gerar_origem_importacoes.py); corre no
+    # mesmo workflow que o anterior
+    dict(id="producao-entsoe-es-fr-horario", grupo="producao",
+         caminho="data/producao/entsoe-es-fr-horario/entsoe_es_fr_horario_*.csv",
+         titulo="Espanha e França segundo a ENTSO-E — hora a hora",
+         descricao="Produção de Espanha e de França por tecnologia (hídrica, eólica, solar, "
+                   "biomassa, outras renováveis, nuclear, gás, carvão, petróleo, resíduos, outros "
+                   "e armazenamento, nos dois sentidos) e fluxos físicos França → Espanha e "
+                   "Espanha → França, em MW médios de cada hora (UTC), desde 2015. Um ficheiro "
+                   "por ano. Fonte: ENTSO-E (A75, A11).",
+         cadencia="diária", tolerancia_dias=3, deteccao="csv_col_iso:data_utc",
+         avisos=["Em Espanha, o gás inclui a cogeração e o solar junta a fotovoltaica e a solar "
+                 "térmica. O consumo próprio das outras centrais não entra.",
+                 "A fronteira Espanha–Marrocos não está na ENTSO-E.",
+                 "Uma tecnologia sem valor numa hora fica vazia, e não a zero."]),
     # Recolhidas num PC em Portugal (tarefa agendada), não por um workflow: o SNIRH
     # só aceita ligações de Portugal. O valor de cada dia chega na manhã seguinte.
     dict(id="producao-albufeiras-snirh", grupo="producao",
@@ -782,7 +797,32 @@ REGISTO = [
          avisos=["São emissões de CICLO DE VIDA, não diretas: não comparáveis com "
                  "o Inventário Nacional da APA nem com o indicador da EEA.",
                  "Cobre a produção nacional, não o consumo: as importações de "
-                 "Espanha (25% do consumo em 2024) não estão incluídas."]),
+                 "Espanha (25% do consumo em 2024) não estão incluídas. A intensidade do "
+                 "consumo, com as importações, está em origem_importacoes_*.csv (desde 2015)."]),
+    dict(id="emissoes-origem-importacoes", grupo="emissoes",
+         caminho="data/emissoes/origem_importacoes_*.csv",
+         titulo="De onde vem a eletricidade importada, e a intensidade do consumo",
+         descricao="Por dia, mês e ano desde 2015: a eletricidade que Portugal importou, "
+                   "repartida em renovável, nuclear, fóssil e outros (e quanto passou por "
+                   "França), a intensidade carbónica da importação, da produção e do consumo, e "
+                   "a mistura do consumo. Fatores IPCC AR5 (mais o nuclear) em "
+                   "origem_importacoes_fatores.csv.",
+         # corre no workflow da ENTSO-E de Portugal (o último dia é ontem) e herda-lhe o atraso
+         cadencia="diária", tolerancia_dias=3, deteccao="csv_col_iso:data_iso",
+         avisos=["Em cada hora, o que sai de Espanha leva a mistura do que lá se produziu mais "
+                 "o que entrou de França (com a mistura francesa). O armazenamento fica de fora, "
+                 "como no Abastecimento da REN; Marrocos não está na ENTSO-E.",
+                 "O saldo importador é o da REN, quarto de hora a quarto de hora. Quando Portugal "
+                 "exporta, o que sai leva a mistura portuguesa desse momento.",
+                 "Emissões de CICLO DE VIDA, como em intensidade_*.csv."]),
+    dict(id="emissoes-origem-importacoes-horaria", grupo="emissoes",
+         caminho="data/emissoes/origem_importacoes_horaria/*.csv",
+         titulo="A mistura do que sai de Espanha, hora a hora",
+         descricao="Em cada hora (UTC) desde 2015, a parte renovável, nuclear, fóssil e outros "
+                   "da eletricidade que sai de Espanha, a parte que veio de França (e a nuclear "
+                   "francesa) e a intensidade carbónica (gCO2eq/kWh). Um ficheiro por mês, para "
+                   "as páginas repartirem a importação de qualquer dia.",
+         cadencia="diária", tolerancia_dias=3, deteccao="csv_col_iso:data_utc"),
     dict(id="emissoes-eua", grupo="emissoes", caminho="data/emissoes/eua_co2.csv",
          titulo="Leilões de licenças de CO2 (EU ETS)",
          descricao="Resultados dos leilões primários de licenças de emissão da "

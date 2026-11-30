@@ -28,9 +28,15 @@ espanhola nessa hora:
     francesa dessa hora
 
 O armazenamento (bombagem e baterias) fica de fora dos dois lados, como nos balanços da REN:
-devolve energia que já foi produzida antes. A fronteira com Marrocos não está na ENTSO-E (e
-Espanha quase só exporta para lá); o que França importa dos outros vizinhos também não entra
-(a mistura francesa é a da produção francesa).
+devolve energia que já foi produzida antes. Até dezembro de 2022, a ENTSO-E juntava a
+turbinação por bombagem de Espanha à hídrica: nesses anos conta como hídrica (perto de 1% do
+que Espanha produziu). A fronteira com Marrocos não está na ENTSO-E (e Espanha quase só
+exporta para lá); o que França importa dos outros vizinhos também não entra (a mistura
+francesa é a da produção francesa).
+
+Nas horas em que a ENTSO-E não tem a produção francesa (ou só tem algumas tecnologias, sem o
+nuclear, que em França nunca pára), usa-se a mistura francesa da mesma hora do dia anterior ou
+do seguinte (até dois dias); sem nenhuma, o que entrou de França fica de fora.
 
 Em cada quarto de hora em que Portugal importa (importação > exportação, dados da REN), o saldo
 importador leva a mistura espanhola da sua hora. Nos quartos de hora em que Portugal exporta, o
@@ -128,12 +134,21 @@ def mistura_espanha(es_fr):
     es = es.fillna(0).clip(lower=0)
     tot_es = es.sum(axis=1)
 
-    fr_tot = fr.fillna(0).clip(lower=0).sum(axis=1)
+    fr = fr.fillna(0).clip(lower=0)
+    fr_tot = fr.sum(axis=1)
+    # França sem dados nessa hora, ou só com algumas tecnologias (sem o nuclear, que lá nunca pára) ...
+    fr_ok = (fr["nuclear"] > 0) & (fr_tot > 0)
+    partes_fr = fr.div(fr_tot.where(fr_ok), axis=0)
+    # ... fica com a mistura francesa da mesma hora do dia anterior ou do seguinte (até dois dias)
+    base_fr = partes_fr.copy()
+    for k in (24, -24, 48, -48):
+        partes_fr = partes_fr.fillna(base_fr.shift(freq=pd.Timedelta(hours=k)).reindex(partes_fr.index))
+    tem_fr = partes_fr.notna().all(axis=1)
+    partes_fr = partes_fr.fillna(0)
     saldo_fr = (pd.to_numeric(es_fr["fluxo_fr_es"], errors="coerce")
                 - pd.to_numeric(es_fr["fluxo_es_fr"], errors="coerce")).clip(lower=0).fillna(0)
-    # Sem produção francesa nessa hora, o que entrou de França não tem mistura: fica de fora
-    entra_fr = saldo_fr.where(fr_tot > 0, 0.0)
-    partes_fr = fr.fillna(0).clip(lower=0).div(fr_tot.where(fr_tot > 0), axis=0).fillna(0)
+    # Sem mistura francesa nem nos dias ao lado, o que entrou de França fica de fora
+    entra_fr = saldo_fr.where(tem_fr, 0.0)
 
     pool = es + partes_fr.mul(entra_fr, axis=0)
     total = tot_es + entra_fr
@@ -146,7 +161,8 @@ def mistura_espanha(es_fr):
     out["via_franca"] = (entra_fr[ok] / total[ok])
     out["nuclear_franca"] = (partes_fr["nuclear"][ok] * entra_fr[ok] / total[ok])
     out["intensidade"] = sum(partes[t] * FATORES[t][1] for t in TECNOLOGIAS)
-    out.attrs["horas_sem_franca"] = int(((saldo_fr > 0) & (fr_tot <= 0) & tem_es).sum())
+    out.attrs["horas_sem_franca"] = int(((saldo_fr > 0) & ~tem_fr & tem_es).sum())
+    out.attrs["horas_franca_vizinha"] = int(((saldo_fr > 0) & ~fr_ok & tem_fr & tem_es).sum())
     return out
 
 
@@ -268,9 +284,12 @@ def main():
     ultima_h = mistura.index.max()
     print(f"  Espanha e França: {len(es_fr):,} horas · com mistura {len(mistura):,} · "
           f"{mistura.index.min():%Y-%m-%d %H:%M} → {ultima_h:%Y-%m-%d %H:%M} UTC")
+    if mistura.attrs.get("horas_franca_vizinha"):
+        print(f"  {mistura.attrs['horas_franca_vizinha']} hora(s) com entrada de França sem produção francesa "
+              "completa: usou-se a mistura francesa da mesma hora num dia ao lado")
     if mistura.attrs.get("horas_sem_franca"):
         print(f"  Aviso: {mistura.attrs['horas_sem_franca']} hora(s) com entrada de França sem produção "
-              "francesa: essa entrada ficou de fora")
+              "francesa nem nos dias ao lado: essa entrada ficou de fora")
 
     q = portugal(mistura)
     # Só dias que a ENTSO-E já cobre até ao fim (dia de Lisboa)
