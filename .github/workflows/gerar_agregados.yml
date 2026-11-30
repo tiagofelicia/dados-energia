@@ -40,6 +40,12 @@
 #     /mercados-trimestre). Os futuros, o MIBGAS e o CO2 chegam por outros workflows: o
 #     ficheiro apanha-os na corrida seguinte deste (no máximo umas horas depois).
 #
+# gerar_estimativa_renovaveis.py (depois dos agregados: lê o producao_diario.csv)
+#   → data/renovaveis/estimativa_eletricidade.csv (a estimativa própria da eletricidade
+#     renovável na conta da meta do PNEC 2030, para o ano em curso, com a hídrica e a eólica
+#     normalizadas; usa também os ficheiros do Eurostat da mesma pasta). É um extra: se
+#     falhar, não trava o commit dos outros.
+#
 # Não recolhe nada de fora: deriva dos CSV que já estão no repositório. Por isso
 # corre DEPOIS dos workflows que os escrevem — o OMIE fecha às 18:00 UTC e a
 # produção REN às 20:15, daí as 21:30.
@@ -53,7 +59,7 @@
 # por push (como no gerar_hoje.yml), e as páginas passam a mostrá-los minutos depois,
 # em vez de na corrida da noite (que, com o atraso dos crons do GitHub — 4 a 10 horas
 # desde agosto de 2026 —, só acontecia de madrugada). Não há ciclo: este workflow só
-# escreve em data/agregados/ e data/emissoes/, e os pushes feitos com o GITHUB_TOKEN
+# escreve em data/agregados/, data/emissoes/ e na estimativa de data/renovaveis/, e os pushes feitos com o GITHUB_TOKEN
 # não disparam workflows.
 
 name: Gerar Agregados e Emissões
@@ -143,13 +149,19 @@ jobs:
           set -o pipefail
           python scripts/gerar_mercados_trimestral.py 2>&1 | tee -a logs/agregados.log
 
+      - name: Gerar a estimativa das renováveis (meta 2030)
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python scripts/gerar_estimativa_renovaveis.py 2>&1 | tee -a logs/agregados.log
+
       # Os scripts não reescrevem os ficheiros que não mudaram, por isso a action
       # não deteta alterações e não commita — nenhum commit vazio.
       - name: Fazer commit dos derivados (com retry)
         uses: ./.github/actions/commit-with-retry
         with:
           commit_message: "📊 BOT: Atualizar agregados + intensidade carbónica + ERC + serviços de sistema + agentes"
-          file_pattern: "data/agregados/* data/agregados/erc_diario/* data/agregados/erc_omie/* data/agregados/erc_tipo/* data/agregados/servicos_sistema/* data/agregados/agentes/* data/emissoes/*"
+          file_pattern: "data/agregados/* data/agregados/erc_diario/* data/agregados/erc_omie/* data/agregados/erc_tipo/* data/agregados/servicos_sistema/* data/agregados/agentes/* data/emissoes/* data/renovaveis/estimativa_eletricidade.csv"
 
       - name: Fazer upload do log como artefacto
         if: always()

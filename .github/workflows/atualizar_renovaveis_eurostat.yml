@@ -1,0 +1,111 @@
+# Publica as renováveis de cada país europeu como as conta a meta (Eurostat), e as
+# metas de Portugal para 2030 (PNEC 2030).
+#
+# atualizar_renovaveis_eurostat.py
+#   → data/renovaveis/quota_renovaveis.csv
+#       por ano e país, desde 2004: % de renováveis no consumo final de energia, na
+#       eletricidade, nos transportes e no aquecimento e arrefecimento
+#   → data/renovaveis/potencia_renovavel.csv
+#       por ano e país, desde 1995: potência instalada (MW) por tecnologia renovável
+#   → data/renovaveis/producao_eletricidade.csv e balanco_eletricidade.csv
+#       por ano e país, desde 1995: produção bruta por fonte, importação e exportação (GWh)
+#   → data/renovaveis/metas_pnec2030.json
+#   → data/renovaveis/metadata.json
+#
+# gerar_estimativa_renovaveis.py (depois do anterior)
+#   → data/renovaveis/estimativa_eletricidade.csv: a estimativa própria do ano em curso, na
+#     conta da meta. Corre também todos os dias no gerar_agregados.yml (com a REN do dia);
+#     aqui, para apanhar logo um ano novo do Eurostat.
+#
+# O Eurostat publica as quotas de um ano no início do ano seguinte e a potência
+# cerca de dez meses depois do fim do ano; pelo meio, só revisões. Por isso chega
+# uma corrida por semana: o script só reescreve um ficheiro quando os valores
+# mudam, e quase sempre não há commit.
+#
+# Não precisa de secrets: a API do Eurostat é pública.
+
+name: Atualizar renováveis e metas 2030 (Eurostat)
+
+on:
+  schedule:
+    # 07:40 UTC às segundas, depois dos preços ao consumidor (07:25). A hora não
+    # importa: a tolerância declarada no manifesto é de quase dois anos.
+    - cron: '40 7 * * 1'
+
+  workflow_dispatch:
+
+# Antecipar o default Node24 (silencia o aviso de deprecação Node 20)
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+# Grupo próprio: as corridas contra os outros bots são resolvidas pelo
+# retry+rebase da commit-with-retry. Este grupo só serve para o workflow não se
+# sobrepor a si mesmo.
+concurrency:
+  group: commits-renovaveis-eurostat
+  cancel-in-progress: false
+
+jobs:
+  atualizar-renovaveis-eurostat:
+    name: Recolher renováveis do Eurostat
+    # A mesma label explícita dos outros workflows (ver o atualizar_eua_co2.yml);
+    # marcha-atrás: 'ubuntu-24.04'.
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v6
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Cache das dependências Python
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
+      - name: Instalar dependências
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Atualizar renováveis e metas
+        run: |
+          # set -o pipefail: sem isto o exit code passa a ser o do tee e uma
+          # falha do script daria um step verde.
+          set -o pipefail
+          mkdir -p logs
+          python scripts/atualizar_renovaveis_eurostat.py 2>&1 | tee logs/renovaveis_eurostat.log
+
+      - name: Gerar a estimativa das renováveis (meta 2030)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python scripts/gerar_estimativa_renovaveis.py 2>&1 | tee -a logs/renovaveis_eurostat.log
+
+      # Corre mesmo que o script tenha saído com erro: um ficheiro com problemas
+      # fica como estava, mas os outros podem ter sido escritos (o job fica
+      # vermelho na mesma, pelo passo de cima).
+      - name: Fazer commit dos datasets (com retry)
+        if: ${{ !cancelled() }}
+        uses: ./.github/actions/commit-with-retry
+        with:
+          commit_message: "🌱 BOT: Atualizar renováveis e metas 2030 (Eurostat)"
+          file_pattern: "data/renovaveis/*.csv data/renovaveis/*.json"
+
+      - name: Fazer upload do log como artefacto
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: log-renovaveis-eurostat
+          path: logs/renovaveis_eurostat.log
+          retention-days: 30
