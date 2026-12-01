@@ -76,7 +76,12 @@ O QUE TEM
               renovaveis/quota_renovaveis.csv), a estimativa própria na mesma conta
               (renovaveis/estimativa_eletricidade.csv: a do ano em curso a partir de
               30 de setembro; antes, a do ano anterior, enquanto não há o oficial) e a
-              meta do PNEC 2030 (renovaveis/metas_pnec2030.json)
+              meta do PNEC 2030 (renovaveis/metas_pnec2030.json); e quanto falhou a
+              previsão da véspera do vento, do sol e do consumo nesse dia e desde o
+              início do mês (previsao: a conta Σ|previsto − real| ÷ Σreal do
+              producao/erro-previsao/erro_previsao_pt_diario.csv, com as horas de
+              preço zero ou negativo à parte; chega na manhã seguinte, com a ENTSO-E;
+              até lá vem "pendente": true)
   albufeiras  a água guardada nas albufeiras do SNIRH no último dia (com os
               provisórios do InfoÁgua), com as contas da página /albufeiras
   erros       os blocos que falharam (cada bloco é independente: um ficheiro em
@@ -724,6 +729,13 @@ def producao(alvo):
     except Exception as e:     # é um extra
         print(f"   ⚠️  origem das importações: {type(e).__name__}: {e}")
 
+    # Quanto falhou a previsão da véspera do vento, do sol e do consumo (gerar_erro_previsao.py, que corre no
+    # workflow da ENTSO-E de Portugal: o dia chega na manhã seguinte)
+    try:
+        out["previsao"] = _previsao(dia)
+    except Exception as e:     # é um extra
+        print(f"   ⚠️  previsão do vento e do sol: {type(e).__name__}: {e}")
+
     # A meta de 2030: as renováveis no consumo desde 1 de janeiro, face ao valor oficial e à meta do PNEC
     try:
         out["meta_2030"] = _meta_2030(dia, ag)
@@ -820,6 +832,46 @@ def _meta_2030(dia, ag):
         # O que o plano previa para o ano do último valor oficial (a trajetória do PNEC), se previa
         if out["oficial"] and str(out["oficial"]["ano"]) in (m.get("trajetoria") or {}):
             out["oficial"]["previsto_pct"] = num(m["trajetoria"][str(out["oficial"]["ano"])])
+    return out
+
+
+PREVISAO_HORAS_MIN = 12    # com menos horas com a previsão e o real, o dia não tem percentagem
+
+
+def _previsao(dia):
+    """Quanto falhou a previsão da véspera de cada fonte no dia e no mês até ao dia: o erro médio por hora em % do
+    real (Σ|previsto − real| ÷ Σreal) e o real face ao previsto ((Σreal − Σprevisto) ÷ Σprevisto, negativo quando se
+    produziu menos do que o previsto), as somas em GWh e as horas; e, na eólica e na solar, o real face ao previsto
+    nas horas de preço zero ou negativo."""
+    d = ler_csv("producao/erro-previsao/erro_previsao_pt_diario.csv", dtype={"data_iso": str}).set_index("data_iso")
+    k = dia.isoformat()
+    if k not in d.index:
+        # Ainda não chegou (a ENTSO-E de Portugal corre de manhã): a página diz que vem depois
+        return {"dia": k, "pendente": True, "ultimo_dia": d.index.max() if len(d) else None}
+    mes = d[(d.index >= dia.replace(day=1).isoformat()) & (d.index <= k)]
+
+    def conta(x, f, suf=""):
+        h = x[f"{f}_horas{suf}"] if f"{f}_horas{suf}" in x else None
+        p, r, e = (x.get(f"{f}_{c}{suf}_gwh") for c in ("prev", "real", "erro"))
+        ok = not (h is None or pd.isna(h) or pd.isna(r) or pd.isna(p))
+        return {"horas": num(h), "prevista_gwh": num(p), "real_gwh": num(r),
+                "erro_pct": num(100 * float(e) / float(r)) if ok and float(r) > 0 else None,
+                "real_vs_prevista_pct": num(100 * (float(r) - float(p)) / float(p)) if ok and float(p) > 0 else None}
+
+    out = {"dia": k, "fontes": {}}
+    soma_mes = mes.sum(numeric_only=True)
+    for f in ("eolica", "solar", "consumo"):
+        o = conta(d.loc[k], f)
+        if (o["horas"] or 0) < PREVISAO_HORAS_MIN:
+            o["erro_pct"] = o["real_vs_prevista_pct"] = None
+        m = conta(soma_mes, f)
+        o["mes"] = {"dias": int(mes[f"{f}_horas"].fillna(0).gt(0).sum()), "erro_pct": m["erro_pct"],
+                    "real_vs_prevista_pct": m["real_vs_prevista_pct"]}
+        if f != "consumo":
+            z = conta(d.loc[k], f, "_p0")
+            o["preco0"] = {"horas": z["horas"], "prevista_gwh": z["prevista_gwh"], "real_gwh": z["real_gwh"],
+                           "real_vs_prevista_pct": z["real_vs_prevista_pct"]}
+        out["fontes"][f] = o
     return out
 
 

@@ -45,7 +45,9 @@ SAÍDA
 
   A previsão da véspera sai por dia de mercado (da meia-noite à meia-noite em Madrid): a hora
   das 23:00 UTC de um dia de Lisboa vem no documento do dia seguinte. Quando a ENTSO-E não tem
-  a previsão de um dia, essas horas ficam vazias (em 2026, por exemplo, a de 29/10).
+  a previsão de um dia, essas horas ficam vazias (por exemplo, a do vento e do sol de julho de 2018).
+  De outubro de 2016 a março de 2018 a previsão da eólica falha metade do habitual: pode não ser a
+  da véspera (o erro está no gerar_erro_previsao.py e na página).
 
 Uma hora refeita substitui a que lá estava, por grupo (previsão do vento e do sol, produção
 real, previsão do consumo, consumo real), mas só se o grupo vier com pelo menos tantas colunas

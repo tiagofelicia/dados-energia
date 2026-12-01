@@ -422,6 +422,49 @@ REGISTO = [
                  "térmica. O consumo próprio das outras centrais não entra.",
                  "A fronteira Espanha–Marrocos não está na ENTSO-E.",
                  "Uma tecnologia sem valor numa hora fica vazia, e não a zero."]),
+    # Para medir quanto falha a previsão da véspera (gerar_erro_previsao.py); corre no mesmo workflow
+    # que os dois anteriores
+    dict(id="producao-entsoe-pt-previsao", grupo="producao",
+         caminho="data/producao/entsoe-pt-previsao/entsoe_pt_previsao_*.csv",
+         titulo="Portugal: a previsão da véspera e o real — hora a hora",
+         descricao="A previsão da véspera da produção eólica (em terra + no mar), da solar e do consumo de "
+                   "Portugal e o que de facto aconteceu, em MW médios de cada hora (UTC), desde 2015. Um "
+                   "ficheiro por ano. Fonte: ENTSO-E (A69, A75, A65).",
+         cadencia="diária", tolerancia_dias=3, deteccao="csv_col_iso:data_utc",
+         avisos=["A previsão sai por dia de mercado (de meia-noite a meia-noite em Madrid): a hora das "
+                 "23:00 UTC de um dia vem no documento do dia seguinte.",
+                 "Uma série sem valor numa hora fica vazia, e não a zero. Há dias sem a previsão do vento "
+                 "e do sol (por exemplo, julho de 2018)."]),
+    dict(id="producao-erro-previsao", grupo="producao",
+         caminho="data/producao/erro-previsao/erro_previsao_pt_*.csv",
+         titulo="Quanto falhou a previsão da véspera do vento, do sol e do consumo",
+         descricao="Por dia, mês e ano desde 2015, em Portugal: as somas da previsão da véspera, do real e "
+                   "do erro (Σ|previsto − real|), em GWh, e as horas, da eólica, da solar e do consumo; e, "
+                   "na eólica e na solar, as mesmas somas só nas horas de OMIE PT zero ou negativo.",
+         cadencia="diária", tolerancia_dias=3, deteccao="csv_col_iso:data_iso",
+         avisos=["O erro de um período é erro_gwh ÷ real_gwh: o erro médio por hora, em % do real. O "
+                 "real face ao previsto é (real_gwh − prev_gwh) ÷ prev_gwh, negativo quando se "
+                 "produziu menos do que o previsto.",
+                 "Só entram as horas com a previsão e o real; a previsão e o real somam-se sempre nas "
+                 "mesmas horas.",
+                 "Nas horas de preço zero ou negativo produz-se muitas vezes menos do que o previsto: "
+                 "centrais que param ou reduzem quando o preço não paga.",
+                 "De outubro de 2016 a março de 2018 o erro da eólica é anormalmente baixo (5 a 10% por "
+                 "hora, contra 14 a 19% nos outros anos; a solar não muda): a previsão publicada nesse "
+                 "período pode não ser a da véspera."]),
+    dict(id="producao-erro-previsao-europa", grupo="producao",
+         caminho="data/producao/erro-previsao/erro_previsao_europa_mensal.csv",
+         titulo="O erro da previsão da véspera nos países da Europa — mês a mês",
+         descricao="Por país e por mês, desde janeiro de 2026: as somas da previsão da véspera, do real e do "
+                   "erro, em GWh, e as horas, da eólica, da solar e do consumo, a partir dos ficheiros "
+                   "semanais de producao-entsoe/.",
+         # o mês em curso tem o dia 1 como data: a tolerância cobre um mês inteiro mais o atraso
+         cadencia="diária", tolerancia_dias=35, deteccao="csv_col_iso:mes",
+         avisos=["Sem a Dinamarca, a Itália, a Noruega e a Suécia: a previsão é só de uma das zonas de "
+                 "preço do país e o real soma-as todas.",
+                 "Noutros países a previsão e o real podem não cobrir as mesmas centrais (nos Países "
+                 "Baixos, a solar real é uma pequena parte da prevista): compare o total previsto com o "
+                 "real antes de usar uma fonte."]),
     # Recolhidas num PC em Portugal (tarefa agendada), não por um workflow: o SNIRH
     # só aceita ligações de Portugal. O valor de cada dia chega na manhã seguinte.
     dict(id="producao-albufeiras-snirh", grupo="producao",
@@ -1087,6 +1130,17 @@ REGISTO = [
          titulo="Taxa de Ocupação do Subsolo por município",
          descricao="TOS por município e respetivo ORD/CUR de gás natural.",
          cadencia="quando há alterações", tolerancia_dias=400, deteccao="estatico"),
+    # Dos Excel «Quadros de Tarifas e Preços» da ERSE; atualizam-se à mão quando a ERSE publica (dezembro e nas
+    # alterações a meio do ano). A última data é o início do último período
+    dict(id="regulado-tarifas-historico", grupo="regulado", caminho="data/regulado/*_historico.csv",
+         titulo="Tarifas de eletricidade desde 2009: TAR, tarifa regulada e tarifa social",
+         descricao="As tarifas de acesso às redes em BTN e em BTE, MT, AT e MAT, a tarifa regulada de venda em BTN "
+                   "(desde 2009) e a tarifa social (desde 2011), um período por cada alteração: tabela, secção, "
+                   "opção, escalão de potência ou período horário, unidade e valor. Só o Continente. Fonte: ERSE.",
+         cadencia="quando a ERSE publica", tolerancia_dias=400, deteccao="csv_col_iso:de",
+         avisos=["A estrutura das tabelas muda ao longo dos anos (por exemplo, até 2014 a BTN até 2,3 kVA "
+                 "tinha uma tabela à parte, e até 2015 a tarifa social ia só até 4,6 kVA).",
+                 "A potência vem por dia; até 2021 a ERSE publicava também o valor mensal, que fica de fora."]),
 
 ]
 
