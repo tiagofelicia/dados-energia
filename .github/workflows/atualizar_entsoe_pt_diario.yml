@@ -1,6 +1,7 @@
 # Produção, consumo e trocas de Portugal segundo a ENTSO-E, dia a dia, desde 2015
 # (para comparar com a REN na página /ren-vs-entsoe do site), e, no mesmo workflow, Espanha e
-# França hora a hora, para saber de onde vem a eletricidade que Portugal importa.
+# França hora a hora, para saber de onde vem a eletricidade que Portugal importa, e a previsão
+# da véspera do vento, do sol e do consumo de Portugal, para medir quanto falha.
 #
 # scripts/atualizar_entsoe_pt_diario.py
 #   -> data/producao/entsoe-pt-diario/entsoe_pt_diario_AAAA.csv
@@ -9,8 +10,13 @@
 # scripts/gerar_origem_importacoes.py (deriva do anterior e dos dados da REN)
 #   -> data/emissoes/origem_importacoes_{diaria,mensal,anual,fatores}.csv
 #   -> data/emissoes/origem_importacoes_horaria/AAAA-MM.csv
-# Espanha e França correm depois de Portugal e com continue-on-error: uma falha deles não
-# impede o commit de Portugal.
+# scripts/atualizar_entsoe_pt_previsao.py (mesmos dias que o de Portugal)
+#   -> data/producao/entsoe-pt-previsao/entsoe_pt_previsao_AAAA.csv
+# scripts/gerar_erro_previsao.py (deriva do anterior, do OMIE e dos semanais da Europa)
+#   -> data/producao/erro-previsao/erro_previsao_pt_{diario,mensal,anual}.csv
+#   -> data/producao/erro-previsao/erro_previsao_europa_mensal.csv
+# Espanha e França, a previsão e o erro correm depois de Portugal e com continue-on-error:
+# uma falha deles não impede o commit de Portugal.
 #
 # Requer o secret ENTSOE_TOKEN (o mesmo do Atualizar Producao (ENTSO-E)).
 #
@@ -25,7 +31,8 @@
 # A execução manual (workflow_dispatch) usa os inputs abaixo. Sem ficheiros na pasta, o
 # script de Portugal faz sozinho o backfill desde 2015 (um pedido de cada tipo por mês,
 # ~4 x 140). O de Espanha e França não: o backfill dele (~4 x 140 pedidos, perto de uma hora)
-# pede-se com o input backfill_es_fr, e até lá cada corrida só lhe junta os últimos dias.
+# pede-se com o input backfill_es_fr, e até lá cada corrida só lhe junta os últimos dias. O da
+# previsão também não (outros ~4 x 140 pedidos): pede-se com o input backfill_previsao.
 #
 # O nome não pode ter * ? + [ ] ! : é para entrar no workflow_run do gerar_hoje.yml,
 # que refaz o manifesto depois de cada corrida.
@@ -54,6 +61,11 @@ on:
         type: boolean
         required: false
         default: false
+      backfill_previsao:
+        description: 'Reconstruir a previsão da véspera de Portugal (hora a hora) desde 2015'
+        type: boolean
+        required: false
+        default: false
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -71,7 +83,7 @@ jobs:
     # Diária ~3 min, domingo ~30 min, cada backfill (manual) ~1 h. A diária chega de fora
     # (workflow_dispatch) e fica com os 60 min do domingo, que também servem a uma
     # corrida manual com muitos dias.
-    timeout-minutes: ${{ (github.event.inputs.backfill == 'true' || github.event.inputs.backfill_es_fr == 'true') && 240 || 60 }}
+    timeout-minutes: ${{ (github.event.inputs.backfill == 'true' || github.event.inputs.backfill_es_fr == 'true' || github.event.inputs.backfill_previsao == 'true') && 240 || 60 }}
     permissions:
       contents: write
 
@@ -132,12 +144,35 @@ jobs:
             echo "Ainda sem data/producao/entsoe-es-fr-horario/ (falta o backfill_es_fr)."
           fi
 
+      - name: Atualizar a previsão da véspera de Portugal
+        continue-on-error: true
+        env:
+          ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
+        run: |
+          if [ "${{ github.event.inputs.backfill_previsao }}" = "true" ]; then
+            python scripts/atualizar_entsoe_pt_previsao.py --backfill
+          elif [ "${{ github.event.schedule }}" = "50 5 * * 0" ]; then
+            python scripts/atualizar_entsoe_pt_previsao.py --dias 400
+          else
+            python scripts/atualizar_entsoe_pt_previsao.py --dias "${{ github.event.inputs.dias || '14' }}"
+          fi
+
+      - name: Gerar o erro da previsão
+        # Ao domingo refaz também os meses antigos da Europa (os semanais podem ter sido revistos)
+        continue-on-error: true
+        run: |
+          if [ "${{ github.event.schedule }}" = "50 5 * * 0" ]; then
+            python scripts/gerar_erro_previsao.py --europa-tudo
+          else
+            python scripts/gerar_erro_previsao.py
+          fi
+
       - name: Ficheiros do commit
         id: ficheiros
         # Um caminho que não existe faz falhar o git add: só entram as pastas que já existem
         run: |
           padrao="data/producao/entsoe-pt-diario"
-          for p in data/producao/entsoe-es-fr-horario data/emissoes/origem_importacoes_horaria; do
+          for p in data/producao/entsoe-es-fr-horario data/emissoes/origem_importacoes_horaria data/producao/entsoe-pt-previsao data/producao/erro-previsao; do
             [ -d "$p" ] && padrao="$padrao $p"
           done
           ls data/emissoes/origem_importacoes_*.csv >/dev/null 2>&1 && padrao="$padrao data/emissoes/origem_importacoes_*.csv"
