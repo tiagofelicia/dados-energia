@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>data/producao/entsoe-pt-previsao/ — Dados Abertos de Energia | Tiago Felícia</title>
+<meta name="description" content="Ficheiros de Portugal: a previsão da véspera e o real — hora a hora. Licença CC BY 4.0.">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" type="image/svg+xml" href="https://www.tiagofelicia.pt/images/favicon.svg">
+<style>
+:root {
+  --bg: #f4f6f8; --card: #ffffff; --texto: #2c3e50; --texto-2: #5a6a7a;
+  --acento: #2563eb; --borda: #dde4ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a; --card: #1e293b; --texto: #e2e8f0; --texto-2: #94a3b8;
+    --acento: #60a5fa; --borda: #334155;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--texto); line-height: 1.6; }
+a { color: var(--acento); }
+main { max-width: 980px; margin: 0 auto; padding: 20px 16px 60px; }
+h1 { font-size: 1.35rem; margin: 6px 0 4px; overflow-wrap: anywhere; }
+section { background: var(--card); border: 1px solid var(--borda); border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+h2 { font-size: 1.1rem; margin: 0 0 8px; }
+h3 { font-size: .95rem; margin: 14px 0 2px; color: var(--texto-2); }
+p, li { font-size: .92rem; }
+.nota { color: var(--texto-2); }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; overflow-wrap: anywhere; }
+ul.ficheiros { list-style: none; padding: 0; margin: 6px 0 0; }
+ul.ficheiros.em-linha { display: flex; flex-wrap: wrap; gap: 2px 16px; }
+</style>
+</head>
+<body>
+<main>
+<p><a href="/">← Catálogo dos dados</a></p>
+<h1><code>data/producao/entsoe-pt-previsao/</code></h1>
+<p class="nota">Os ficheiros desta pasta, sob licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt">CC BY 4.0</a> (atribuição: Tiago Felícia — www.tiagofelicia.pt). A última data de cada dataset está no <a href="/data/manifest.json">manifest.json</a> e no <a href="/status.html">estado dos dados</a>.</p>
+<section id="producao-entsoe-pt-previsao">
+<h2>Portugal: a previsão da véspera e o real — hora a hora</h2>
+<p>A previsão da véspera da produção eólica (em terra + no mar), da solar e do consumo de Portugal e o que de facto aconteceu, em MW médios de cada hora (UTC), desde 2015. Um ficheiro por ano. Fonte: ENTSO-E (A69, A75, A65).</p>
+<ul><li>A previsão sai por dia de mercado (de meia-noite a meia-noite em Madrid): a hora das 23:00 UTC de um dia vem no documento do dia seguinte.</li><li>Uma série sem valor numa hora fica vazia, e não a zero. Há dias sem a previsão do vento e do sol (por exemplo, julho de 2018).</li></ul>
+<p class="nota">12 ficheiros · <code>data/producao/entsoe-pt-previsao/entsoe_pt_previsao_*.csv</code> · diária</p>
+<ul class="ficheiros"><li><a href="entsoe_pt_previsao_2015.csv">entsoe_pt_previsao_2015.csv</a></li><li><a href="entsoe_pt_previsao_2016.csv">entsoe_pt_previsao_2016.csv</a></li><li><a href="entsoe_pt_previsao_2017.csv">entsoe_pt_previsao_2017.csv</a></li><li><a href="entsoe_pt_previsao_2018.csv">entsoe_pt_previsao_2018.csv</a></li><li><a href="entsoe_pt_previsao_2019.csv">entsoe_pt_previsao_2019.csv</a></li><li><a href="entsoe_pt_previsao_2020.csv">entsoe_pt_previsao_2020.csv</a></li><li><a href="entsoe_pt_previsao_2021.csv">entsoe_pt_previsao_2021.csv</a></li><li><a href="entsoe_pt_previsao_2022.csv">entsoe_pt_previsao_2022.csv</a></li><li><a href="entsoe_pt_previsao_2023.csv">entsoe_pt_previsao_2023.csv</a></li><li><a href="entsoe_pt_previsao_2024.csv">entsoe_pt_previsao_2024.csv</a></li><li><a href="entsoe_pt_previsao_2025.csv">entsoe_pt_previsao_2025.csv</a></li><li><a href="entsoe_pt_previsao_2026.csv">entsoe_pt_previsao_2026.csv</a></li></ul>
+</section>
+</main>
+</body>
+</html>

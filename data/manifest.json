@@ -709,6 +709,114 @@
    "url": "https://dados.tiagofelicia.pt/data/producao/entsoe-es-fr-horario/"
   },
   {
+   "avisos": [
+    "A previsão sai por dia de mercado (de meia-noite a meia-noite em Madrid): a hora das 23:00 UTC de um dia vem no documento do dia seguinte.",
+    "Uma série sem valor numa hora fica vazia, e não a zero. Há dias sem a previsão do vento e do sol (por exemplo, julho de 2018)."
+   ],
+   "bytes": 4378185,
+   "cadencia": "diária",
+   "caminho": "data/producao/entsoe-pt-previsao/",
+   "colunas": [
+    "data_utc",
+    "eolica_prevista",
+    "eolica",
+    "solar_prevista",
+    "solar",
+    "consumo_previsto",
+    "consumo"
+   ],
+   "descricao": "A previsão da véspera da produção eólica (em terra + no mar), da solar e do consumo de Portugal e o que de facto aconteceu, em MW médios de cada hora (UTC), desde 2015. Um ficheiro por ano. Fonte: ENTSO-E (A69, A75, A65).",
+   "ficheiros": 12,
+   "formato": "csv",
+   "grupo": "producao",
+   "id": "producao-entsoe-pt-previsao",
+   "padrao": "data/producao/entsoe-pt-previsao/entsoe_pt_previsao_*.csv",
+   "titulo": "Portugal: a previsão da véspera e o real — hora a hora",
+   "tolerancia_dias": 3,
+   "ultima_data": "2026-11-30",
+   "url": "https://dados.tiagofelicia.pt/data/producao/entsoe-pt-previsao/"
+  },
+  {
+   "avisos": [
+    "O erro de um período é erro_gwh ÷ real_gwh: o erro médio por hora, em % do real. O real face ao previsto é (real_gwh − prev_gwh) ÷ prev_gwh, negativo quando se produziu menos do que o previsto.",
+    "Só entram as horas com a previsão e o real; a previsão e o real somam-se sempre nas mesmas horas.",
+    "Nas horas de preço zero ou negativo produz-se muitas vezes menos do que o previsto: centrais que param ou reduzem quando o preço não paga.",
+    "De outubro de 2016 a março de 2018 o erro da eólica é anormalmente baixo (5 a 10% por hora, contra 14 a 19% nos outros anos; a solar não muda): a previsão publicada nesse período pode não ser a da véspera."
+   ],
+   "bytes": 588219,
+   "cadencia": "diária",
+   "caminho": "data/producao/erro-previsao/",
+   "colunas": [
+    "ano",
+    "dias",
+    "eolica_prev_gwh",
+    "eolica_real_gwh",
+    "eolica_erro_gwh",
+    "eolica_horas",
+    "solar_prev_gwh",
+    "solar_real_gwh",
+    "solar_erro_gwh",
+    "solar_horas",
+    "consumo_prev_gwh",
+    "consumo_real_gwh",
+    "consumo_erro_gwh",
+    "consumo_horas",
+    "eolica_prev_p0_gwh",
+    "eolica_real_p0_gwh",
+    "eolica_erro_p0_gwh",
+    "eolica_horas_p0",
+    "solar_prev_p0_gwh",
+    "solar_real_p0_gwh",
+    "solar_erro_p0_gwh",
+    "solar_horas_p0"
+   ],
+   "descricao": "Por dia, mês e ano desde 2015, em Portugal: as somas da previsão da véspera, do real e do erro (Σ|previsto − real|), em GWh, e as horas, da eólica, da solar e do consumo; e, na eólica e na solar, as mesmas somas só nas horas de OMIE PT zero ou negativo.",
+   "ficheiros": 3,
+   "formato": "csv",
+   "grupo": "producao",
+   "id": "producao-erro-previsao",
+   "padrao": "data/producao/erro-previsao/erro_previsao_pt_*.csv",
+   "titulo": "Quanto falhou a previsão da véspera do vento, do sol e do consumo",
+   "tolerancia_dias": 3,
+   "ultima_data": "2026-11-30",
+   "url": "https://dados.tiagofelicia.pt/data/producao/erro-previsao/"
+  },
+  {
+   "avisos": [
+    "Sem a Dinamarca, a Itália, a Noruega e a Suécia: a previsão é só de uma das zonas de preço do país e o real soma-as todas.",
+    "Noutros países a previsão e o real podem não cobrir as mesmas centrais (nos Países Baixos, a solar real é uma pequena parte da prevista): compare o total previsto com o real antes de usar uma fonte."
+   ],
+   "bytes": 30259,
+   "cadencia": "diária",
+   "caminho": "data/producao/erro-previsao/erro_previsao_europa_mensal.csv",
+   "colunas": [
+    "pais",
+    "mes",
+    "eolica_prev_gwh",
+    "eolica_real_gwh",
+    "eolica_erro_gwh",
+    "eolica_horas",
+    "solar_prev_gwh",
+    "solar_real_gwh",
+    "solar_erro_gwh",
+    "solar_horas",
+    "consumo_prev_gwh",
+    "consumo_real_gwh",
+    "consumo_erro_gwh",
+    "consumo_horas"
+   ],
+   "descricao": "Por país e por mês, desde janeiro de 2026: as somas da previsão da véspera, do real e do erro, em GWh, e as horas, da eólica, da solar e do consumo, a partir dos ficheiros semanais de producao-entsoe/.",
+   "ficheiros": 1,
+   "formato": "csv",
+   "grupo": "producao",
+   "id": "producao-erro-previsao-europa",
+   "linhas": 363,
+   "titulo": "O erro da previsão da véspera nos países da Europa — mês a mês",
+   "tolerancia_dias": 35,
+   "ultima_data": "2026-12-01",
+   "url": "https://dados.tiagofelicia.pt/data/producao/erro-previsao/erro_previsao_europa_mensal.csv"
+  },
+  {
    "bytes": 3389528,
    "cadencia": "1x/dia (num PC em Portugal)",
    "caminho": "data/producao/albufeiras_snirh_diario.csv",
@@ -869,7 +977,7 @@
     "A maioria das estações dá um valor por hora; algumas (as de Espanha, por exemplo) de 15 em 15 minutos e as de rega do Alentejo um por dia. As horas são o início do intervalo, em UTC (data_utc). O InfoÁgua dá a hora sem fuso: é tratada como hora de Lisboa. A chave de cada albufeira é a coluna do producao-albufeiras-snirh ou, nas que lá não estão, o nome com a mesma regra (minúsculas, sem acentos, «_»).",
     "Valores de tempo real, como a APA os publica no InfoÁgua: a percentagem pode diferir um pouco da do producao-albufeiras-snirh (valor diário do SNIRH), e o caudal afluente nem sempre vem em todas as horas."
    ],
-   "bytes": 102963,
+   "bytes": 102750,
    "cadencia": "de hora a hora",
    "caminho": "data/producao/albufeiras_agora.json",
    "descricao": "Volume armazenado (% da capacidade, como a APA o publica), cota (m) e caudais afluente e efluente (m3/s), de hora a hora, nas últimas 48 horas, nas albufeiras do todas as estações de albufeira do InfoÁgua (62 em novembro de 2026, 9 delas em Espanha, junto à fronteira). Fonte: APA (InfoÁgua).",
@@ -888,7 +996,7 @@
     "Uma linha por valor publicado: na maioria das estações, um por hora; nalgumas, de 15 em 15 minutos; nas de rega do Alentejo, um por dia.",
     "Começa com as 48 horas antes da primeira recolha (21/11/2026): o InfoÁgua não guarda mais. Uma hora que a APA não publicou, ou que caiu numa corrida falhada há mais de 48 h, fica em falta."
    ],
-   "bytes": 911944,
+   "bytes": 914656,
    "cadencia": "de hora a hora",
    "caminho": "data/producao/albufeiras-horario/",
    "colunas": [
@@ -905,7 +1013,7 @@
    "formato": "csv",
    "grupo": "producao",
    "id": "producao-albufeiras-horario",
-   "linhas": 14113,
+   "linhas": 14154,
    "padrao": "data/producao/albufeiras-horario/albufeiras_horario_*.csv",
    "titulo": "Albufeiras — histórico de hora a hora",
    "tolerancia_dias": 1,
@@ -2158,7 +2266,7 @@
     "No OMIE, um quarto de hora conta se o seu dia de mercado já foi leiloado: em hora de Portugal, o último dia publicado acaba às 23:00.",
     "Os blocos que falharam vêm a null e são listados em 'erros'."
    ],
-   "bytes": 26092,
+   "bytes": 26840,
    "cadencia": "a cada actualização",
    "caminho": "data/resumo/resumo_dia.json",
    "descricao": "Para a página Resumo do dia do site, tudo já calculado num só ficheiro (~20 KB): o OMIE PT de hoje, de amanhã e dos últimos 14 dias em hora de Portugal e em hora de mercado (CET), com o OMIE ES do dia de mercado, o contexto desde 2010 e os novos máximos e mínimos quarto-horários; o preço final nos tarifários indexados (mediana e intervalo); Portugal entre as zonas de preço europeias; o índice MIBGAS PT e ES; os futuros OMIP PT e MIBGAS ES do mês, do trimestre e do ano seguintes, com a variação face à sessão anterior e a uma semana; o ERC (último dia, 7 dias, mês e a previsão própria); a produção por fonte do último dia completo da REN (com o perfil quarto-horário, os picos, os recordes desde 2010 e as comparações), as emissões de CO2 e a de hoje até agora, o consumo e o abastecimento; a água nas albufeiras (SNIRH e InfoÁgua); as reservas de gás PT, ES e UE; e os leilões de CO2.",
@@ -2176,7 +2284,7 @@
     "Os dias de 23/10 a 29/11/2026, antes da página, foram reconstruídos com o estado deste repositório no fim de cada dia (o último commit antes da meia-noite de Lisboa). Antes de 23/10/2026 os ficheiros ainda não tinham data_utc e não dá para os reconstruir.",
     "Nesses dias faltam as albufeiras até 30/10 e as reservas de gás até 22/11 (o bloco vem a null e o motivo em 'erros')."
    ],
-   "bytes": 985102,
+   "bytes": 985850,
    "cadencia": "1 ficheiro por dia",
    "caminho": "data/resumo/",
    "descricao": "O resumo de cada dia, como ficou na última atualização desse dia, num ficheiro por dia (resumo_AAAA-MM-DD.json), numa pasta por ano, desde 23/10/2026. O mesmo formato do resumo_dia.json.",
@@ -2252,9 +2360,38 @@
    "tolerancia_dias": 400,
    "ultima_data": null,
    "url": "https://dados.tiagofelicia.pt/data/regulado/tos_municipios.json"
+  },
+  {
+   "avisos": [
+    "A estrutura das tabelas muda ao longo dos anos (por exemplo, até 2014 a BTN até 2,3 kVA tinha uma tabela à parte, e até 2015 a tarifa social ia só até 4,6 kVA).",
+    "A potência vem por dia; até 2021 a ERSE publicava também o valor mensal, que fica de fora."
+   ],
+   "bytes": 467175,
+   "cadencia": "quando a ERSE publica",
+   "caminho": "data/regulado/",
+   "colunas": [
+    "de",
+    "ate",
+    "tabela",
+    "secao",
+    "opcao",
+    "escalao_kva_ou_periodo",
+    "unidade",
+    "valor"
+   ],
+   "descricao": "As tarifas de acesso às redes em BTN e em BTE, MT, AT e MAT, a tarifa regulada de venda em BTN (desde 2009) e a tarifa social (desde 2011), um período por cada alteração: tabela, secção, opção, escalão de potência ou período horário, unidade e valor. Só o Continente. Fonte: ERSE.",
+   "ficheiros": 4,
+   "formato": "csv",
+   "grupo": "regulado",
+   "id": "regulado-tarifas-historico",
+   "padrao": "data/regulado/*_historico.csv",
+   "titulo": "Tarifas de eletricidade desde 2009: TAR, tarifa regulada e tarifa social",
+   "tolerancia_dias": 400,
+   "ultima_data": "2026-10-01",
+   "url": "https://dados.tiagofelicia.pt/data/regulado/"
   }
  ],
- "gerado_em": "2026-12-01T18:32:45+00:00",
+ "gerado_em": "2026-12-01T19:00:44+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -2280,8 +2417,8 @@
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 618127877,
-  "datasets": 76,
-  "ficheiros": 2421
+  "bytes": 623595710,
+  "datasets": 80,
+  "ficheiros": 2441
  }
 }
