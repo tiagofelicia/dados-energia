@@ -22,6 +22,17 @@ Modos:
   python atualizar_producao_entsoe.py --weeks 3          # ultimas 3 semanas ISO
   python atualizar_producao_entsoe.py --countries pt,es  # so PT e ES (combinavel com --days/--weeks)
   python atualizar_producao_entsoe.py --backfill         # desde 2026-01-01
+  python atualizar_producao_entsoe.py --lacunas --weeks 8 --countries pt,es
+                                                         # só repõe a previsão da véspera que falta
+
+Previsão da véspera que falta: a ENTSO-E às vezes ainda não a tem quando a semana é pedida (ou a
+resposta vem incompleta), e a semana só volta a ser pedida durante 3 semanas. Por isso:
+  - ao gravar uma semana, a previsão nova junta-se à que o ficheiro já tinha (onde a nova não tem
+    valor, fica o antigo), para uma resposta incompleta não apagar o que estava;
+  - --lacunas procura, nas semanas pedidas, horas já com o valor real e sem a previsão do vento ou
+    do consumo (6 horas seguidas ou mais; a solar e a eólica no mar não contam, porque vêm vazias de
+    noite ou quando o valor se repete) e volta a
+    pedir só a previsão dessas semanas, preenchendo só o que falta.
 
 Guarda 1 ficheiro por pais-semana ISO (local time do pais):
   data/producao/producao-entsoe/{cc}/{YYYY}-W{WW}.json
@@ -535,10 +546,50 @@ def week_filepath(country, iso_year, iso_week):
     return os.path.join(DATA_DIR, country, f"{iso_year}-W{iso_week:02d}.json")
 
 
+def ler_semana(country, iso_year, iso_week):
+    fp = week_filepath(country, iso_year, iso_week)
+    if not os.path.exists(fp):
+        return None
+    try:
+        with open(fp, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except (ValueError, OSError):
+        return None
+
+
+def juntar_previsao(nova, antiga):
+    """A previsão nova com a que estava no ficheiro: em cada instante fica o valor novo e, onde a resposta
+    nova não tem valor (ou nem tem o instante), o antigo. Devolve (previsão, n.º de valores repostos)."""
+    if not antiga or not antiga.get("unix_seconds"):
+        return nova, 0
+    if not nova or not nova.get("unix_seconds"):
+        return antiga, sum(1 for s in antiga.get("by_name", {}).values() for v in s if v is not None)
+    grid = sorted(set(nova["unix_seconds"]) | set(antiga["unix_seconds"]))
+    i_n = {t: i for i, t in enumerate(nova["unix_seconds"])}
+    i_a = {t: i for i, t in enumerate(antiga["unix_seconds"])}
+    by_name, repostos = {}, 0
+    for nome in list(nova["by_name"]) + [n for n in antiga["by_name"] if n not in nova["by_name"]]:
+        vn, va = nova["by_name"].get(nome), antiga["by_name"].get(nome)
+        out = []
+        for t in grid:
+            v = vn[i_n[t]] if vn is not None and t in i_n else None
+            if v is None and va is not None and t in i_a and va[i_a[t]] is not None:
+                v = va[i_a[t]]
+                repostos += 1
+            out.append(v)
+        by_name[nome] = out
+    return {"unix_seconds": grid, "by_name": by_name}, repostos
+
+
 def save_week(country, iso_year, iso_week, tz_name, start_local, end_local,
               actuals, forecast, price, exchanges, total_gen_fc, ws_fc_intraday):
     filepath = week_filepath(country, iso_year, iso_week)
     os.makedirs(os.path.dirname(filepath), exist_ok=True)
+    # A previsão da véspera não se perde: o que a resposta nova não trouxe fica como estava
+    antigo = ler_semana(country, iso_year, iso_week)
+    forecast, repostos = juntar_previsao(forecast, (antigo or {}).get("forecast"))
+    if repostos:
+        print(f"    (previsão: {repostos} valores que a ENTSO-E não devolveu agora ficam como estavam)")
     body = {
         "country": country,
         "iso_year": iso_year,
@@ -599,6 +650,84 @@ def save_metadata(meta):
     em_disco.update(meta)
     with open(fp, "w", encoding="utf-8") as f:
         json.dump(em_disco, f, ensure_ascii=False, indent=2, sort_keys=True)
+
+
+# ---------- Previsões em falta (--lacunas) ----------
+
+LACUNA_MIN_S = 6 * 3600     # um buraco conta a partir de 6 horas seguidas sem previsão
+# A solar vem vazia de noite e a eólica no mar (pequena) fica horas no mesmo valor, que a ENTSO-E não repete
+# (curva A03): só a eólica em terra e o consumo servem para ver se falta a previsão
+SERIES_LACUNA = ("Wind onshore", "Load")
+
+
+def lacunas_semana(d, esperadas):
+    """Os buracos da previsão da véspera numa semana: [(série, início, fim)] com 6 h ou mais seguidas sem valor,
+    entre os instantes que já têm o valor real (até last_actual_ts). esperadas: as séries que o país publica."""
+    fc = d.get("forecast") or {}
+    i_f = {t: i for i, t in enumerate(fc.get("unix_seconds", []))}
+    by = fc.get("by_name", {})
+    ultimo = d.get("last_actual_ts") or 0
+    ts = [t for t in d.get("unix_seconds", []) if t <= ultimo]
+    if not ts:
+        return []
+    passo = (d.get("interval_minutes") or 60) * 60
+    out = []
+    for nome in esperadas:
+        serie = by.get(nome)
+        ini = None
+        for t in ts + [None]:
+            falta = t is not None and (serie is None or t not in i_f or serie[i_f[t]] is None)
+            if falta and ini is None:
+                ini = t
+            elif not falta and ini is not None:
+                fim = (t if t is not None else ts[-1] + passo)
+                if fim - ini >= LACUNA_MIN_S:
+                    out.append((nome, ini, fim))
+                ini = None
+    return out
+
+
+def completar_previsoes(country, week_list, token):
+    """Volta a pedir a previsão da véspera das semanas com buracos e preenche só o que falta."""
+    tz = ZoneInfo(COUNTRY_TIMEZONES.get(country, "Europe/Berlin"))
+    # As séries que o país publica: as que aparecem na previsão de alguma das semanas
+    esperadas = set()
+    for (y, w) in week_list:
+        d = ler_semana(country, y, w)
+        if d:
+            esperadas |= set((d.get("forecast") or {}).get("by_name", {})) & set(SERIES_LACUNA)
+    pedidas = repostas = 0
+    for (y, w) in week_list:
+        d = ler_semana(country, y, w)
+        if not d:
+            continue
+        buracos = lacunas_semana(d, sorted(esperadas))
+        if not buracos:
+            continue
+        horas = sum(f - i for _, i, f in buracos) / 3600
+        start_local, end_local = iso_week_bounds_local(y, w, tz)
+        try:
+            nova = collect_forecast(country, start_local, end_local, token)
+        except Exception as e:
+            print(f"  {y}-W{w:02d}: ERRO ao pedir a previsão: {e}")
+            continue
+        pedidas += 1
+        antiga = d.get("forecast")
+        # Fica o que estava; a resposta nova só preenche os vazios
+        junta, n = juntar_previsao(antiga, nova) if antiga else (nova, 0)
+        if not antiga and nova:
+            n = sum(1 for s in nova["by_name"].values() for v in s if v is not None)
+        if n and junta:
+            d["forecast"] = junta
+            with open(week_filepath(country, y, w), "w", encoding="utf-8") as f:
+                json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
+            restam = sum(f - i for _, i, f in lacunas_semana(d, sorted(esperadas))) / 3600
+            repostas += 1
+            print(f"  {y}-W{w:02d}: {horas:.0f} h sem previsão -> {n} valores repostos; ficam {restam:.0f} h")
+        else:
+            print(f"  {y}-W{w:02d}: {horas:.0f} h sem previsão; a ENTSO-E continua sem ela")
+        time.sleep(1.0)
+    return pedidas, repostas
 
 
 # ---------- Pipeline ----------
@@ -717,6 +846,19 @@ def main():
 
     if selected_countries is not COUNTRIES:
         print(f"Países seleccionados: {', '.join(c.upper() for c in selected_countries)}")
+
+    if "--lacunas" in sys.argv:
+        # Só repõe a previsão da véspera que falta; não mexe no resto nem no metadata.json
+        print("Previsões em falta (só a previsão da véspera)")
+        tot_p = tot_r = 0
+        for i, country in enumerate(selected_countries, 1):
+            weeks = list(weeks_between(start, end))
+            print(f"[{i}/{len(selected_countries)}] {country.upper()} ({len(weeks)} semana(s))")
+            p, r = completar_previsoes(country, weeks, token)
+            tot_p += p
+            tot_r += r
+        print(f"\nConcluido. {tot_p} semana(s) com buracos pedidas de novo; {tot_r} com valores repostos.")
+        return
 
     meta = load_metadata()
     total_ok = 0

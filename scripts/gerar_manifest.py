@@ -734,6 +734,17 @@ REGISTO = [
          descricao="Médias, mínimos, máximos e preço médio por período do ciclo "
                    "horário BTN. Derivado de data/omie/, com os dias futuros excluídos.",
          cadencia="1x/dia", tolerancia_dias=2, deteccao="meta:omie.ultima_data"),
+    # A TAR (data/regulado/tar_btn_historico.csv, mantida à mão) e o OMIE do período: corre no gerar_agregados.yml
+    dict(id="agregados-tar-omie", grupo="agregados", caminho="data/agregados/tar_omie_btn.csv",
+         titulo="TAR de energia em BTN e OMIE por período da TAR",
+         descricao="Em cada período em que a tarifa de acesso às redes (TAR) esteve em vigor, desde 2010: a TAR de "
+                   "energia em BTN (simples, bi-horária e tri-horária) e o OMIE PT médio do período, em cada período "
+                   "horário dos ciclos diário e semanal, em €/MWh, sem IVA.",
+         cadencia="1x/dia", tolerancia_dias=3, deteccao="csv_col_iso:ate_omie",
+         avisos=["A soma OMIE + TAR não é o preço final: faltam as perdas, a margem do comercializador, a "
+                 "potência, as taxas e o IVA.",
+                 "De 15/06/2022 a 31/12/2023 o mecanismo ibérico baixou o OMIE; o custo do ajuste, pago à parte "
+                 "pelos consumidores, não está aqui."]),
     dict(id="agregados-producao", grupo="agregados", caminho="data/agregados/producao_*.csv",
          titulo="Agregados de produção (diário, mensal, anual)",
          descricao="Energia por fonte, quota renovável, pico de consumo e saldo "
