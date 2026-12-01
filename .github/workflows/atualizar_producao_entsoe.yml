@@ -18,6 +18,9 @@
 #     {"ref":"main","inputs":{"modo":"manual","weeks":"3","countries":"at,bg,cz,dk,es,fr,hr,ie,lt,me,no,pt,rs,si,al,xk,cy,md"}}
 #     {"ref":"main","inputs":{"modo":"manual","weeks":"3","countries":"be,ch,de,ee,fi,gr,hu,it,lv,nl,pl,ro,se,sk,mk,ba,ge"}}
 #   Ao acrescentar um país ao COUNTRIES do script, acrescentá-lo também a uma das metades.
+# Previsão da véspera em falta: no modo pt-es, depois da recolha, PT e ES voltam a pedir a previsão
+# das semanas das últimas 8 em que ela falta (--lacunas; normalmente nenhuma). O modo 'lacunas', à
+# mão, faz o mesmo para todos os países desde 2026 (só pede as semanas com buracos).
 # A execução manual (workflow_dispatch) usa os inputs abaixo. Com o input 'modo', a
 # execução manual faz exatamente o mesmo que um dos três crons — é assim que um
 # agendador de fora do GitHub dispara este workflow pela API (os crons do GitHub
@@ -48,6 +51,7 @@ on:
           - pt-es
           - semana
           - 3-semanas
+          - lacunas
         required: false
         default: manual
       weeks:
@@ -158,10 +162,12 @@ jobs:
           esac
 
           # O modo (do cron ou do input) define o âmbito; 'manual' ou vazio usa os inputs
+          LACUNAS=""
           case "$MODO" in
-            pt-es)     COUNTRIES="pt,es"; SCOPE="--days 2";  BACKFILL="false" ;;
+            pt-es)     COUNTRIES="pt,es"; SCOPE="--days 2";  BACKFILL="false"; LACUNAS="--lacunas --weeks 8 --countries pt,es" ;;
             semana)    COUNTRIES="";      SCOPE="--weeks 1"; BACKFILL="false" ;;
             3-semanas) COUNTRIES="";      SCOPE="--weeks 3"; BACKFILL="false" ;;
+            lacunas)   COUNTRIES="";      SCOPE="";          BACKFILL="false"; LACUNAS="--lacunas --backfill" ;;
           esac
 
           if [ "$BACKFILL" = "true" ]; then
@@ -169,17 +175,27 @@ jobs:
           else
             ARGS="$SCOPE"
           fi
-          if [ -n "$COUNTRIES" ]; then
+          if [ -n "$ARGS" ] && [ -n "$COUNTRIES" ]; then
             ARGS="$ARGS --countries $COUNTRIES"
           fi
 
           echo "args=$ARGS" >> "$GITHUB_OUTPUT"
-          echo "Modo: ${MODO:-manual} · âmbito: ${COUNTRIES:-todos} · $ARGS"
+          echo "lacunas=$LACUNAS" >> "$GITHUB_OUTPUT"
+          echo "Modo: ${MODO:-manual} · âmbito: ${COUNTRIES:-todos} · ${ARGS:-(sem recolha)} · ${LACUNAS:-(sem lacunas)}"
 
       - name: Atualizar produção ENTSO-E
+        if: steps.params.outputs.args != ''
         env:
           ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
         run: python scripts/atualizar_producao_entsoe.py ${{ steps.params.outputs.args }}
+
+      # A previsão da véspera que ainda falta (ver o cabeçalho): uma falha aqui não impede o commit
+      - name: Repor a previsão da véspera em falta
+        if: steps.params.outputs.lacunas != ''
+        continue-on-error: true
+        env:
+          ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
+        run: python scripts/atualizar_producao_entsoe.py ${{ steps.params.outputs.lacunas }}
 
       # Portugal: o saldo importador da REN ao lado dos fluxos da ENTSO-E (campo cross_border_ren dos
       # ficheiros de PT), porque desde julho de 2026 os fluxos físicos PT–ES da ENTSO-E ficam abaixo do
@@ -195,5 +211,5 @@ jobs:
       - name: Fazer commit dos dados atualizados (com retry)
         uses: ./.github/actions/commit-with-retry
         with:
-          commit_message: "BOT: Atualizar producao ENTSO-E (${{ steps.params.outputs.args }})"
+          commit_message: "BOT: Atualizar producao ENTSO-E (${{ steps.params.outputs.args || steps.params.outputs.lacunas }})"
           file_pattern: "data/producao/producao-entsoe data/mapas/captura"

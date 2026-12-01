@@ -149,6 +149,13 @@ jobs:
           set -o pipefail
           python scripts/gerar_mercados_trimestral.py 2>&1 | tee -a logs/agregados.log
 
+      # A TAR de energia em BTN e o OMIE PT de cada período da TAR (página /tar-vs-omie)
+      - name: Gerar a TAR e o OMIE por período
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python scripts/gerar_tar_omie.py 2>&1 | tee -a logs/agregados.log
+
       - name: Gerar a estimativa das renováveis (meta 2030)
         continue-on-error: true
         run: |
