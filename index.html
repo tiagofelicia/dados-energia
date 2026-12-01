@@ -178,6 +178,15 @@ const recordes = await r.json();</code></pre>
     <tr><td><code>entsoe-es-fr-horario/entsoe_es_fr_horario_<em>AAAA</em>.csv</code></td>
         <td>Espanha e França segundo a ENTSO-E, hora a hora, desde 2015: produção por tecnologia e fluxos físicos França–Espanha (MW médios), para saber de onde vem o que Portugal importa. Ex.: <a href="data/producao/entsoe-es-fr-horario/entsoe_es_fr_horario_2025.csv">2025</a>. Fonte: ENTSO-E.</td>
         <td>Diária</td></tr>
+    <tr><td><code>entsoe-pt-previsao/entsoe_pt_previsao_<em>AAAA</em>.csv</code></td>
+        <td>A previsão da véspera do vento, do sol e do consumo de Portugal e o que de facto aconteceu, hora a hora (MW médios), desde 2015. Ex.: <a href="data/producao/entsoe-pt-previsao/entsoe_pt_previsao_2025.csv">2025</a>. Fonte: ENTSO-E.</td>
+        <td>Diária</td></tr>
+    <tr><td><a href="data/producao/erro-previsao/erro_previsao_pt_diario.csv">erro-previsao/erro_previsao_pt_diario.csv</a></td>
+        <td>Quanto falhou a previsão da véspera do vento, do sol e do consumo em Portugal, dia a dia desde 2015 (as somas, em GWh, para calcular o erro médio por hora e o real face ao previsto), com as horas de preço zero ou negativo à parte; também
+            <a href="data/producao/erro-previsao/erro_previsao_pt_mensal.csv">por mês</a> e
+            <a href="data/producao/erro-previsao/erro_previsao_pt_anual.csv">por ano</a>, e nos países da Europa
+            <a href="data/producao/erro-previsao/erro_previsao_europa_mensal.csv">mês a mês desde 2026</a>.</td>
+        <td>Diária</td></tr>
     <tr><td><a href="data/producao/albufeiras_semanal.csv">albufeiras_semanal.csv</a></td>
         <td>Energia guardada nas albufeiras e centrais de bombagem (GWh), semana a semana, desde 2015. Fonte: ENTSO-E.</td>
         <td>3×/semana</td></tr>
@@ -321,7 +330,8 @@ const recordes = await r.json();</code></pre>
             hora de mercado (CET), com o contexto desde 2010; o preço final nos tarifários indexados; Portugal entre
             os preços europeus; o índice MIBGAS; os futuros OMIP e MIBGAS do mês, do trimestre e do ano
             seguintes; o ERC e a previsão própria; a produção por fonte, o consumo e o abastecimento do último dia completo e a produção de hoje
-            até agora; as albufeiras; as reservas de gás; e o CO₂ (~20 KB).</td>
+            até agora, de onde veio a eletricidade importada, a meta de 2030 e quanto falhou a previsão da véspera do vento e do sol;
+            as albufeiras; as reservas de gás; e o CO₂ (~20 KB).</td>
         <td>A cada atualização</td></tr>
     <tr><td><a href="data/resumo/">AAAA/resumo_AAAA-MM-DD.json</a></td>
         <td>O arquivo: o resumo de cada dia, como ficou na última atualização desse dia.</td>
@@ -472,6 +482,12 @@ const recordes = await r.json();</code></pre>
     <tr><td><a href="data/regulado/tos_municipios.json">tos_municipios.json</a></td>
         <td>Taxa de Ocupação do Subsolo por município + ORD/CUR de gás natural respetivo.</td>
         <td>Quando há alterações</td></tr>
+    <tr><td><a href="data/regulado/tar_btn_historico.csv">tar_btn_historico.csv</a></td>
+        <td>Tarifas de acesso às redes (TAR) em BTN, desde 2009, um período por cada alteração (também em
+            <a href="data/regulado/tar_bte_mt_at_mat_historico.csv">BTE, MT, AT e MAT</a>); a
+            <a href="data/regulado/tarifa_regulada_btn_historico.csv">tarifa regulada</a> em BTN, desde 2009; e a
+            <a href="data/regulado/tarifa_social_historico.csv">tarifa social</a>, desde 2011. Fonte: ERSE.</td>
+        <td>Quando a ERSE publica</td></tr>
   </table>
   <p class="nota">⚠️ O <code>Perdas_calculadas_2026_TF.csv</code> está fora da convenção do resto do site:
      separador <code>;</code>, vírgula decimal, data no formato <code>1/jan/2026</code> e três linhas
