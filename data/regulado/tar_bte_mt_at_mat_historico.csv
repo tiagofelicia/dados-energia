@@ -1,0 +1,851 @@
+de,ate,tabela,secao,opcao,escalao_kva_ou_periodo,unidade,valor
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Horas de ponta,EUR/(kW.dia),0.5500
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Contratada,EUR/(kW.dia),0.0313
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de ponta,EUR/kWh,0.0038
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas cheias,EUR/kWh,0.0029
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de vazio,EUR/kWh,0.0000
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0006
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de super vazio,EUR/kWh,-0.0003
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Fornecida,EUR/kvarh,0.0206
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Recebida,EUR/kvarh,0.0157
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Horas de ponta,EUR/(kW.dia),0.2416
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Contratada,EUR/(kW.dia),0.0297
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,-0.0002
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,-0.0007
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,-0.0018
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,-0.0019
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,-0.0001
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,-0.0007
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,-0.0017
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,-0.0019
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Fornecida,EUR/kvarh,0.0178
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Recebida,EUR/kvarh,0.0134
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Horas de ponta,EUR/(kW.dia),0.1081
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Contratada,EUR/(kW.dia),0.0104
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,-0.0021
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,-0.0023
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,-0.0028
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,-0.0027
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,-0.0021
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,-0.0023
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,-0.0027
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,-0.0026
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Fornecida,EUR/kvarh,0.0164
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Recebida,EUR/kvarh,0.0123
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Horas de ponta,EUR/(kW.dia),0.0370
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Contratada,EUR/(kW.dia),0.0119
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,-0.0029
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,-0.0029
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,-0.0031
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,-0.0030
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,-0.0029
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,-0.0029
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,-0.0030
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,-0.0030
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Fornecida,EUR/kvarh,0.0161
+2009-01-01,2009-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Recebida,EUR/kvarh,0.0120
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Horas de ponta,EUR/(kW.dia),0.6064
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Contratada,EUR/(kW.dia),0.0448
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de ponta,EUR/kWh,0.0108
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas cheias,EUR/kWh,0.0095
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de vazio,EUR/kWh,0.0000
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0072
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de super vazio,EUR/kWh,0.0061
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Fornecida,EUR/kvarh,0.0212
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Recebida,EUR/kvarh,0.0161
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Horas de ponta,EUR/(kW.dia),0.2648
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Contratada,EUR/(kW.dia),0.0399
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0055
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0051
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0038
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0036
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0055
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0050
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0038
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0036
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Fornecida,EUR/kvarh,0.0184
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Recebida,EUR/kvarh,0.0138
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Horas de ponta,EUR/(kW.dia),0.1328
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Contratada,EUR/(kW.dia),0.0210
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0032
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0030
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0025
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0025
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0032
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0030
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0025
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0025
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Fornecida,EUR/kvarh,0.0169
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Recebida,EUR/kvarh,0.0126
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Horas de ponta,EUR/(kW.dia),0.0484
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Contratada,EUR/(kW.dia),0.0238
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0022
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0022
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0021
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0021
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0022
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0022
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0021
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0021
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Fornecida,EUR/kvarh,0.0166
+2010-01-01,2010-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Recebida,EUR/kvarh,0.0124
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Horas de ponta,EUR/(kW.dia),0.5430
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Contratada,EUR/(kW.dia),0.0485
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de ponta,EUR/kWh,0.0243
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas cheias,EUR/kWh,0.0220
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de vazio,EUR/kWh,0.0000
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0174
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de super vazio,EUR/kWh,0.0161
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Fornecida,EUR/kvarh,0.0220
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Recebida,EUR/kvarh,0.0168
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Horas de ponta,EUR/(kW.dia),0.2342
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Contratada,EUR/(kW.dia),0.0424
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0209
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0197
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0163
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0160
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0209
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0195
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0163
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0160
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Fornecida,EUR/kvarh,0.0193
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Recebida,EUR/kvarh,0.0145
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Horas de ponta,EUR/(kW.dia),0.1235
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Contratada,EUR/(kW.dia),0.0266
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0143
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0134
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0111
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0111
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0143
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0134
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0111
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0111
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Fornecida,EUR/kvarh,0.0177
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Recebida,EUR/kvarh,0.0133
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Horas de ponta,EUR/(kW.dia),0.0461
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Contratada,EUR/(kW.dia),0.0296
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0117
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0110
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0091
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0091
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0117
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0110
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0091
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0091
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Fornecida,EUR/kvarh,0.0174
+2011-01-01,2011-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Recebida,EUR/kvarh,0.0130
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Horas de ponta,EUR/(kW.dia),0.5835
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Contratada,EUR/(kW.dia),0.0313
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de ponta,EUR/kWh,0.0348
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas cheias,EUR/kWh,0.0324
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de vazio,EUR/kWh,0.0000
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0284
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de super vazio,EUR/kWh,0.0262
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Fornecida,EUR/kvarh,0.0256
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Recebida,EUR/kvarh,0.0195
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Horas de ponta,EUR/(kW.dia),0.2476
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Contratada,EUR/(kW.dia),0.0288
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0281
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0264
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0235
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0228
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0279
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0265
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0236
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0232
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Fornecida,EUR/kvarh,0.0226
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Recebida,EUR/kvarh,0.0169
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Horas de ponta,EUR/(kW.dia),0.1217
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Contratada,EUR/(kW.dia),0.0112
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0195
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0185
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0165
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0163
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0195
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0185
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0166
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0165
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Fornecida,EUR/kvarh,0.0207
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Recebida,EUR/kvarh,0.0155
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Horas de ponta,EUR/(kW.dia),0.0438
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Contratada,EUR/(kW.dia),0.0139
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0174
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0166
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0147
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0146
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0173
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0166
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0147
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0147
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Fornecida,EUR/kvarh,0.0204
+2012-01-01,2012-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Recebida,EUR/kvarh,0.0152
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Horas de ponta,EUR/(kW.dia),0.6506
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Contratada,EUR/(kW.dia),0.0492
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de ponta,EUR/kWh,0.0354
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas cheias,EUR/kWh,0.0311
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de vazio,EUR/kWh,0.0000
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0187
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de super vazio,EUR/kWh,0.0169
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Fornecida,EUR/kvarh,0.0268
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Recebida,EUR/kvarh,0.0204
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Horas de ponta,EUR/(kW.dia),0.2877
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Contratada,EUR/(kW.dia),0.0469
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0268
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0236
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0150
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0144
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0266
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0237
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0151
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0148
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Fornecida,EUR/kvarh,0.0234
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Recebida,EUR/kvarh,0.0176
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Horas de ponta,EUR/(kW.dia),0.1491
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Contratada,EUR/(kW.dia),0.0277
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0226
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0202
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0148
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0146
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0226
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0202
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0149
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0148
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Fornecida,EUR/kvarh,0.0215
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Recebida,EUR/kvarh,0.0161
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Horas de ponta,EUR/(kW.dia),0.0552
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Contratada,EUR/(kW.dia),0.0315
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0197
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0176
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0135
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0134
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0196
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0176
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0135
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0135
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Fornecida,EUR/kvarh,0.0211
+2013-01-01,2013-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Recebida,EUR/kvarh,0.0158
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Horas de ponta,EUR/(kW.dia),0.6534
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Contratada,EUR/(kW.dia),0.0368
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de ponta,EUR/kWh,0.0489
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas cheias,EUR/kWh,0.0424
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de vazio,EUR/kWh,0.0000
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0221
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de super vazio,EUR/kWh,0.0199
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Fornecida,EUR/kvarh,0.0293
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Recebida,EUR/kvarh,0.0223
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Horas de ponta,EUR/(kW.dia),0.2945
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Contratada,EUR/(kW.dia),0.0348
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0338
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0290
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0160
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0153
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0335
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0291
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0162
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0156
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Fornecida,EUR/kvarh,0.0246
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Recebida,EUR/kvarh,0.0185
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Horas de ponta,EUR/(kW.dia),0.1590
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Contratada,EUR/(kW.dia),0.0161
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0261
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0226
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0148
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0145
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0260
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0226
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0149
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0147
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Fornecida,EUR/kvarh,0.0226
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Recebida,EUR/kvarh,0.0169
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Horas de ponta,EUR/(kW.dia),0.0598
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Contratada,EUR/(kW.dia),0.0204
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0238
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0207
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0143
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0142
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0237
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0207
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0143
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0143
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Fornecida,EUR/kvarh,0.0222
+2014-01-01,2014-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Recebida,EUR/kvarh,0.0166
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Horas de ponta,EUR/(kW.dia),0.5684
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Contratada,EUR/(kW.dia),0.0358
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de ponta,EUR/kWh,0.0619
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas cheias,EUR/kWh,0.0534
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0279
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de super vazio,EUR/kWh,0.0253
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Fornecida,EUR/kvarh,0.0313
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Recebida,EUR/kvarh,0.0239
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Horas de ponta,EUR/(kW.dia),0.2337
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Contratada,EUR/(kW.dia),0.0312
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0432
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0374
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0206
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0198
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0429
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0371
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0205
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0200
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Fornecida,EUR/kvarh,0.0263
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Recebida,EUR/kvarh,0.0197
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Horas de ponta,EUR/(kW.dia),0.1214
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Contratada,EUR/(kW.dia),0.0157
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0306
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0265
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0175
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0170
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0304
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0265
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0175
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0172
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Fornecida,EUR/kvarh,0.0241
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Recebida,EUR/kvarh,0.0181
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Horas de ponta,EUR/(kW.dia),0.0449
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Contratada,EUR/(kW.dia),0.0188
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0264
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0230
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0160
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0159
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0264
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0230
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0160
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0159
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Fornecida,EUR/kvarh,0.0237
+2015-01-01,2015-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Recebida,EUR/kvarh,0.0177
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Horas de ponta,EUR/(kW.dia),0.5812
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Contratada,EUR/(kW.dia),0.0384
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de ponta,EUR/kWh,0.0663
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas cheias,EUR/kWh,0.0573
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0298
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de super vazio,EUR/kWh,0.0273
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Fornecida,EUR/kvarh,0.0331
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Recebida,EUR/kvarh,0.0252
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Horas de ponta,EUR/(kW.dia),0.2263
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Contratada,EUR/(kW.dia),0.0320
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0473
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0409
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0225
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0217
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0470
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0406
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0224
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0219
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Fornecida,EUR/kvarh,0.0277
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Recebida,EUR/kvarh,0.0208
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Horas de ponta,EUR/(kW.dia),0.1158
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Contratada,EUR/(kW.dia),0.0167
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0330
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0285
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0188
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0184
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0328
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0285
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0188
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0186
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Fornecida,EUR/kvarh,0.0255
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Recebida,EUR/kvarh,0.0191
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Horas de ponta,EUR/(kW.dia),0.0425
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Contratada,EUR/(kW.dia),0.0195
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0281
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0244
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0170
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0169
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0281
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0244
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0170
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0169
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Fornecida,EUR/kvarh,0.0255
+2016-01-01,2016-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Recebida,EUR/kvarh,0.0191
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Horas de ponta,EUR/(kW.dia),0.6113
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Contratada,EUR/(kW.dia),0.0432
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de ponta,EUR/kWh,0.0685
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas cheias,EUR/kWh,0.0592
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0307
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de super vazio,EUR/kWh,0.0282
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Fornecida,EUR/kvarh,0.0346
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Recebida,EUR/kvarh,0.0264
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Horas de ponta,EUR/(kW.dia),0.2641
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Contratada,EUR/(kW.dia),0.0397
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0463
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0401
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0221
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0212
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0460
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0398
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0220
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0214
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Fornecida,EUR/kvarh,0.0290
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Recebida,EUR/kvarh,0.0218
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Horas de ponta,EUR/(kW.dia),0.1408
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Contratada,EUR/(kW.dia),0.0227
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0329
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0285
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0188
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0183
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0327
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0285
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0188
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0185
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Fornecida,EUR/kvarh,0.0267
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Recebida,EUR/kvarh,0.0200
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Horas de ponta,EUR/(kW.dia),0.0526
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Contratada,EUR/(kW.dia),0.0265
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0283
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0245
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0171
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0170
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0283
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0245
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0171
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0170
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Fornecida,EUR/kvarh,0.0267
+2017-01-01,2017-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Recebida,EUR/kvarh,0.0200
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Horas de ponta,EUR/(kW.dia),0.5048
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Contratada,EUR/(kW.dia),0.0431
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0721
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0612
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0305
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0282
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0713
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0608
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0300
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0283
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Fornecida,EUR/kvarh,0.0331
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Recebida,EUR/kvarh,0.0252
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Horas de ponta,EUR/(kW.dia),0.2147
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Contratada,EUR/(kW.dia),0.0349
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0490
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0413
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0221
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0214
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0487
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0410
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0220
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0215
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Fornecida,EUR/kvarh,0.0278
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Recebida,EUR/kvarh,0.0209
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Horas de ponta,EUR/(kW.dia),0.1218
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Contratada,EUR/(kW.dia),0.0224
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0339
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0279
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0177
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0175
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0338
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0279
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0177
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0175
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Fornecida,EUR/kvarh,0.0255
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Recebida,EUR/kvarh,0.0191
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Horas de ponta,EUR/(kW.dia),0.0531
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Contratada,EUR/(kW.dia),0.0248
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0281
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0235
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0161
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0161
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0280
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0235
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0161
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0161
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Fornecida,EUR/kvarh,0.0255
+2018-01-01,2018-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Recebida,EUR/kvarh,0.0191
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Horas de ponta,EUR/(kW.dia),0.4556
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Contratada,EUR/(kW.dia),0.0425
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0742
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0531
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0215
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0192
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0734
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0527
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0210
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0193
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Fornecida,EUR/kvarh,0.0296
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Recebida,EUR/kvarh,0.0226
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Horas de ponta,EUR/(kW.dia),0.1949
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Contratada,EUR/(kW.dia),0.0324
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0499
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0387
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0143
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0136
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0496
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0384
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0142
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0137
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Fornecida,EUR/kvarh,0.0248
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Recebida,EUR/kvarh,0.0187
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Horas de ponta,EUR/(kW.dia),0.1075
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Contratada,EUR/(kW.dia),0.0205
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0349
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0261
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0138
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0136
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0348
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0261
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0138
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0136
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Fornecida,EUR/kvarh,0.0228
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Recebida,EUR/kvarh,0.0171
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Horas de ponta,EUR/(kW.dia),0.0464
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Contratada,EUR/(kW.dia),0.0225
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0270
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0218
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0136
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0136
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0269
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0218
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0136
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0136
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Fornecida,EUR/kvarh,0.0228
+2019-01-01,2019-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Recebida,EUR/kvarh,0.0171
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Horas de ponta,EUR/(kW.dia),0.4221
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Contratada,EUR/(kW.dia),0.0428
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0846
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0550
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0209
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0186
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0838
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0546
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0204
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0187
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Fornecida,EUR/kvarh,0.0300
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Recebida,EUR/kvarh,0.0228
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Horas de ponta,EUR/(kW.dia),0.1717
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Contratada,EUR/(kW.dia),0.0307
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0567
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0407
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0146
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0140
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0564
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0404
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0145
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0141
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Fornecida,EUR/kvarh,0.0252
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Recebida,EUR/kvarh,0.0189
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Horas de ponta,EUR/(kW.dia),0.0993
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Contratada,EUR/(kW.dia),0.0210
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0387
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0263
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0140
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0138
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0386
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0263
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0140
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0138
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Fornecida,EUR/kvarh,0.0231
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Recebida,EUR/kvarh,0.0173
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Horas de ponta,EUR/(kW.dia),0.0436
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Contratada,EUR/(kW.dia),0.0230
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0298
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0223
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0133
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0133
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0297
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0223
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0133
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0133
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Fornecida,EUR/kvarh,0.0231
+2020-01-01,2020-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Recebida,EUR/kvarh,0.0173
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Horas de ponta,EUR/(kW.dia),0.4328
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Contratada,EUR/(kW.dia),0.0458
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0914
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0599
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0213
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0190
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0907
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0595
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0208
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0191
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Indutiva,EUR/kvarh,0.0318
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Capacitiva,EUR/kvarh,0.0243
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Horas de ponta,EUR/(kW.dia),0.1791
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Contratada,EUR/(kW.dia),0.0341
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0550
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0397
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0143
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0136
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0548
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0394
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0142
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0137
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Indutiva,EUR/kvarh,0.0252
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Capacitiva,EUR/kvarh,0.0189
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Horas de ponta,EUR/(kW.dia),0.1036
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Contratada,EUR/(kW.dia),0.0239
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0377
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0259
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0139
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0137
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0375
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0259
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0139
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0137
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Indutiva,EUR/kvarh,0.0231
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Capacitiva,EUR/kvarh,0.0173
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Horas de ponta,EUR/(kW.dia),0.0455
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Contratada,EUR/(kW.dia),0.0260
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de ponta,EUR/kWh,0.0291
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas cheias,EUR/kWh,0.0219
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de vazio normal,EUR/kWh,0.0130
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos I, IV",Horas de super vazio,EUR/kWh,0.0130
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de ponta,EUR/kWh,0.0290
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas cheias,EUR/kWh,0.0219
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de vazio normal,EUR/kWh,0.0130
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,"Períodos II, III",Horas de super vazio,EUR/kWh,0.0130
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Indutiva,EUR/kvarh,0.0231
+2021-01-01,2021-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Capacitiva,EUR/kvarh,0.0173
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Horas de ponta,EUR/(kW.dia),0.4736
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Contratada,EUR/(kW.dia),0.0197
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de ponta,EUR/kWh,-0.0182
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas cheias,EUR/kWh,0.0047
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0037
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de super vazio,EUR/kWh,0.0022
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Indutiva,EUR/kvarh,0.0108
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Capacitiva,EUR/kvarh,0.0083
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Horas de ponta,EUR/(kW.dia),0.2198
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Contratada,EUR/(kW.dia),0.0161
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas de ponta,EUR/kWh,-0.0799
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas cheias,EUR/kWh,0.0000
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0000
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas de super vazio,EUR/kWh,0.0000
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Indutiva,EUR/kvarh,0.0015
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Capacitiva,EUR/kvarh,0.0011
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Horas de ponta,EUR/(kW.dia),0.1241
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Contratada,EUR/(kW.dia),0.0005
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas de ponta,EUR/kWh,-0.0320
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas cheias,EUR/kWh,0.0000
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0000
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas de super vazio,EUR/kWh,0.0000
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Indutiva,EUR/kvarh,0.0014
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Capacitiva,EUR/kvarh,0.0010
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Horas de ponta,EUR/(kW.dia),0.0551
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Contratada,EUR/(kW.dia),0.0026
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas de ponta,EUR/kWh,-0.0054
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas cheias,EUR/kWh,0.0000
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0000
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas de super vazio,EUR/kWh,0.0000
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Indutiva,EUR/kvarh,0.0014
+2022-01-01,2022-06-30,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Capacitiva,EUR/kvarh,0.0010
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Horas de ponta,EUR/(kW.dia),0.4736
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Contratada,EUR/(kW.dia),0.0197
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de ponta,EUR/kWh,-0.0135
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas cheias,EUR/kWh,-0.0150
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de vazio normal,EUR/kWh,-0.0178
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de super vazio,EUR/kWh,-0.0193
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Indutiva,EUR/kvarh,0.0108
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Capacitiva,EUR/kvarh,0.0083
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Horas de ponta,EUR/(kW.dia),0.2198
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Contratada,EUR/(kW.dia),0.0161
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas de ponta,EUR/kWh,-0.0287
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas cheias,EUR/kWh,-0.0293
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas de vazio normal,EUR/kWh,-0.0308
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas de super vazio,EUR/kWh,-0.0308
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Indutiva,EUR/kvarh,0.0015
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Capacitiva,EUR/kvarh,0.0011
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Horas de ponta,EUR/(kW.dia),0.1241
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Contratada,EUR/(kW.dia),0.0005
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas de ponta,EUR/kWh,-0.0213
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas cheias,EUR/kWh,-0.0215
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas de vazio normal,EUR/kWh,-0.0220
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas de super vazio,EUR/kWh,-0.0220
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Indutiva,EUR/kvarh,0.0014
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Capacitiva,EUR/kvarh,0.0010
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Horas de ponta,EUR/(kW.dia),0.0551
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Contratada,EUR/(kW.dia),0.0026
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas de ponta,EUR/kWh,-0.0185
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas cheias,EUR/kWh,-0.0186
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas de vazio normal,EUR/kWh,-0.0187
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas de super vazio,EUR/kWh,-0.0187
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Indutiva,EUR/kvarh,0.0014
+2022-07-01,2022-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Capacitiva,EUR/kvarh,0.0010
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Horas de ponta,EUR/(kW.dia),0.4854
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Contratada,EUR/(kW.dia),0.0196
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de ponta,EUR/kWh,-0.0479
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas cheias,EUR/kWh,-0.0492
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de vazio normal,EUR/kWh,-0.0517
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de super vazio,EUR/kWh,-0.0538
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Indutiva,EUR/kvarh,0.0108
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Capacitiva,EUR/kvarh,0.0083
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Horas de ponta,EUR/(kW.dia),0.2284
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Contratada,EUR/(kW.dia),0.0155
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas de ponta,EUR/kWh,-0.0504
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas cheias,EUR/kWh,-0.0509
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas de vazio normal,EUR/kWh,-0.0520
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas de super vazio,EUR/kWh,-0.0524
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Indutiva,EUR/kvarh,0.0015
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Capacitiva,EUR/kvarh,0.0011
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Horas de ponta,EUR/(kW.dia),0.1329
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Contratada,EUR/(kW.dia),0.0001
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas de ponta,EUR/kWh,-0.0525
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas cheias,EUR/kWh,-0.0527
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas de vazio normal,EUR/kWh,-0.0530
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas de super vazio,EUR/kWh,-0.0532
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Indutiva,EUR/kvarh,0.0014
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Capacitiva,EUR/kvarh,0.0010
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Horas de ponta,EUR/(kW.dia),0.0597
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Contratada,EUR/(kW.dia),0.0025
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas de ponta,EUR/kWh,-0.0535
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas cheias,EUR/kWh,-0.0536
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas de vazio normal,EUR/kWh,-0.0536
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas de super vazio,EUR/kWh,-0.0537
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Indutiva,EUR/kvarh,0.0014
+2023-01-01,2023-06-30,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Capacitiva,EUR/kvarh,0.0010
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Horas de ponta,EUR/(kW.dia),0.4854
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Contratada,EUR/(kW.dia),0.0195
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de ponta,EUR/kWh,-0.0136
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas cheias,EUR/kWh,-0.0149
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de vazio normal,EUR/kWh,-0.0174
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de super vazio,EUR/kWh,-0.0195
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Indutiva,EUR/kvarh,0.0108
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Capacitiva,EUR/kvarh,0.0083
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Horas de ponta,EUR/(kW.dia),0.2283
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Contratada,EUR/(kW.dia),0.0155
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas de ponta,EUR/kWh,-0.0118
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas cheias,EUR/kWh,-0.0123
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas de vazio normal,EUR/kWh,-0.0135
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas de super vazio,EUR/kWh,-0.0139
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Indutiva,EUR/kvarh,0.0015
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Capacitiva,EUR/kvarh,0.0011
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Horas de ponta,EUR/(kW.dia),0.1329
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Contratada,EUR/(kW.dia),0.0000
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas de ponta,EUR/kWh,-0.0144
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas cheias,EUR/kWh,-0.0146
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas de vazio normal,EUR/kWh,-0.0149
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas de super vazio,EUR/kWh,-0.0151
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Indutiva,EUR/kvarh,0.0014
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Capacitiva,EUR/kvarh,0.0010
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Horas de ponta,EUR/(kW.dia),0.0597
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Contratada,EUR/(kW.dia),0.0025
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas de ponta,EUR/kWh,-0.0153
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas cheias,EUR/kWh,-0.0154
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas de vazio normal,EUR/kWh,-0.0154
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas de super vazio,EUR/kWh,-0.0155
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Indutiva,EUR/kvarh,0.0014
+2023-07-01,2023-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Capacitiva,EUR/kvarh,0.0010
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Horas de ponta,EUR/(kW.dia),0.4872
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Contratada,EUR/(kW.dia),0.0450
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de ponta,EUR/kWh,0.0211
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas cheias,EUR/kWh,0.0190
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0151
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de super vazio,EUR/kWh,0.0123
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Indutiva,EUR/kvarh,0.0318
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Capacitiva,EUR/kvarh,0.0243
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Horas de ponta,EUR/(kW.dia),0.2258
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Contratada,EUR/(kW.dia),0.0340
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas de ponta,EUR/kWh,0.0108
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas cheias,EUR/kWh,0.0099
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0078
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas de super vazio,EUR/kWh,0.0069
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Indutiva,EUR/kvarh,0.0252
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Capacitiva,EUR/kvarh,0.0189
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Horas de ponta,EUR/(kW.dia),0.1375
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Contratada,EUR/(kW.dia),0.0054
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas de ponta,EUR/kWh,0.0068
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas cheias,EUR/kWh,0.0064
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0057
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas de super vazio,EUR/kWh,0.0053
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Indutiva,EUR/kvarh,0.0231
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Capacitiva,EUR/kvarh,0.0173
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Horas de ponta,EUR/(kW.dia),0.0627
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Contratada,EUR/(kW.dia),0.0114
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas de ponta,EUR/kWh,0.0035
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas cheias,EUR/kWh,0.0033
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0033
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas de super vazio,EUR/kWh,0.0031
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Indutiva,EUR/kvarh,0.0231
+2024-01-01,2024-05-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Capacitiva,EUR/kvarh,0.0173
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Horas de ponta,EUR/(kW.dia),0.4872
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Contratada,EUR/(kW.dia),0.0609
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de ponta,EUR/kWh,0.0473
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas cheias,EUR/kWh,0.0426
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0339
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de super vazio,EUR/kWh,0.0275
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Indutiva,EUR/kvarh,0.0318
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Capacitiva,EUR/kvarh,0.0243
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Horas de ponta,EUR/(kW.dia),0.2258
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Contratada,EUR/(kW.dia),0.0465
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas de ponta,EUR/kWh,0.0248
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas cheias,EUR/kWh,0.0225
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0180
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas de super vazio,EUR/kWh,0.0158
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Indutiva,EUR/kvarh,0.0252
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Capacitiva,EUR/kvarh,0.0189
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Horas de ponta,EUR/(kW.dia),0.1375
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Contratada,EUR/(kW.dia),0.0068
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas de ponta,EUR/kWh,0.0149
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas cheias,EUR/kWh,0.0139
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0124
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas de super vazio,EUR/kWh,0.0115
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Indutiva,EUR/kvarh,0.0231
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Capacitiva,EUR/kvarh,0.0173
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Horas de ponta,EUR/(kW.dia),0.0627
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Contratada,EUR/(kW.dia),0.0154
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas de ponta,EUR/kWh,0.0080
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas cheias,EUR/kWh,0.0077
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0076
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas de super vazio,EUR/kWh,0.0072
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Indutiva,EUR/kvarh,0.0231
+2024-06-01,2024-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Capacitiva,EUR/kvarh,0.0173
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Horas de ponta,EUR/(kW.dia),0.4964
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Contratada,EUR/(kW.dia),0.0553
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de ponta,EUR/kWh,0.0409
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas cheias,EUR/kWh,0.0369
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0295
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de super vazio,EUR/kWh,0.0238
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Indutiva,EUR/kvarh,0.0318
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Capacitiva,EUR/kvarh,0.0243
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Horas de ponta,EUR/(kW.dia),0.2291
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Contratada,EUR/(kW.dia),0.0398
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas de ponta,EUR/kWh,0.0213
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas cheias,EUR/kWh,0.0195
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0156
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas de super vazio,EUR/kWh,0.0137
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Indutiva,EUR/kvarh,0.0252
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Capacitiva,EUR/kvarh,0.0189
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Horas de ponta,EUR/(kW.dia),0.1420
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Contratada,EUR/(kW.dia),0.0058
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas de ponta,EUR/kWh,0.0131
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas cheias,EUR/kWh,0.0123
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0110
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas de super vazio,EUR/kWh,0.0102
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Indutiva,EUR/kvarh,0.0231
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Capacitiva,EUR/kvarh,0.0173
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Horas de ponta,EUR/(kW.dia),0.0653
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Contratada,EUR/(kW.dia),0.0137
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas de ponta,EUR/kWh,0.0077
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas cheias,EUR/kWh,0.0073
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0072
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas de super vazio,EUR/kWh,0.0067
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Indutiva,EUR/kvarh,0.0231
+2025-01-01,2025-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Capacitiva,EUR/kvarh,0.0173
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Horas de ponta,EUR/(kW.dia),0.5521
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Contratada,EUR/(kW.dia),0.0563
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de ponta,EUR/kWh,0.0397
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas cheias,EUR/kWh,0.0353
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0285
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de super vazio,EUR/kWh,0.0237
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Indutiva,EUR/kvarh,0.0325
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Capacitiva,EUR/kvarh,0.0248
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Horas de ponta,EUR/(kW.dia),0.2435
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Contratada,EUR/(kW.dia),0.0458
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas de ponta,EUR/kWh,0.0203
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas cheias,EUR/kWh,0.0182
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0146
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas de super vazio,EUR/kWh,0.0129
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Indutiva,EUR/kvarh,0.0257
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Capacitiva,EUR/kvarh,0.0193
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Horas de ponta,EUR/(kW.dia),0.1515
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Contratada,EUR/(kW.dia),0.0089
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas de ponta,EUR/kWh,0.0125
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas cheias,EUR/kWh,0.0115
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0102
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas de super vazio,EUR/kWh,0.0094
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Indutiva,EUR/kvarh,0.0236
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Capacitiva,EUR/kvarh,0.0177
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Horas de ponta,EUR/(kW.dia),0.0716
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Contratada,EUR/(kW.dia),0.0126
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas de ponta,EUR/kWh,0.0073
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas cheias,EUR/kWh,0.0069
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0067
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas de super vazio,EUR/kWh,0.0063
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Indutiva,EUR/kvarh,0.0236
+2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Capacitiva,EUR/kvarh,0.0177
