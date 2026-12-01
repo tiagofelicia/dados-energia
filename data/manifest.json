@@ -614,7 +614,7 @@
     "Desde julho de 2026, os fluxos físicos Portugal–Espanha da ENTSO-E (12.1.G) ficam abaixo dos da REN.",
     "Um tipo que não veio num dia fica vazio, e não a zero; horas_producao, horas_consumo e horas_trocas dizem se o dia está completo."
    ],
-   "bytes": 583033,
+   "bytes": 583169,
    "cadencia": "diária",
    "caminho": "data/producao/entsoe-pt-diario/",
    "colunas": [
@@ -654,7 +654,7 @@
    "padrao": "data/producao/entsoe-pt-diario/entsoe_pt_diario_*.csv",
    "titulo": "Portugal segundo a ENTSO-E — totais diários",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-11-29",
+   "ultima_data": "2026-11-30",
    "url": "https://dados.tiagofelicia.pt/data/producao/entsoe-pt-diario/"
   },
   {
@@ -663,7 +663,7 @@
     "A fronteira Espanha–Marrocos não está na ENTSO-E.",
     "Uma tecnologia sem valor numa hora fica vazia, e não a zero."
    ],
-   "bytes": 12819170,
+   "bytes": 12822077,
    "cadencia": "diária",
    "caminho": "data/producao/entsoe-es-fr-horario/",
    "colunas": [
@@ -705,7 +705,7 @@
    "padrao": "data/producao/entsoe-es-fr-horario/entsoe_es_fr_horario_*.csv",
    "titulo": "Espanha e França segundo a ENTSO-E — hora a hora",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-11-29",
+   "ultima_data": "2026-11-30",
    "url": "https://dados.tiagofelicia.pt/data/producao/entsoe-es-fr-horario/"
   },
   {
@@ -1566,7 +1566,7 @@
     "O saldo importador é o da REN, quarto de hora a quarto de hora. Quando Portugal exporta, o que sai leva a mistura portuguesa desse momento.",
     "Emissões de CICLO DE VIDA, como em intensidade_*.csv."
    ],
-   "bytes": 536243,
+   "bytes": 536366,
    "cadencia": "diária",
    "caminho": "data/emissoes/",
    "colunas": [
@@ -1599,11 +1599,11 @@
    "padrao": "data/emissoes/origem_importacoes_*.csv",
    "titulo": "De onde vem a eletricidade importada, e a intensidade do consumo",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-11-29",
+   "ultima_data": "2026-11-30",
    "url": "https://dados.tiagofelicia.pt/data/emissoes/"
   },
   {
-   "bytes": 5014784,
+   "bytes": 5015938,
    "cadencia": "diária",
    "caminho": "data/emissoes/origem_importacoes_horaria/",
    "colunas": [
@@ -1624,7 +1624,7 @@
    "padrao": "data/emissoes/origem_importacoes_horaria/*.csv",
    "titulo": "A mistura do que sai de Espanha, hora a hora",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-11-29",
+   "ultima_data": "2026-11-30",
    "url": "https://dados.tiagofelicia.pt/data/emissoes/origem_importacoes_horaria/"
   },
   {
@@ -2158,7 +2158,7 @@
     "No OMIE, um quarto de hora conta se o seu dia de mercado já foi leiloado: em hora de Portugal, o último dia publicado acaba às 23:00.",
     "Os blocos que falharam vêm a null e são listados em 'erros'."
    ],
-   "bytes": 20574,
+   "bytes": 21208,
    "cadencia": "a cada actualização",
    "caminho": "data/resumo/resumo_dia.json",
    "descricao": "Para a página Resumo do dia do site, tudo já calculado num só ficheiro (~20 KB): o OMIE PT de hoje, de amanhã e dos últimos 14 dias em hora de Portugal e em hora de mercado (CET), com o OMIE ES do dia de mercado, o contexto desde 2010 e os novos máximos e mínimos quarto-horários; o preço final nos tarifários indexados (mediana e intervalo); Portugal entre as zonas de preço europeias; o índice MIBGAS PT e ES; os futuros OMIP PT e MIBGAS ES do mês, do trimestre e do ano seguintes, com a variação face à sessão anterior e a uma semana; o ERC (último dia, 7 dias, mês e a previsão própria); a produção por fonte do último dia completo da REN (com o perfil quarto-horário, os picos, os recordes desde 2010 e as comparações), as emissões de CO2 e a de hoje até agora, o consumo e o abastecimento; a água nas albufeiras (SNIRH e InfoÁgua); as reservas de gás PT, ES e UE; e os leilões de CO2.",
@@ -2176,7 +2176,7 @@
     "Os dias de 23/10 a 29/11/2026, antes da página, foram reconstruídos com o estado deste repositório no fim de cada dia (o último commit antes da meia-noite de Lisboa). Antes de 23/10/2026 os ficheiros ainda não tinham data_utc e não dá para os reconstruir.",
     "Nesses dias faltam as albufeiras até 30/10 e as reservas de gás até 22/11 (o bloco vem a null e o motivo em 'erros')."
    ],
-   "bytes": 979584,
+   "bytes": 980218,
    "cadencia": "1 ficheiro por dia",
    "caminho": "data/resumo/",
    "descricao": "O resumo de cada dia, como ficou na última atualização desse dia, num ficheiro por dia (resumo_AAAA-MM-DD.json), numa pasta por ano, desde 23/10/2026. O mesmo formato do resumo_dia.json.",
@@ -2254,7 +2254,7 @@
    "url": "https://dados.tiagofelicia.pt/data/regulado/tos_municipios.json"
   }
  ],
- "gerado_em": "2026-12-01T07:12:51+00:00",
+ "gerado_em": "2026-12-01T07:43:28+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -2280,7 +2280,7 @@
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 617670936,
+  "bytes": 617676524,
   "datasets": 76,
   "ficheiros": 2419
  }
