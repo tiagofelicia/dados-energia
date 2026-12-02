@@ -739,12 +739,16 @@ REGISTO = [
          titulo="TAR de energia em BTN e OMIE por período da TAR",
          descricao="Em cada período em que a tarifa de acesso às redes (TAR) esteve em vigor, desde 2010: a TAR de "
                    "energia em BTN (simples, bi-horária e tri-horária) e o OMIE PT médio do período, em cada período "
-                   "horário dos ciclos diário e semanal, em €/MWh, sem IVA.",
+                   "horário dos ciclos diário e semanal, em €/MWh, sem IVA. Desde 2026, também o OMIP anual: os "
+                   "futuros do ano na última sessão antes de ele começar.",
          cadencia="1x/dia", tolerancia_dias=3, deteccao="csv_col_iso:ate_omie",
          avisos=["A soma OMIE + TAR não é o preço final: faltam as perdas, a margem do comercializador, a "
                  "potência, as taxas e o IVA.",
                  "De 15/06/2022 a 31/12/2023 o mecanismo ibérico baixou o OMIE; o custo do ajuste, pago à parte "
-                 "pelos consumidores, não está aqui."]),
+                 "pelos consumidores, não está aqui.",
+                 "As colunas omip não são histórico do OMIE: são os futuros OMIP da sessão em omip_sessao e, nos "
+                 "períodos horários, uma previsão própria (o OMIP é um só preço para todas as horas). As colunas "
+                 "omie são só o OMIE real."]),
     dict(id="agregados-producao", grupo="agregados", caminho="data/agregados/producao_*.csv",
          titulo="Agregados de produção (diário, mensal, anual)",
          descricao="Energia por fonte, quota renovável, pico de consumo e saldo "
