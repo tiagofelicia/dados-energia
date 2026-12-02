@@ -1410,7 +1410,7 @@
    "url": "https://dados.tiagofelicia.pt/data/gas/reservas_gas.csv"
   },
   {
-   "bytes": 2021568,
+   "bytes": 2021920,
    "cadencia": "1x/dia",
    "caminho": "data/agregados/",
    "colunas": [
@@ -1453,15 +1453,16 @@
    "padrao": "data/agregados/omie_*.csv",
    "titulo": "Agregados OMIE (diário, mensal, anual)",
    "tolerancia_dias": 2,
-   "ultima_data": "2026-12-01",
+   "ultima_data": "2026-12-02",
    "url": "https://dados.tiagofelicia.pt/data/agregados/"
   },
   {
    "avisos": [
     "A soma OMIE + TAR não é o preço final: faltam as perdas, a margem do comercializador, a potência, as taxas e o IVA.",
-    "De 15/06/2022 a 31/12/2023 o mecanismo ibérico baixou o OMIE; o custo do ajuste, pago à parte pelos consumidores, não está aqui."
+    "De 15/06/2022 a 31/12/2023 o mecanismo ibérico baixou o OMIE; o custo do ajuste, pago à parte pelos consumidores, não está aqui.",
+    "As colunas omip não são histórico do OMIE: são os futuros OMIP da sessão em omip_sessao e, nos períodos horários, uma previsão própria (o OMIP é um só preço para todas as horas). As colunas omie são só o OMIE real."
    ],
-   "bytes": 3042,
+   "bytes": 3466,
    "cadencia": "1x/dia",
    "caminho": "data/agregados/tar_omie_btn.csv",
    "colunas": [
@@ -1485,9 +1486,21 @@
     "omie_td_v",
     "omie_ts_p",
     "omie_ts_c",
-    "omie_ts_v"
+    "omie_ts_v",
+    "omip_sessao",
+    "omip",
+    "omip_bd_fv",
+    "omip_bd_v",
+    "omip_bs_fv",
+    "omip_bs_v",
+    "omip_td_p",
+    "omip_td_c",
+    "omip_td_v",
+    "omip_ts_p",
+    "omip_ts_c",
+    "omip_ts_v"
    ],
-   "descricao": "Em cada período em que a tarifa de acesso às redes (TAR) esteve em vigor, desde 2010: a TAR de energia em BTN (simples, bi-horária e tri-horária) e o OMIE PT médio do período, em cada período horário dos ciclos diário e semanal, em €/MWh, sem IVA.",
+   "descricao": "Em cada período em que a tarifa de acesso às redes (TAR) esteve em vigor, desde 2010: a TAR de energia em BTN (simples, bi-horária e tri-horária) e o OMIE PT médio do período, em cada período horário dos ciclos diário e semanal, em €/MWh, sem IVA. Desde 2026, também o OMIP anual: os futuros do ano na última sessão antes de ele começar.",
    "ficheiros": 1,
    "formato": "csv",
    "grupo": "agregados",
@@ -1499,7 +1512,7 @@
    "url": "https://dados.tiagofelicia.pt/data/agregados/tar_omie_btn.csv"
   },
   {
-   "bytes": 822194,
+   "bytes": 822442,
    "cadencia": "1x/dia",
    "caminho": "data/agregados/",
    "colunas": [
@@ -1534,7 +1547,7 @@
    "padrao": "data/agregados/producao_*.csv",
    "titulo": "Agregados de produção (diário, mensal, anual)",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-11-30",
+   "ultima_data": "2026-12-01",
    "url": "https://dados.tiagofelicia.pt/data/agregados/"
   },
   {
@@ -1578,7 +1591,7 @@
     "Nos dias ainda sem ERC publicado, o ERC é previsão própria (erc_previsao.py); 'erc_previsto' diz quantos quartos de hora do dia o são.",
     "'slots' só aparece nos dias de mudança de hora (92 ou 100 quartos de hora)."
    ],
-   "bytes": 1783183,
+   "bytes": 1785092,
    "cadencia": "1x/dia",
    "caminho": "data/agregados/erc_omie/",
    "descricao": "Por dia e quarto de hora, em hora de Portugal: o OMIE PT, o ERC e o fator de perdas BT da ERSE (desde 2025), desde 14/03/2024. Derivado de data/omie/, data/erc/isp/ e da tabela OMIE_PERDAS_CICLOS do simulador.",
@@ -1589,7 +1602,7 @@
    "padrao": "data/agregados/erc_omie/*.json",
    "titulo": "OMIE PT, ERC e perdas por quarto de hora (um ficheiro por mês)",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-12-01",
+   "ultima_data": "2026-12-02",
    "url": "https://dados.tiagofelicia.pt/data/agregados/erc_omie/"
   },
   {
@@ -1675,7 +1688,7 @@
    "linhas": 390,
    "titulo": "Mercados de energia por trimestre",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-12-01",
+   "ultima_data": "2026-12-02",
    "url": "https://dados.tiagofelicia.pt/data/agregados/mercados_trimestral.csv"
   },
   {
@@ -1683,7 +1696,7 @@
     "São emissões de CICLO DE VIDA, não diretas: não comparáveis com o Inventário Nacional da APA nem com o indicador da EEA.",
     "Cobre a produção nacional, não o consumo: as importações de Espanha (25% do consumo em 2024) não estão incluídas. A intensidade do consumo, com as importações, está em origem_importacoes_*.csv (desde 2015)."
    ],
-   "bytes": 482407,
+   "bytes": 482542,
    "cadencia": "1x/dia",
    "caminho": "data/emissoes/",
    "colunas": [
@@ -1707,7 +1720,7 @@
    "padrao": "data/emissoes/intensidade_*.csv",
    "titulo": "Intensidade carbónica da produção elétrica",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-11-30",
+   "ultima_data": "2026-12-01",
    "url": "https://dados.tiagofelicia.pt/data/emissoes/"
   },
   {
@@ -2121,7 +2134,7 @@
    "linhas": 13,
    "titulo": "Estimativa própria da eletricidade renovável na conta da meta",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-11-30",
+   "ultima_data": "2026-12-01",
    "url": "https://dados.tiagofelicia.pt/data/renovaveis/estimativa_eletricidade.csv"
   },
   {
@@ -2433,7 +2446,7 @@
    "url": "https://dados.tiagofelicia.pt/data/regulado/"
   }
  ],
- "gerado_em": "2026-12-02T09:08:57+00:00",
+ "gerado_em": "2026-12-02T09:19:56+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -2459,7 +2472,7 @@
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 623940981,
+  "bytes": 623944049,
   "datasets": 81,
   "ficheiros": 2444
  }
