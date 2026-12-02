@@ -246,6 +246,13 @@ REGISTO = [
          titulo="Futuros OMIP — histórico de sessões",
          descricao="Uma linha por sessão OMIP × zona × contrato.",
          cadencia="diária", tolerancia_dias=4, deteccao="csv_col:Data"),
+    # O produto anual do OMIP (PT) na última sessão antes de cada ano, de 2010 a 2025: os anos antes do histórico de
+    # sessões, à mão, para a /tar-vs-omie (gerar_tar_omie.py)
+    dict(id="omip-anual-historico", grupo="omie", caminho="data/omie/historico/omip_anual_historico.csv",
+         titulo="OMIP anual antes do histórico de sessões (2010–2025)",
+         descricao="O produto anual do OMIP para Portugal (FPB YR) na última sessão antes de cada ano, de 2010 a "
+                   "2025, no formato do histórico de sessões (Data, Zona, Contrato, Valor), em €/MWh.",
+         cadencia="à mão", tolerancia_dias=400, deteccao="estatico"),
     dict(id="omie-records", grupo="omie", caminho="data/omie/records_omie.json",
          titulo="Recordes OMIE",
          descricao="Recordes históricos (dia/hora mais caro e mais barato, etc.) "
@@ -739,7 +746,7 @@ REGISTO = [
          titulo="TAR de energia em BTN e OMIE por período da TAR",
          descricao="Em cada período em que a tarifa de acesso às redes (TAR) esteve em vigor, desde 2010: a TAR de "
                    "energia em BTN (simples, bi-horária e tri-horária) e o OMIE PT médio do período, em cada período "
-                   "horário dos ciclos diário e semanal, em €/MWh, sem IVA. Desde 2026, também o OMIP anual: os "
+                   "horário dos ciclos diário e semanal, em €/MWh, sem IVA. Também o OMIP anual de cada ano: os "
                    "futuros do ano na última sessão antes de ele começar.",
          cadencia="1x/dia", tolerancia_dias=3, deteccao="csv_col_iso:ate_omie",
          avisos=["A soma OMIE + TAR não é o preço final: faltam as perdas, a margem do comercializador, a "

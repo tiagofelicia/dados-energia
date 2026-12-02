@@ -13,7 +13,9 @@ ENTRADA
   data/omie/historico/omie_historico_AAAA.csv  o OMIE PT quarto de hora a quarto de hora, com o período
   data/omie/omie_dados_atuais.csv              horário de cada ciclo (colunas BD, BS, TD, TS), sem os dias
                                                estimados com os futuros OMIP
-  data/omie/historico/omip_historico_AAAA.csv  os futuros OMIP de cada sessão (Portugal: FPB)
+  data/omie/historico/omip_historico_AAAA.csv  os futuros OMIP de cada sessão (Portugal: FPB), desde 20/10/2025
+  data/omie/historico/omip_anual_historico.csv o produto anual (FPB YR) na última sessão antes de cada ano, de 2010
+                                               a 2025 (antes do histórico de sessões; mesmo formato, à mão)
 
 SAÍDA
 -----
@@ -38,7 +40,9 @@ SAÍDA
                          mais a diferença entre o OMIE desse período horário e o OMIE médio do mesmo mês nos 12
                          meses completos antes da sessão, e o conjunto é acertado ao produto anual (previsão
                          própria)
-  As colunas omip só estão preenchidas nos anos com o produto anual no histórico do OMIP (desde 2026).
+  As colunas omip só estão preenchidas nos anos com o produto anual (desde 2010). De 2010 a 2025 só há o produto
+  anual, sem os mensais e os trimestrais da sessão: todos os dias levam o anual, o que muda a previsão de cada
+  período horário menos de 0,1 €/MWh.
   A TAR é a da BTN até 20,7 kVA (até 2014, a de mais de 2,3 kVA: até 2,3 kVA havia uma tarifa simples
   à parte). Não é o preço que se paga: faltam a margem do comercializador, as perdas, a potência e os
   impostos. É a mesma TAR nos ciclos diário e semanal; o OMIE de cada período horário é que muda.
@@ -74,6 +78,7 @@ except (AttributeError, OSError):
 
 TAR = os.path.join(ROOT_DIR, "data", "regulado", "tar_btn_historico.csv")
 OMIP_HIST = os.path.join(ROOT_DIR, "data", "omie", "historico", "omip_historico_*.csv")
+OMIP_ANUAL = os.path.join(ROOT_DIR, "data", "omie", "historico", "omip_anual_historico.csv")
 SAIDA = os.path.join(ROOT_DIR, "data", "agregados", "tar_omie_btn.csv")
 INICIO = "2010-01-01"          # o OMIE do repositório começa aqui
 FUSO = ZoneInfo("Europe/Lisbon")
@@ -117,16 +122,17 @@ def tar_por_periodo():
 
 
 def ler_omip():
-    """{sessão AAAA-MM-DD: {contrato: €/MWh}} dos futuros OMIP de Portugal (FPB) de todo o histórico."""
+    """{sessão AAAA-MM-DD: {contrato: €/MWh}} dos futuros OMIP de Portugal (FPB) de todo o histórico, mais o
+    produto anual dos anos antes dele (omip_anual_historico.csv; não substitui o que o histórico já tenha)."""
     sessoes = {}
-    for caminho in sorted(glob.glob(OMIP_HIST)):
+    for caminho in sorted(glob.glob(OMIP_HIST)) + ([OMIP_ANUAL] if os.path.exists(OMIP_ANUAL) else []):
         with open(caminho, encoding="utf-8-sig", newline="") as f:
             for r in csv.DictReader(f):
                 if r.get("Zona") != "PT" or not (r.get("Contrato") or "").startswith("FPB"):
                     continue
                 try:
                     dia = datetime.strptime(r["Data"].strip(), "%d/%m/%Y").date().isoformat()
-                    sessoes.setdefault(dia, {})[r["Contrato"].strip()] = float(r["Valor"])
+                    sessoes.setdefault(dia, {}).setdefault(r["Contrato"].strip(), float(r["Valor"]))
                 except (KeyError, ValueError):
                     continue
     return sessoes
@@ -158,9 +164,19 @@ def curva(produtos):
 
 def perfil(om, sessao):
     """{mês do ano: {coluna: (diferença para a média do mês em €/MWh, fração dos quartos de hora do mês)}}
-    nos 12 meses completos antes do mês da sessão."""
+    nos 12 meses completos antes do mês da sessão. Um mês que aí não tenha OMIE (nas sessões de 2009 e 2010: o OMIE
+    do repositório começa em 2010) vem do mesmo mês mais próximo que exista."""
     fim = pd.Timestamp(sessao[:7] + "-01")
     g = om[(om["data"] >= fim - pd.DateOffset(months=12)) & (om["data"] < fim)]
+    esperado = {p.month: p for p in pd.period_range(fim - pd.DateOffset(months=12), periods=12, freq="M")}
+    presentes = set(g["data"].dt.month.unique())
+    if len(presentes) < 12:
+        per = om["data"].dt.to_period("M")
+        disponiveis = list(per.unique())
+        for m in sorted(set(esperado) - presentes):
+            cand = [p for p in disponiveis if p.month == m]
+            if cand:
+                g = pd.concat([g, om[per == min(cand, key=lambda p: abs(p.ordinal - esperado[m].ordinal))]])
     out = {}
     for mes, gm in g.groupby(g["data"].dt.month):
         media = gm["preco_pt"].mean()
@@ -255,7 +271,7 @@ def main():
     os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
     with open(SAIDA, "w", encoding="utf-8", newline="") as f:
         f.write(novo)
-    com_omip = [f"{r['de'][:4]} (sessão de {r['omip_sessao']})" for r in linhas if r["omip_sessao"]]
+    com_omip = list(dict.fromkeys(f"{r['de'][:4]} (sessão de {r['omip_sessao']})" for r in linhas if r["omip_sessao"]))
     print(f"✓ {rel}: {len(linhas)} períodos, de {linhas[0]['de']} a {om['iso'].max()} (OMIE)"
           + (f"; OMIP anual: {', '.join(com_omip)}" if com_omip else ""))
 
