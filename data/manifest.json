@@ -1533,6 +1533,30 @@
    "url": "https://dados.tiagofelicia.pt/data/agregados/tar_omie_btn.csv"
   },
   {
+   "avisos": [
+    "A solar é a que entra na rede: o autoconsumo não está aqui.",
+    "Os dias da mudança da hora têm 23 e 25 horas; o ficheiro do ano em curso vai até ao último dia completo."
+   ],
+   "bytes": 3620316,
+   "cadencia": "1x/dia",
+   "caminho": "data/agregados/eolica_solar/",
+   "colunas": [
+    "data_utc",
+    "eolica",
+    "solar"
+   ],
+   "descricao": "A produção eólica e a solar de Portugal Continental em cada hora, desde 2010, um ficheiro por ano (pelo dia de Portugal): data_utc (o início da hora, em UTC), eolica e solar (MW, a média dos quatro quartos de hora). Fonte: REN.",
+   "ficheiros": 17,
+   "formato": "csv",
+   "grupo": "agregados",
+   "id": "agregados-eolica-solar",
+   "padrao": "data/agregados/eolica_solar/eolica_solar_*.csv",
+   "titulo": "Eólica e solar hora a hora (REN)",
+   "tolerancia_dias": 3,
+   "ultima_data": "2026-12-02",
+   "url": "https://dados.tiagofelicia.pt/data/agregados/eolica_solar/"
+  },
+  {
    "bytes": 822587,
    "cadencia": "1x/dia",
    "caminho": "data/agregados/",
@@ -2467,7 +2491,7 @@
    "url": "https://dados.tiagofelicia.pt/data/regulado/"
   }
  ],
- "gerado_em": "2026-12-03T18:25:31+00:00",
+ "gerado_em": "2026-12-03T18:30:00+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -2493,8 +2517,8 @@
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 625571849,
-  "datasets": 82,
-  "ficheiros": 2450
+  "bytes": 629192165,
+  "datasets": 83,
+  "ficheiros": 2467
  }
 }
