@@ -40,6 +40,10 @@
 #     /mercados-trimestre). Os futuros, o MIBGAS e o CO2 chegam por outros workflows: o
 #     ficheiro apanha-os na corrida seguinte deste (no máximo umas horas depois).
 #
+# gerar_eolica_solar.py
+#   → data/agregados/eolica_solar/eolica_solar_AAAA.csv (a eólica e a solar da REN hora a hora, um
+#     ficheiro por ano, para a página /eolica-solar; só reescreve os anos que mudam)
+#
 # gerar_estimativa_renovaveis.py (depois dos agregados: lê o producao_diario.csv)
 #   → data/renovaveis/estimativa_eletricidade.csv (a estimativa própria da eletricidade
 #     renovável na conta da meta do PNEC 2030, para o ano em curso, com a hídrica e a eólica
@@ -156,6 +160,13 @@ jobs:
           set -o pipefail
           python scripts/gerar_tar_omie.py 2>&1 | tee -a logs/agregados.log
 
+      # A eólica e a solar hora a hora, um ficheiro por ano (página /eolica-solar)
+      - name: Gerar a eólica e a solar hora a hora
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python scripts/gerar_eolica_solar.py 2>&1 | tee -a logs/agregados.log
+
       - name: Gerar a estimativa das renováveis (meta 2030)
         continue-on-error: true
         run: |
@@ -168,7 +179,7 @@ jobs:
         uses: ./.github/actions/commit-with-retry
         with:
           commit_message: "📊 BOT: Atualizar agregados + intensidade carbónica + ERC + serviços de sistema + agentes"
-          file_pattern: "data/agregados/* data/agregados/erc_diario/* data/agregados/erc_omie/* data/agregados/erc_tipo/* data/agregados/servicos_sistema/* data/agregados/agentes/* data/emissoes/* data/renovaveis/estimativa_eletricidade.csv"
+          file_pattern: "data/agregados/* data/agregados/erc_diario/* data/agregados/erc_omie/* data/agregados/erc_tipo/* data/agregados/servicos_sistema/* data/agregados/agentes/* data/agregados/eolica_solar/* data/emissoes/* data/renovaveis/estimativa_eletricidade.csv"
 
       - name: Fazer upload do log como artefacto
         if: always()
