@@ -756,6 +756,16 @@ REGISTO = [
                  "As colunas omip não são histórico do OMIE: são os futuros OMIP da sessão em omip_sessao e, nos "
                  "períodos horários, uma previsão própria (o OMIP é um só preço para todas as horas). As colunas "
                  "omie são só o OMIE real."]),
+    # A eólica e a solar da REN hora a hora, um ficheiro por ano: corre no gerar_agregados.yml (gerar_eolica_solar.py)
+    dict(id="agregados-eolica-solar", grupo="agregados", caminho="data/agregados/eolica_solar/eolica_solar_*.csv",
+         titulo="Eólica e solar hora a hora (REN)",
+         descricao="A produção eólica e a solar de Portugal Continental em cada hora, desde 2010, um ficheiro por "
+                   "ano (pelo dia de Portugal): data_utc (o início da hora, em UTC), eolica e solar (MW, a média "
+                   "dos quatro quartos de hora). Fonte: REN.",
+         cadencia="1x/dia", tolerancia_dias=3, deteccao="csv_col_iso:data_utc",
+         avisos=["A solar é a que entra na rede: o autoconsumo não está aqui.",
+                 "Os dias da mudança da hora têm 23 e 25 horas; o ficheiro do ano em curso vai até ao último dia "
+                 "completo."]),
     dict(id="agregados-producao", grupo="agregados", caminho="data/agregados/producao_*.csv",
          titulo="Agregados de produção (diário, mensal, anual)",
          descricao="Energia por fonte, quota renovável, pico de consumo e saldo "
