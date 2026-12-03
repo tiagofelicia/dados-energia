@@ -635,7 +635,7 @@
     "Desde julho de 2026, os fluxos físicos Portugal–Espanha da ENTSO-E (12.1.G) ficam abaixo dos da REN.",
     "Um tipo que não veio num dia fica vazio, e não a zero; horas_producao, horas_consumo e horas_trocas dizem se o dia está completo."
    ],
-   "bytes": 583305,
+   "bytes": 583442,
    "cadencia": "diária",
    "caminho": "data/producao/entsoe-pt-diario/",
    "colunas": [
@@ -675,7 +675,7 @@
    "padrao": "data/producao/entsoe-pt-diario/entsoe_pt_diario_*.csv",
    "titulo": "Portugal segundo a ENTSO-E — totais diários",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-12-01",
+   "ultima_data": "2026-12-02",
    "url": "https://dados.tiagofelicia.pt/data/producao/entsoe-pt-diario/"
   },
   {
@@ -684,7 +684,7 @@
     "A fronteira Espanha–Marrocos não está na ENTSO-E.",
     "Uma tecnologia sem valor numa hora fica vazia, e não a zero."
    ],
-   "bytes": 12824955,
+   "bytes": 12827859,
    "cadencia": "diária",
    "caminho": "data/producao/entsoe-es-fr-horario/",
    "colunas": [
@@ -726,7 +726,7 @@
    "padrao": "data/producao/entsoe-es-fr-horario/entsoe_es_fr_horario_*.csv",
    "titulo": "Espanha e França segundo a ENTSO-E — hora a hora",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-12-01",
+   "ultima_data": "2026-12-02",
    "url": "https://dados.tiagofelicia.pt/data/producao/entsoe-es-fr-horario/"
   },
   {
@@ -734,7 +734,7 @@
     "A previsão sai por dia de mercado (de meia-noite a meia-noite em Madrid): a hora das 23:00 UTC de um dia vem no documento do dia seguinte.",
     "Uma série sem valor numa hora fica vazia, e não a zero. Há dias sem a previsão do vento e do sol (por exemplo, julho de 2018)."
    ],
-   "bytes": 4379176,
+   "bytes": 4380159,
    "cadencia": "diária",
    "caminho": "data/producao/entsoe-pt-previsao/",
    "colunas": [
@@ -754,7 +754,7 @@
    "padrao": "data/producao/entsoe-pt-previsao/entsoe_pt_previsao_*.csv",
    "titulo": "Portugal: a previsão da véspera e o real — hora a hora",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-12-01",
+   "ultima_data": "2026-12-02",
    "url": "https://dados.tiagofelicia.pt/data/producao/entsoe-pt-previsao/"
   },
   {
@@ -764,7 +764,7 @@
     "Nas horas de preço zero ou negativo produz-se muitas vezes menos do que o previsto: centrais que param ou reduzem quando o preço não paga.",
     "De outubro de 2016 a março de 2018 o erro da eólica é anormalmente baixo (5 a 10% por hora, contra 14 a 19% nos outros anos; a solar não muda): a previsão publicada nesse período pode não ser a da véspera."
    ],
-   "bytes": 588469,
+   "bytes": 588602,
    "cadencia": "diária",
    "caminho": "data/producao/erro-previsao/",
    "colunas": [
@@ -799,7 +799,7 @@
    "padrao": "data/producao/erro-previsao/erro_previsao_pt_*.csv",
    "titulo": "Quanto falhou a previsão da véspera do vento, do sol e do consumo",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-12-01",
+   "ultima_data": "2026-12-02",
    "url": "https://dados.tiagofelicia.pt/data/producao/erro-previsao/"
   },
   {
@@ -807,7 +807,7 @@
     "Sem a Dinamarca, a Itália, a Noruega e a Suécia: a previsão é só de uma das zonas de preço do país e o real soma-as todas.",
     "Noutros países a previsão e o real podem não cobrir as mesmas centrais (nos Países Baixos, a solar real é uma pequena parte da prevista): compare o total previsto com o real antes de usar uma fonte."
    ],
-   "bytes": 30803,
+   "bytes": 30915,
    "cadencia": "diária",
    "caminho": "data/producao/erro-previsao/erro_previsao_europa_mensal.csv",
    "colunas": [
@@ -831,7 +831,7 @@
    "formato": "csv",
    "grupo": "producao",
    "id": "producao-erro-previsao-europa",
-   "linhas": 365,
+   "linhas": 366,
    "titulo": "O erro da previsão da véspera nos países da Europa — mês a mês",
    "tolerancia_dias": 35,
    "ultima_data": "2026-12-01",
@@ -998,7 +998,7 @@
     "A maioria das estações dá um valor por hora; algumas (as de Espanha, por exemplo) de 15 em 15 minutos e as de rega do Alentejo um por dia. As horas são o início do intervalo, em UTC (data_utc). O InfoÁgua dá a hora sem fuso: é tratada como hora de Lisboa. A chave de cada albufeira é a coluna do producao-albufeiras-snirh ou, nas que lá não estão, o nome com a mesma regra (minúsculas, sem acentos, «_»).",
     "Valores de tempo real, como a APA os publica no InfoÁgua: a percentagem pode diferir um pouco da do producao-albufeiras-snirh (valor diário do SNIRH), e o caudal afluente nem sempre vem em todas as horas."
    ],
-   "bytes": 92537,
+   "bytes": 91185,
    "cadencia": "de hora a hora",
    "caminho": "data/producao/albufeiras_agora.json",
    "descricao": "Volume armazenado (% da capacidade, como a APA o publica), cota (m) e caudais afluente e efluente (m3/s), de hora a hora, nas últimas 48 horas, nas albufeiras do todas as estações de albufeira do InfoÁgua (62 em novembro de 2026, 9 delas em Espanha, junto à fronteira). Fonte: APA (InfoÁgua).",
@@ -1017,7 +1017,7 @@
     "Uma linha por valor publicado: na maioria das estações, um por hora; nalgumas, de 15 em 15 minutos; nas de rega do Alentejo, um por dia.",
     "Começa com as 48 horas antes da primeira recolha (21/11/2026): o InfoÁgua não guarda mais. Uma hora que a APA não publicou, ou que caiu numa corrida falhada há mais de 48 h, fica em falta."
    ],
-   "bytes": 1005873,
+   "bytes": 1009278,
    "cadencia": "de hora a hora",
    "caminho": "data/producao/albufeiras-horario/",
    "colunas": [
@@ -1034,7 +1034,7 @@
    "formato": "csv",
    "grupo": "producao",
    "id": "producao-albufeiras-horario",
-   "linhas": 15554,
+   "linhas": 15607,
    "padrao": "data/producao/albufeiras-horario/albufeiras_horario_*.csv",
    "titulo": "Albufeiras — histórico de hora a hora",
    "tolerancia_dias": 1,
@@ -1750,7 +1750,7 @@
     "O saldo importador é o da REN, quarto de hora a quarto de hora. Quando Portugal exporta, o que sai leva a mistura portuguesa desse momento.",
     "Emissões de CICLO DE VIDA, como em intensidade_*.csv."
    ],
-   "bytes": 536594,
+   "bytes": 536721,
    "cadencia": "diária",
    "caminho": "data/emissoes/",
    "colunas": [
@@ -1783,11 +1783,11 @@
    "padrao": "data/emissoes/origem_importacoes_*.csv",
    "titulo": "De onde vem a eletricidade importada, e a intensidade do consumo",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-12-01",
+   "ultima_data": "2026-12-02",
    "url": "https://dados.tiagofelicia.pt/data/emissoes/"
   },
   {
-   "bytes": 5017178,
+   "bytes": 5018330,
    "cadencia": "diária",
    "caminho": "data/emissoes/origem_importacoes_horaria/",
    "colunas": [
@@ -1808,7 +1808,7 @@
    "padrao": "data/emissoes/origem_importacoes_horaria/*.csv",
    "titulo": "A mistura do que sai de Espanha, hora a hora",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-12-01",
+   "ultima_data": "2026-12-02",
    "url": "https://dados.tiagofelicia.pt/data/emissoes/origem_importacoes_horaria/"
   },
   {
@@ -2342,7 +2342,7 @@
     "No OMIE, um quarto de hora conta se o seu dia de mercado já foi leiloado: em hora de Portugal, o último dia publicado acaba às 23:00.",
     "Os blocos que falharam vêm a null e são listados em 'erros'."
    ],
-   "bytes": 20675,
+   "bytes": 21980,
    "cadencia": "a cada actualização",
    "caminho": "data/resumo/resumo_dia.json",
    "descricao": "Para a página Resumo do dia do site, tudo já calculado num só ficheiro (~20 KB): o OMIE PT de hoje, de amanhã e dos últimos 14 dias em hora de Portugal e em hora de mercado (CET), com o OMIE ES do dia de mercado, o contexto desde 2010 e os novos máximos e mínimos quarto-horários; o preço final nos tarifários indexados (mediana e intervalo); Portugal entre as zonas de preço europeias; o índice MIBGAS PT e ES; os futuros OMIP PT e MIBGAS ES do mês, do trimestre e do ano seguintes, com a variação face à sessão anterior e a uma semana; o ERC (último dia, 7 dias, mês e a previsão própria); a produção por fonte do último dia completo da REN (com o perfil quarto-horário, os picos, os recordes desde 2010 e as comparações), as emissões de CO2 e a de hoje até agora, o consumo e o abastecimento; a água nas albufeiras (SNIRH e InfoÁgua); as reservas de gás PT, ES e UE; e os leilões de CO2.",
@@ -2360,7 +2360,7 @@
     "Os dias de 23/10 a 29/11/2026, antes da página, foram reconstruídos com o estado deste repositório no fim de cada dia (o último commit antes da meia-noite de Lisboa). Antes de 23/10/2026 os ficheiros ainda não tinham data_utc e não dá para os reconstruir.",
     "Nesses dias faltam as albufeiras até 30/10 e as reservas de gás até 22/11 (o bloco vem a null e o motivo em 'erros')."
    ],
-   "bytes": 1033356,
+   "bytes": 1034661,
    "cadencia": "1 ficheiro por dia",
    "caminho": "data/resumo/",
    "descricao": "O resumo de cada dia, como ficou na última atualização desse dia, num ficheiro por dia (resumo_AAAA-MM-DD.json), numa pasta por ano, desde 23/10/2026. O mesmo formato do resumo_dia.json.",
@@ -2467,7 +2467,7 @@
    "url": "https://dados.tiagofelicia.pt/data/regulado/"
   }
  ],
- "gerado_em": "2026-12-03T06:17:34+00:00",
+ "gerado_em": "2026-12-03T07:45:04+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -2493,7 +2493,7 @@
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 624949093,
+  "bytes": 624959304,
   "datasets": 82,
   "ficheiros": 2446
  }
