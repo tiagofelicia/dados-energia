@@ -410,7 +410,7 @@
    "avisos": [
     "A última coluna, data_utc, é o início do intervalo em UTC (AAAA-MM-DD HH:MM). Nos dias de mudança de hora o 'intervalo' repete-se (outubro) ou salta (março); o data_utc não."
    ],
-   "bytes": 4137076,
+   "bytes": 4137179,
    "cadencia": "cada 4h",
    "caminho": "data/producao/producao_dados_atuais.csv",
    "colunas": [
@@ -499,7 +499,7 @@
    "url": "https://dados.tiagofelicia.pt/data/producao/historico/"
   },
   {
-   "bytes": 106087,
+   "bytes": 106104,
    "cadencia": "cada 4h",
    "caminho": "data/producao/producao_bombagem_diaria.csv",
    "colunas": [
@@ -511,10 +511,10 @@
    "formato": "csv",
    "grupo": "producao",
    "id": "producao-bombagem",
-   "linhas": 6180,
+   "linhas": 6181,
    "titulo": "Bombagem hidroelétrica diária",
    "tolerancia_dias": 2,
-   "ultima_data": "2026-12-02",
+   "ultima_data": "2026-12-03",
    "url": "https://dados.tiagofelicia.pt/data/producao/producao_bombagem_diaria.csv"
   },
   {
@@ -1096,7 +1096,7 @@
    "url": "https://dados.tiagofelicia.pt/data/producao/centrais_hidricas.csv"
   },
   {
-   "bytes": 11919,
+   "bytes": 11920,
    "cadencia": "cada 4h",
    "caminho": "data/producao/records_producao.json",
    "descricao": "Recordes do balanço energético e agregados mensais e anuais.",
@@ -1106,11 +1106,11 @@
    "id": "producao-records",
    "titulo": "Recordes de produção",
    "tolerancia_dias": 2,
-   "ultima_data": "2026-12-02",
+   "ultima_data": "2026-12-03",
    "url": "https://dados.tiagofelicia.pt/data/producao/records_producao.json"
   },
   {
-   "bytes": 14642,
+   "bytes": 15835,
    "cadencia": "a cada actualização",
    "caminho": "data/producao/hoje.json",
    "descricao": "Mix quarto-horário, resumo diário e estado no último intervalo, para dashboards (~15 KB).",
@@ -2342,7 +2342,7 @@
     "No OMIE, um quarto de hora conta se o seu dia de mercado já foi leiloado: em hora de Portugal, o último dia publicado acaba às 23:00.",
     "Os blocos que falharam vêm a null e são listados em 'erros'."
    ],
-   "bytes": 21798,
+   "bytes": 20522,
    "cadencia": "a cada actualização",
    "caminho": "data/resumo/resumo_dia.json",
    "descricao": "Para a página Resumo do dia do site, tudo já calculado num só ficheiro (~20 KB): o OMIE PT de hoje, de amanhã e dos últimos 14 dias em hora de Portugal e em hora de mercado (CET), com o OMIE ES do dia de mercado, o contexto desde 2010 e os novos máximos e mínimos quarto-horários; o preço final nos tarifários indexados (mediana e intervalo); Portugal entre as zonas de preço europeias; o índice MIBGAS PT e ES; os futuros OMIP PT e MIBGAS ES do mês, do trimestre e do ano seguintes, com a variação face à sessão anterior e a uma semana; o ERC (último dia, 7 dias, mês e a previsão própria); a produção por fonte do último dia completo da REN (com o perfil quarto-horário, os picos, os recordes desde 2010 e as comparações), as emissões de CO2 e a de hoje até agora, o consumo e o abastecimento; a água nas albufeiras (SNIRH e InfoÁgua); as reservas de gás PT, ES e UE; e os leilões de CO2.",
@@ -2360,7 +2360,7 @@
     "Os dias de 23/10 a 29/11/2026, antes da página, foram reconstruídos com o estado deste repositório no fim de cada dia (o último commit antes da meia-noite de Lisboa). Antes de 23/10/2026 os ficheiros ainda não tinham data_utc e não dá para os reconstruir.",
     "Nesses dias faltam as albufeiras até 30/10 e as reservas de gás até 22/11 (o bloco vem a null e o motivo em 'erros')."
    ],
-   "bytes": 1034479,
+   "bytes": 1033203,
    "cadencia": "1 ficheiro por dia",
    "caminho": "data/resumo/",
    "descricao": "O resumo de cada dia, como ficou na última atualização desse dia, num ficheiro por dia (resumo_AAAA-MM-DD.json), numa pasta por ano, desde 23/10/2026. O mesmo formato do resumo_dia.json.",
@@ -2467,7 +2467,7 @@
    "url": "https://dados.tiagofelicia.pt/data/regulado/"
   }
  ],
- "gerado_em": "2026-12-03T00:10:10+00:00",
+ "gerado_em": "2026-12-03T00:17:22+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -2493,7 +2493,7 @@
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 624776705,
+  "bytes": 624775467,
   "datasets": 82,
   "ficheiros": 2446
  }
