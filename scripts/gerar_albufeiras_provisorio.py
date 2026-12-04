@@ -21,23 +21,29 @@ comum. Às 23:00 de Lisboa, os dois batem: nos 7 dias de 19 a 25/11/2026, o erro
 de 0,003 p.p. (as de fio de água pequenas, como Belver, Picote e Miranda, chegaram a desviar-se vários p.p. num dia);
 no Alqueva, de 26 a 28/11/2026, os provisórios ficaram a 0,02–0,18 hm3 do valor que o SNIRH veio a publicar.
 
-Basta um dia em comum: as albufeiras com um valor por semana no SNIRH só têm um por semana, e o histórico do InfoÁgua
+A capacidade sai só dos valores das 23:00 (a hora certa). Basta um dia em comum: as albufeiras com um valor por
+semana no SNIRH só têm um por semana, e o histórico do InfoÁgua
 começa a 19/11/2026. Com poucos dias, a capacidade é menos segura; vai melhorando à medida que há mais dias em comum.
 Se a capacidade calculada se afastar mais de 25% da do albufeiras_snirh.csv, a albufeira fica de fora (e o log diz
 porquê; a Fagilde, com 3,8 hm3, sobe e desce vários p.p. em poucas horas).
 
 QUE DIAS
 --------
-Nas albufeiras com um valor por dia no SNIRH (frequencia = diária), todos os dias; nas que têm um por semana
-(semanal), só as segundas-feiras, como o SNIRH. Ficam de fora as que o InfoÁgua não tem, e as que lá só têm um valor às
-07:00 (as de rega do Alentejo, que deixaram de aparecer a 24/11/2026).
+Todos os dias depois do último valor do SNIRH, também nas albufeiras que no SNIRH só têm um valor por semana (semanal):
+o InfoÁgua tem-nas de hora a hora (até 04/12/2026 eram só as segundas-feiras, como o SNIRH). Ficam de fora as que o
+InfoÁgua não tem, e as que lá só têm um valor às 07:00 (as de rega do Alentejo, que deixaram de aparecer a 24/11/2026).
+
+Num dia sem o valor das 23:00 (o InfoÁgua falha de vez em quando uma hora), usa-se o das 00:00 do dia seguinte e, sem
+ele, o das 22:00: medido de 19 a 25/11/2026, o erro mediano face ao SNIRH é de 0,23 e 0,30 p.p., contra 0,004 às 23:00.
+No último dia, antes das 23:00, pode entrar o valor das 22:00; a corrida seguinte troca-o pelo das 23:00.
 
 Quando o SNIRH publicar os dias em falta, os valores provisórios desses dias saem do ficheiro na corrida seguinte:
 o ficheiro só tem os dias depois do último valor do SNIRH de cada albufeira (com o SNIRH em dia, fica só o cabeçalho).
 
 Output:
   data/producao/albufeiras_provisorio_diario.csv
-      data, albufeira (a coluna do albufeiras_snirh_diario.csv), volume_hm3, volume_pct (a % do InfoÁgua às 23:00)
+      data, albufeira (a coluna do albufeiras_snirh_diario.csv), volume_hm3, volume_pct (a % do InfoÁgua às 23:00 ou,
+      se faltar, às 00:00 do dia seguinte ou às 22:00)
       e capacidade_hm3 (a capacidade calculada, que converte a % em hm3)
 
 Corre no workflow atualizar_albufeiras_agora.yml, a seguir à recolha do InfoÁgua. Só grava se o conteúdo mudar.
@@ -67,10 +73,10 @@ CAMINHO_SAIDA = os.path.join(PASTA, "albufeiras_provisorio_diario.csv")
 COLUNAS = ["data", "albufeira", "volume_hm3", "volume_pct", "capacidade_hm3"]
 
 HORA = "23:00"          # a hora do valor diário do SNIRH («volume armazenado na última hora»), em hora de Lisboa
+VIZINHAS = ("00:00", "22:00")   # se faltar a das 23:00, por esta ordem (as 00:00 são as do dia seguinte)
 DIAS_CALIBRACAO = 30    # os últimos N dias em que há SNIRH e InfoÁgua
 MIN_DIAS = 1            # sem nenhum dia em comum, a albufeira fica de fora
 DESVIO_MAX = 0.25       # capacidade calculada face à do albufeiras_snirh.csv
-SEGUNDA = 0             # date.weekday(): o dia do valor semanal do SNIRH
 
 
 def ler_lista():
@@ -96,13 +102,19 @@ def ler_diario(colunas):
 
 
 def ler_horario():
-    """{albufeira: {dia: % das 23:00}} de todos os ficheiros do histórico do InfoÁgua."""
+    """{albufeira: {hora: {dia: %}}} de todos os ficheiros do histórico do InfoÁgua, às 23:00 e nas horas vizinhas;
+    o valor das 00:00 conta para o dia anterior (é o fim desse dia)."""
     out = {}
     for caminho in sorted(glob.glob(PADRAO_HORARIO)):
         with open(caminho, encoding="utf-8", newline="") as f:
             for r in csv.DictReader(f):
-                if r["data"][11:16] == HORA and r.get("volume_pct") not in (None, ""):
-                    out.setdefault(r["albufeira"], {})[r["data"][:10]] = float(r["volume_pct"])
+                hora = r["data"][11:16]
+                if hora not in (HORA,) + VIZINHAS or r.get("volume_pct") in (None, ""):
+                    continue
+                dia = r["data"][:10]
+                if hora == "00:00":
+                    dia = (date.fromisoformat(dia) - timedelta(days=1)).isoformat()
+                out.setdefault(r["albufeira"], {}).setdefault(hora, {})[dia] = float(r["volume_pct"])
     return out
 
 
@@ -113,13 +125,13 @@ def num(v, casas=2):
 def main():
     lista = [a for a in ler_lista() if a.get("frequencia") in ("diária", "semanal")]
     snirh = ler_diario([a["coluna"] for a in lista])
-    p23 = ler_horario()
+    horario = ler_horario()
 
     linhas, fora = [], []
     for a in lista:
         col = a["coluna"]
-        semanal = a["frequencia"] == "semanal"
-        pct, val = p23.get(col), snirh.get(col)
+        h = horario.get(col, {})
+        pct, val = h.get(HORA), snirh.get(col)   # a capacidade sai só das 23:00
         if not pct or not val:
             continue
         ult = max(val)
@@ -132,10 +144,12 @@ def main():
         if ref > 0 and abs(cap / ref - 1) > DESVIO_MAX:
             fora.append(f"{col}: capacidade calculada {cap:.1f} hm3, longe dos {ref:.1f} hm3 da lista")
             continue
-        for d in sorted(x for x in pct if x > ult):
-            if semanal and date.fromisoformat(d).weekday() != SEGUNDA:
-                continue
-            linhas.append([d, col, num(pct[d] / 100 * cap), num(pct[d]), num(cap)])
+        # Os dias a escrever: os das 23:00 e, onde faltam, os de uma hora vizinha (a última da lista sobrepõe-se)
+        dias = {}
+        for hora in tuple(reversed(VIZINHAS)) + (HORA,):
+            dias.update(h.get(hora, {}))
+        for d in sorted(x for x in dias if x > ult):
+            linhas.append([d, col, num(dias[d] / 100 * cap), num(dias[d]), num(cap)])
 
     linhas.sort(key=lambda l: l[0])   # estável: dentro de cada dia, fica a ordem do albufeiras_snirh.csv
     texto = ",".join(COLUNAS) + "\n" + "".join(",".join(l) + "\n" for l in linhas)

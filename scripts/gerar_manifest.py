@@ -547,8 +547,8 @@ REGISTO = [
          caminho="data/producao/albufeiras_provisorio_diario.csv",
          titulo="Albufeiras — valores provisórios dos dias que o SNIRH ainda não publicou",
          descricao="Para cada albufeira do producao-albufeiras-snirh com estação no InfoÁgua, os dias depois do "
-                   "último valor do SNIRH (nas que o SNIRH só dá uma vez por semana, as segundas-feiras): a % das "
-                   "23:00 (hora de Lisboa) do producao-albufeiras-horario convertida em hm3 com a capacidade que bate "
+                   "último valor do SNIRH (todos os dias, também nas que o SNIRH só dá uma vez por semana): a % das "
+                   "23:00 (hora de Lisboa; se faltar, a das 00:00 do dia seguinte ou a das 22:00) do producao-albufeiras-horario convertida em hm3 com a capacidade que bate "
                    "com o SNIRH nos dias em comum (a mediana dos últimos 30). Fonte: APA (InfoÁgua; SNIRH para a "
                    "conversão).",
          cadencia="de hora a hora (só há linhas com o SNIRH atrasado)", tolerancia_dias=400, deteccao="estatico",
