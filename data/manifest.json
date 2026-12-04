@@ -8,7 +8,7 @@
     "As datas posteriores a ultima_data_real são estimativas OMIP, não preços de mercado.",
     "A última coluna, data_utc, é o início do intervalo em UTC (AAAA-MM-DD HH:MM). Nos dias de mudança de hora o 'intervalo' repete-se (outubro) ou salta (março); o data_utc não."
    ],
-   "bytes": 2468453,
+   "bytes": 2469029,
    "cadencia": "~5x/dia útil",
    "caminho": "data/omie/omie_dados_atuais.csv",
    "colunas": [
@@ -44,7 +44,7 @@
    ],
    "titulo": "Preços OMIE do ano corrente",
    "tolerancia_dias": 1,
-   "ultima_data": "2026-12-04",
+   "ultima_data": "2026-12-05",
    "url": "https://dados.tiagofelicia.pt/data/omie/omie_dados_atuais.csv"
   },
   {
@@ -95,7 +95,7 @@
     "Não abre com pd.read_csv sem argumentos: tem tabelas concatenadas horizontalmente (TABELA_HORARIA na coluna 11, TABELA_CONSTANTES na 19), o que dá linhas de 10, 11, 16, 19 e 20 campos.",
     "Na tabela quarto-horária, a 2.ª passagem pela hora que se repete em outubro leva ' (2.ª)' no intervalo, e a última coluna, data_utc, é o início do intervalo em UTC."
    ],
-   "bytes": 1723424,
+   "bytes": 1723280,
    "cadencia": "~5x/dia útil",
    "caminho": "data/omie/precos-horarios.csv",
    "colunas": [
@@ -130,7 +130,7 @@
    ],
    "titulo": "Preços finais por tarifário indexado",
    "tolerancia_dias": 1,
-   "ultima_data": "2026-12-04",
+   "ultima_data": "2026-12-05",
    "url": "https://dados.tiagofelicia.pt/data/omie/precos-horarios.csv"
   },
   {
@@ -148,7 +148,7 @@
    "linhas": 69,
    "titulo": "Futuros OMIP — sessão em curso",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-12-04",
+   "ultima_data": "2026-12-05",
    "url": "https://dados.tiagofelicia.pt/data/omie/futuros_omip.csv"
   },
   {
@@ -158,7 +158,7 @@
     "Não passa de 1 de janeiro: nos primeiros dias do ano tem menos de 100 dias.",
     "A última coluna, data_utc, é o início do intervalo em UTC (AAAA-MM-DD HH:MM). Nos dias de mudança de hora o 'intervalo' repete-se (outubro) ou salta (março); o data_utc não."
    ],
-   "bytes": 859594,
+   "bytes": 853384,
    "cadencia": "~5x/dia útil",
    "caminho": "data/omie/omie_recentes.csv",
    "colunas": [
@@ -179,7 +179,7 @@
    "formato": "csv",
    "grupo": "omie",
    "id": "omie-recentes",
-   "linhas": 12267,
+   "linhas": 12171,
    "resolucao_nativa": [
     {
      "ate": "2025-09-30",
@@ -194,7 +194,7 @@
    ],
    "titulo": "Preços OMIE — últimos 100 dias",
    "tolerancia_dias": 1,
-   "ultima_data": "2026-12-04",
+   "ultima_data": "2026-12-05",
    "url": "https://dados.tiagofelicia.pt/data/omie/omie_recentes.csv"
   },
   {
@@ -240,7 +240,7 @@
    "url": "https://dados.tiagofelicia.pt/data/omie/historico/omip_anual_historico.csv"
   },
   {
-   "bytes": 7636,
+   "bytes": 7641,
    "cadencia": "diária",
    "caminho": "data/omie/records_omie.json",
    "descricao": "Recordes históricos (dia/hora mais caro e mais barato, etc.) e agregados mensais e anuais.",
@@ -254,7 +254,7 @@
    "url": "https://dados.tiagofelicia.pt/data/omie/records_omie.json"
   },
   {
-   "bytes": 6947,
+   "bytes": 8158,
    "cadencia": "a cada actualização",
    "caminho": "data/omie/hoje.json",
    "descricao": "Preços de hoje e de amanhã para dashboards e widgets (~8 KB).",
@@ -280,7 +280,7 @@
    "url": "https://dados.tiagofelicia.pt/data/omie/hoje.json"
   },
   {
-   "bytes": 927911,
+   "bytes": 930590,
    "cadencia": "~5x/dia útil",
    "caminho": "data/omie/MIBEL_ano_atual_ACUM.csv",
    "colunas": [
@@ -295,7 +295,7 @@
    "grupo": "omie",
    "id": "mibel-acum",
    "intermedio": true,
-   "linhas": 35137,
+   "linhas": 35233,
    "resolucao_nativa": [
     {
      "ate": "2025-09-30",
@@ -310,7 +310,7 @@
    ],
    "titulo": "MIBEL acumulado (intermédio de pipeline)",
    "tolerancia_dias": 2,
-   "ultima_data": "2026-12-04",
+   "ultima_data": "2026-12-05",
    "url": "https://dados.tiagofelicia.pt/data/omie/MIBEL_ano_atual_ACUM.csv"
   },
   {
@@ -2366,7 +2366,7 @@
     "No OMIE, um quarto de hora conta se o seu dia de mercado já foi leiloado: em hora de Portugal, o último dia publicado acaba às 23:00.",
     "Os blocos que falharam vêm a null e são listados em 'erros'."
    ],
-   "bytes": 22036,
+   "bytes": 25253,
    "cadencia": "a cada actualização",
    "caminho": "data/resumo/resumo_dia.json",
    "descricao": "Para a página Resumo do dia do site, tudo já calculado num só ficheiro (~20 KB): o OMIE PT de hoje, de amanhã e dos últimos 14 dias em hora de Portugal e em hora de mercado (CET), com o OMIE ES do dia de mercado, o contexto desde 2010 e os novos máximos e mínimos quarto-horários; o preço final nos tarifários indexados (mediana e intervalo); Portugal entre as zonas de preço europeias; o índice MIBGAS PT e ES; os futuros OMIP PT e MIBGAS ES do mês, do trimestre e do ano seguintes, com a variação face à sessão anterior e a uma semana; o ERC (último dia, 7 dias, mês e a previsão própria); a produção por fonte do último dia completo da REN (com o perfil quarto-horário, os picos, os recordes desde 2010 e as comparações), as emissões de CO2 e a de hoje até agora, o consumo e o abastecimento; a água nas albufeiras (SNIRH e InfoÁgua); as reservas de gás PT, ES e UE; e os leilões de CO2.",
@@ -2384,7 +2384,7 @@
     "Os dias de 23/10 a 29/11/2026, antes da página, foram reconstruídos com o estado deste repositório no fim de cada dia (o último commit antes da meia-noite de Lisboa). Antes de 23/10/2026 os ficheiros ainda não tinham data_utc e não dá para os reconstruir.",
     "Nesses dias faltam as albufeiras até 30/10 e as reservas de gás até 22/11 (o bloco vem a null e o motivo em 'erros')."
    ],
-   "bytes": 1061689,
+   "bytes": 1064906,
    "cadencia": "1 ficheiro por dia",
    "caminho": "data/resumo/",
    "descricao": "O resumo de cada dia, como ficou na última atualização desse dia, num ficheiro por dia (resumo_AAAA-MM-DD.json), numa pasta por ano, desde 23/10/2026. O mesmo formato do resumo_dia.json.",
@@ -2491,7 +2491,7 @@
    "url": "https://dados.tiagofelicia.pt/data/regulado/"
   }
  ],
- "gerado_em": "2026-12-04T11:46:38+00:00",
+ "gerado_em": "2026-12-04T12:03:09+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -2517,7 +2517,7 @@
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 629506450,
+  "bytes": 629511001,
   "datasets": 83,
   "ficheiros": 2468
  }
