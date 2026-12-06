@@ -1273,7 +1273,7 @@
    "url": "https://dados.tiagofelicia.pt/data/mapas/consumo_paises.json"
   },
   {
-   "bytes": 200836,
+   "bytes": 200856,
    "cadencia": "3x/dia",
    "caminho": "data/gas/mibgas_spot.csv",
    "colunas": [
@@ -1296,11 +1296,11 @@
    "linhas": 4009,
    "titulo": "Índices MIBGAS",
    "tolerancia_dias": 2,
-   "ultima_data": "2026-12-05",
+   "ultima_data": "2026-12-06",
    "url": "https://dados.tiagofelicia.pt/data/gas/mibgas_spot.csv"
   },
   {
-   "bytes": 1834,
+   "bytes": 1833,
    "cadencia": "a cada actualização",
    "caminho": "data/gas/hoje.json",
    "descricao": "Último índice diário PT e ES, variação face ao dia anterior, médias e extremos de 30 dias e a série desses 30 dias, para dashboards e widgets (~2 KB).",
@@ -1310,7 +1310,7 @@
    "id": "gas-hoje",
    "titulo": "Instantâneo MIBGAS do dia",
    "tolerancia_dias": 2,
-   "ultima_data": "2026-12-05",
+   "ultima_data": "2026-12-06",
    "url": "https://dados.tiagofelicia.pt/data/gas/hoje.json"
   },
   {
@@ -1319,7 +1319,7 @@
     "Só há linhas em dias de sessão; nem todos os produtos negoceiam todos os dias.",
     "horizonte 'intradiario' entrega no próprio dia da sessão e 'dia' entrega de D+1 a D+3: ambos têm dias_entrega=1."
    ],
-   "bytes": 3439111,
+   "bytes": 3439131,
    "cadencia": "3x/dia",
    "caminho": "data/gas/mibgas_futuros.csv",
    "colunas": [
@@ -2491,7 +2491,7 @@
    "url": "https://dados.tiagofelicia.pt/data/regulado/"
   }
  ],
- "gerado_em": "2026-12-06T22:54:05+00:00",
+ "gerado_em": "2026-12-06T23:32:28+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -2517,7 +2517,7 @@
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 631418074,
+  "bytes": 631418113,
   "datasets": 83,
   "ficheiros": 2470
  }
