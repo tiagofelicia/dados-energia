@@ -363,8 +363,8 @@ def run_update_historico():
     # GUARDA DE REGRESSÃO
     # ============================================================
     # Este ficheiro é o intermédio partilhado de que dependem o
-    # atualizar_omie_dados_atuais.py, o atualizar_tarifarios_eletricidade.py,
-    # o atualizar_autoconsumo.py e o atualizar_precos-horarios_csv.py. Um dia
+    # atualizar_omie_dados_atuais.py, o atualizar_tarifarios_eletricidade.py
+    # e o atualizar_precos-horarios_csv.py. Um dia
     # mau na fonte (formato alterado, resposta parcial) produzia um df_final
     # vazio ou truncado que era escrito por cima sem qualquer aviso — e no
     # GitHub Actions o backup acima está desligado, por isso não havia volta.
