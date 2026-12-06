@@ -71,8 +71,8 @@ footer a { color: var(--acento); }
 
 <header>
   <h1>⚡ Dados Abertos de Energia — Portugal</h1>
-  <p>Preços OMIE/OMIP, gás MIBGAS, produção elétrica REN e europeia, mapas, agregados,
-     intensidade carbónica e dados regulados — em CSV/JSON,
+  <p>Preços OMIE/OMIP, gás MIBGAS, produção elétrica REN e europeia, albufeiras, encargos de regulação (ERC), mapas, agregados,
+     preços ao consumidor e renováveis na Europa, intensidade carbónica, o resumo de cada dia e dados regulados — em CSV/JSON,
      <strong>atualizados automaticamente</strong> várias vezes por dia a partir de fontes oficiais.</p>
   <div class="badges">
     <a href="https://www.tiagofelicia.pt" rel="noopener">🏠 tiagofelicia.pt</a>
@@ -111,7 +111,7 @@ const recordes = await r.json();</code></pre>
 
   <h3>Por onde começar</h3>
   <p>Se quer médias e totais, use <a href="#agregados"><code>data/agregados/</code></a> em vez das séries
-     quarto-horárias: 2&nbsp;KB em vez de 32&nbsp;MB. Se quer mostrar o dia corrente numa página, use os
+     quarto-horárias: 3&nbsp;KB em vez de ~40&nbsp;MB. Se quer mostrar o dia corrente numa página, use os
      <code>hoje.json</code>.</p>
 </section>
 
@@ -121,13 +121,13 @@ const recordes = await r.json();</code></pre>
     <tr><th>Ficheiro</th><th>Conteúdo</th><th>Atualização</th></tr>
     <tr><td><a href="data/omie/omie_dados_atuais.csv">omie_dados_atuais.csv</a></td>
         <td>Preços quarto-horários PT/ES do ano corrente (€/MWh), incluindo datas futuras estimadas via futuros OMIP. Inclui classificação dos períodos horários BTN (Simples, Bi, Tri).</td>
-        <td>~2×/dia útil</td></tr>
+        <td>~5×/dia útil</td></tr>
     <tr><td><code>historico/omie_historico_<em>AAAA</em>.csv</code></td>
         <td>Séries anuais 2010–presente, mesmo schema. Ex.: <a href="data/omie/historico/omie_historico_2024.csv">2024</a></td>
         <td>Fecho de ano</td></tr>
     <tr><td><a href="data/omie/precos-horarios.csv">precos-horarios.csv</a></td>
         <td>Preço final quarto-horário por tarifário indexado e opção horária (<a href="https://www.tiagofelicia.pt/formulas-tarifarios-indexados" rel="noopener">fórmulas</a>).</td>
-        <td>~1×/dia útil</td></tr>
+        <td>~5×/dia útil</td></tr>
     <tr><td><a href="data/omie/hoje.json">hoje.json</a></td>
         <td>Instantâneo do dia para dashboards e widgets: preços de hoje e de amanhã, médias por período do ciclo horário (~8 KB).</td>
         <td>A cada atualização</td></tr>
@@ -150,7 +150,7 @@ const recordes = await r.json();</code></pre>
             (<code>unidades.csv</code>) e os totais por ano e por mês (<code>resumo.json</code> em hora de Portugal,
             <code>resumo_cet.json</code> pelo dia de mercado). Na página
             <a href="https://www.tiagofelicia.pt/quem-marca-o-preco" rel="noopener">Quem marca o preço?</a>.</td>
-        <td>2×/dia, 90 dias depois do dia de mercado</td></tr>
+        <td>1×/dia, 90 dias depois do dia de mercado</td></tr>
   </table>
   <p class="nota"><strong>⚠️ Dois avisos de formato.</strong>
      O <code>omie_dados_atuais.csv</code> tem blocos extra no fim (<code>TABELA_ATUALIZACOES</code>,
@@ -168,13 +168,13 @@ const recordes = await r.json();</code></pre>
     <tr><th>Ficheiro</th><th>Conteúdo</th><th>Atualização</th></tr>
     <tr><td><a href="data/producao/producao_dados_atuais.csv">producao_dados_atuais.csv</a></td>
         <td>Produção por fonte (Hídrica, Eólica, Solar, …), importação/exportação, bombagem, baterias e consumo — potência média (MW) por intervalo de 15 min, ano corrente. Fonte: REN.</td>
-        <td>A cada 4 h</td></tr>
+        <td>A cada 2 h</td></tr>
     <tr><td><code>historico/producao_historico_<em>AAAA</em>.csv</code></td>
         <td>Séries anuais 2010–presente, mesmo schema. Ex.: <a href="data/producao/historico/producao_historico_2024.csv">2024</a></td>
         <td>Fecho de ano</td></tr>
     <tr><td><a href="data/producao/producao_bombagem_diaria.csv">producao_bombagem_diaria.csv</a></td>
         <td>Consumo diário em bombagem hidroelétrica (GWh), desde 2010.</td>
-        <td>A cada 4 h</td></tr>
+        <td>A cada 2 h</td></tr>
     <tr><td><code>entsoe-pt-diario/entsoe_pt_diario_<em>AAAA</em>.csv</code></td>
         <td>Portugal segundo a ENTSO-E, dia a dia, desde 2015: produção por tipo, consumo das bombas e das baterias, consumo e fluxos físicos com Espanha (GWh), com as horas com dados de cada dia, para comparar com a REN. Ex.: <a href="data/producao/entsoe-pt-diario/entsoe_pt_diario_2025.csv">2025</a>. Fonte: ENTSO-E.</td>
         <td>Diária</td></tr>
@@ -212,7 +212,7 @@ const recordes = await r.json();</code></pre>
         <td>A ficha técnica de cada albufeira: capacidades, cotas dos níveis de pleno armazenamento, de máxima cheia e mínimo de exploração, a barragem, a localização, as entidades, a bacia hidrográfica e os tipos de aproveitamento. Fonte: SNIRH (inventário de albufeiras); nas centrais que lá não estão, CNPGB (APA).</td>
         <td>à mão</td></tr>
     <tr><td><a href="data/producao/albufeiras_agora.json">albufeiras_agora.json</a></td>
-        <td>As últimas 48 horas de cada estação de albufeira do InfoÁgua (62, 9 delas em Espanha, junto à fronteira), de hora a hora: volume armazenado (%), cota e caudais afluente e efluente. Fonte: InfoÁgua (APA).</td>
+        <td>As últimas 48 horas, de hora a hora, das estações de albufeira do InfoÁgua que publicaram nesse período (o InfoÁgua tem 62, 9 delas em Espanha, junto à fronteira; as que publicam mudam de dia para dia): volume armazenado (%), cota e caudais afluente e efluente. Fonte: InfoÁgua (APA).</td>
         <td>de hora a hora</td></tr>
     <tr><td><a href="data/producao/albufeiras-horario/">albufeiras-horario/</a></td>
         <td>O histórico de hora a hora do InfoÁgua (o InfoÁgua só guarda 48 horas), desde novembro de 2026, um ficheiro por ano.</td>
@@ -228,13 +228,13 @@ const recordes = await r.json();</code></pre>
         <td>A cada atualização</td></tr>
     <tr><td><a href="data/producao/records_producao.json">records_producao.json</a></td>
         <td>Recordes (dia mais renovável, maior consumo, pico) + agregados mensais.</td>
-        <td>A cada 4 h</td></tr>
+        <td>A cada 2 h</td></tr>
     <tr><td><code>producao-entsoe/<em>{cc}</em>/<em>AAAA-W SS</em>.json</code></td>
         <td><strong>Produção europeia intra-diária</strong> para 35 países: geração por tecnologia, consumo,
             previsões day-ahead e intradiárias, preços e fluxos transfronteiriços. Um ficheiro por país e
             semana ISO. Ex.: <a href="data/producao/producao-entsoe/pt/2026-W35.json">pt 2026-W35</a> ·
             <a href="data/producao/producao-entsoe/metadata.json">metadata</a></td>
-        <td>A cada 4 h (PT/ES) · 2×/dia (todos)</td></tr>
+        <td>A cada 3 h (PT/ES) · 2×/dia (todos)</td></tr>
   </table>
   <p class="nota">Valores em MW (potência média no intervalo). Para energia: MW × 0,25 = MWh.
      Os ficheiros de <code>producao-entsoe/</code> têm schema próprio, com <code>timezone</code>,
@@ -248,18 +248,18 @@ const recordes = await r.json();</code></pre>
     <tr><td><a href="data/gas/mibgas_spot.csv">mibgas_spot.csv</a></td>
         <td>Índices diários do mercado ibérico de gás (PT, ES, VTP, PVB, GNL, armazenamento) desde 17/12/2015.
             Só índices à vista: preços reais, sem preenchimento de lacunas.</td>
-        <td>2×/dia</td></tr>
+        <td>3×/dia</td></tr>
     <tr><td><a href="data/gas/mibgas_futuros.csv">mibgas_futuros.csv</a></td>
         <td>Curva forward do gás ibérico em preço absoluto — do intradiário ao ano Y+2, com a
             coluna <code>rotulo</code> já legível («Janeiro 2027», «1.º Trimestre 2027»).
             Desde 16/12/2015.</td>
-        <td>2×/dia</td></tr>
+        <td>3×/dia</td></tr>
     <tr><td><a href="data/gas/mibgas_ttf_spread.csv">mibgas_ttf_spread.csv</a></td>
         <td>Prémio do gás ibérico face ao benchmark europeu TTF, 15 produtos de D+1 a Y+2, desde 02/01/2024.</td>
-        <td>2×/dia</td></tr>
+        <td>3×/dia</td></tr>
     <tr><td><a href="data/gas/metadata.json">metadata.json</a></td>
         <td>Última data, primeira data e cobertura.</td>
-        <td>2×/dia</td></tr>
+        <td>3×/dia</td></tr>
   </table>
   <p class="nota">Preços em €/MWh (PCS). <strong>Campo vazio = não publicado nesse dia, nunca zero.</strong>
      PVB é o ponto virtual espanhol e VTP o português. Há dois índices por zona e diferem no âmbito:
@@ -278,27 +278,27 @@ const recordes = await r.json();</code></pre>
     <tr><th>Caminho</th><th>Conteúdo</th><th>Atualização</th></tr>
     <tr><td><code>precos_qh/<em>AAAA-MM</em>.json</code></td>
         <td>Preços day-ahead por zona de mercado europeia (ENTSO-E), um ficheiro por mês desde 2018-01. Por dia/zona: média, mín, máx e valores quarto-horários (€/MWh). Ex.: <a href="data/mapas/precos_qh/2026-06.json">2026-06</a> · <a href="data/mapas/precos_qh/metadata.json">metadata</a></td>
-        <td>1×/dia</td></tr>
+        <td>3×/dia</td></tr>
     <tr><td><code>producao/<em>AAAA-MM</em>.json</code></td>
         <td>Mix de produção diário por país europeu (GWh/dia por tecnologia + consumo), desde 2026-01. Fonte: Energy-Charts. Ex.: <a href="data/mapas/producao/2026-06.json">2026-06</a> · <a href="data/mapas/producao/metadata.json">metadata</a></td>
-        <td>1×/dia</td></tr>
+        <td>3×/dia</td></tr>
   </table>
 </section>
 
 <section id="agregados">
   <h2>📊 Séries pré-calculadas — <code>data/agregados/</code></h2>
   <p>Derivados de <code>data/omie/</code> e <code>data/producao/</code>, para quem quer médias e totais
-     sem descarregar as séries quarto-horárias completas (~94 MB).</p>
+     sem descarregar as séries quarto-horárias completas (~115 MB).</p>
   <table>
     <tr><th>Ficheiro</th><th>Conteúdo</th><th>Tamanho</th></tr>
     <tr><td><a href="data/agregados/omie_anual.csv">omie_anual.csv</a></td>
         <td>Preços OMIE por ano, 2010–presente (dia português), com média por período do ciclo horário BTN e quando foram o mínimo e o máximo.</td><td>3 KB</td></tr>
-    <tr><td><a href="data/agregados/omie_mensal.csv">omie_mensal.csv</a></td><td>Idem, por mês.</td><td>30 KB</td></tr>
-    <tr><td><a href="data/agregados/omie_diario.csv">omie_diario.csv</a></td><td>Idem, por dia.</td><td>950 KB</td></tr>
+    <tr><td><a href="data/agregados/omie_mensal.csv">omie_mensal.csv</a></td><td>Idem, por mês.</td><td>36 KB</td></tr>
+    <tr><td><a href="data/agregados/omie_diario.csv">omie_diario.csv</a></td><td>Idem, por dia.</td><td>1,1 MB</td></tr>
     <tr><td><a href="data/agregados/omie_es_anual.csv">omie_es_anual.csv</a></td>
         <td>Preços OMIE de Espanha por ano, 2010–presente, pelo dia espanhol (CET/CEST), com Portugal nas mesmas horas.</td><td>2 KB</td></tr>
-    <tr><td><a href="data/agregados/omie_es_mensal.csv">omie_es_mensal.csv</a></td><td>Idem, por mês.</td><td>18 KB</td></tr>
-    <tr><td><a href="data/agregados/omie_es_diario.csv">omie_es_diario.csv</a></td><td>Idem, por dia.</td><td>600 KB</td></tr>
+    <tr><td><a href="data/agregados/omie_es_mensal.csv">omie_es_mensal.csv</a></td><td>Idem, por mês.</td><td>24 KB</td></tr>
+    <tr><td><a href="data/agregados/omie_es_diario.csv">omie_es_diario.csv</a></td><td>Idem, por dia.</td><td>780 KB</td></tr>
     <tr><td><a href="data/agregados/tar_omie_btn.csv">tar_omie_btn.csv</a></td>
         <td>A TAR de energia em BTN e o OMIE PT médio de cada período em que a TAR esteve em vigor, desde 2010 (€/MWh), na tarifa simples, bi-horária e tri-horária, nos ciclos diário e semanal; e o OMIP anual de cada ano (os futuros do ano na última sessão antes de ele começar).</td><td>5 KB</td></tr>
     <tr><td><a href="data/agregados/eolica_solar/">eolica_solar/</a></td>
@@ -308,9 +308,9 @@ const recordes = await r.json();</code></pre>
     <tr><td><a href="data/agregados/producao_mensal.csv">producao_mensal.csv</a></td><td>Idem, por mês.</td><td>28 KB</td></tr>
     <tr><td><a href="data/agregados/producao_diario.csv">producao_diario.csv</a></td><td>Idem, por dia.</td><td>768 KB</td></tr>
     <tr><td><a href="data/agregados/erc_resumo.json">erc_resumo.json</a></td>
-        <td>Encargos de regulação (ERC) da REN: intervalos publicados, componentes e previsão própria a 14 dias com o erro medido.</td><td>30 KB</td></tr>
+        <td>Encargos de regulação (ERC) da REN: intervalos publicados, componentes e previsão própria a 14 dias com o erro medido.</td><td>47 KB</td></tr>
     <tr><td><a href="data/agregados/erc_diario/">erc_diario/AAAA.json</a></td>
-        <td>Por ano: totais por dia de mercado (MWh, € e € por componente) e, por dia em hora de Portugal, ERC, consumo, OMIE PT e quota solar de cada hora, extremos, perdas e ERC por período horário BTN.</td><td>170–260 KB/ano</td></tr>
+        <td>Por ano: totais por dia de mercado (MWh, € e € por componente) e, por dia em hora de Portugal, ERC, consumo, OMIE PT e quota solar de cada hora, extremos, perdas e ERC por período horário BTN.</td><td>220–275 KB/ano</td></tr>
     <tr><td><a href="data/agregados/erc_omie/">erc_omie/AAAA-MM.json</a></td>
         <td>Por mês, dia e quarto de hora: OMIE PT, ERC (real ou previsão própria) e fator de perdas (desde 2025).</td><td>~50 KB/mês</td></tr>
     <tr><td><a href="data/agregados/erc_tipo/">erc_tipo/AAAA.json</a></td>
@@ -338,7 +338,7 @@ const recordes = await r.json();</code></pre>
             os preços europeus; o índice MIBGAS; os futuros OMIP e MIBGAS do mês, do trimestre e do ano
             seguintes; o ERC e a previsão própria; a produção por fonte, o consumo e o abastecimento do último dia completo e a produção de hoje
             até agora, de onde veio a eletricidade importada, a meta de 2030 e quanto falhou a previsão da véspera do vento e do sol;
-            as albufeiras; as reservas de gás; e o CO₂ (~20 KB).</td>
+            as albufeiras; as reservas de gás; e o CO₂ (~25 KB).</td>
         <td>A cada atualização</td></tr>
     <tr><td><a href="data/resumo/">AAAA/resumo_AAAA-MM-DD.json</a></td>
         <td>O arquivo: o resumo de cada dia, como ficou na última atualização desse dia.</td>
@@ -507,21 +507,29 @@ const recordes = await r.json();</code></pre>
      <a href="https://www.omie.es" rel="noopener">OMIE</a>,
      <a href="https://www.omip.pt" rel="noopener">OMIP</a>,
      <a href="https://www.mibgas.es" rel="noopener">MIBGAS</a>,
-     <a href="https://datahub.ren.pt" rel="noopener">REN</a>,
-     <a href="https://snirh.apambiente.pt" rel="noopener">SNIRH</a> (APA),
+     <a href="https://datahub.ren.pt" rel="noopener">REN</a> (Data Hub e, nos encargos de regulação, SIME),
+     <a href="https://snirh.apambiente.pt" rel="noopener">SNIRH</a> e
+     <a href="https://infoagua.apambiente.pt" rel="noopener">InfoÁgua</a> (APA),
      <a href="https://www.ree.es/es/datos" rel="noopener">Red Eléctrica</a> (REData),
      <a href="https://transparency.entsoe.eu" rel="noopener">ENTSO-E</a>,
      <a href="https://www.energy-charts.info" rel="noopener">Energy-Charts</a> (Fraunhofer ISE),
+     <a href="https://agsi.gie.eu" rel="noopener">GIE AGSI</a> (reservas de gás; a indicação da fonte é obrigatória),
+     <a href="https://www.eex.com" rel="noopener">EEX</a> (leilões de CO2),
      <a href="https://www.erse.pt" rel="noopener">ERSE</a> e
      <a href="https://www.e-redes.pt" rel="noopener">E-Redes</a>,
      <a href="https://ec.europa.eu/eurostat/web/energy/database" rel="noopener">Eurostat</a>
-     (preços ao consumidor) e
+     (preços ao consumidor e renováveis),
+     o <a href="https://apambiente.pt/sites/default/files/_Clima/20241118_pnec2030_para_aprov_ar.pdf" rel="noopener">PNEC 2030</a> (metas),
+     <a href="https://www.apren.pt" rel="noopener">APREN</a> e
+     <a href="https://cnpgb.apambiente.pt" rel="noopener">CNPGB</a> (centrais e barragens),
+     <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> (localização de algumas barragens;
+     © colaboradores do OpenStreetMap, ODbL) e
      <a href="https://www.ipcc.ch/site/assets/uploads/2018/02/ipcc_wg3_ar5_annex-iii.pdf" rel="noopener">IPCC AR5</a>
      (fatores de emissão).
      Os dados originais pertencem às respetivas entidades; este serviço disponibiliza compilações e séries derivadas, organizadas para consumo direto.</p>
   <p>As compilações estão licenciadas sob <a href="https://creativecommons.org/licenses/by/4.0/deed.pt" rel="noopener">CC BY 4.0</a> —
      pode copiar, redistribuir e adaptar, inclusive comercialmente, desde que dê crédito. Citação sugerida:</p>
-  <pre><code>Dados: Tiago Felícia — www.tiagofelicia.pt (fontes originais: OMIE, REN, ENTSO-E, MIBGAS),
+  <pre><code>Dados: Tiago Felícia — www.tiagofelicia.pt (fontes originais: OMIE, REN, ENTSO-E, MIBGAS, GIE AGSI),
 via dados.tiagofelicia.pt</code></pre>
   <p class="nota"><strong>Exceção — <code>data/simuladores/</code>:</strong> os comparativos de tarifários
      de eletricidade e gás <strong>não estão abrangidos pela CC BY 4.0</strong> e são reservados
