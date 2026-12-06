@@ -321,7 +321,7 @@
     "Os grupos de cada período são recalculados a partir de unidades.csv sempre que uma classificação muda. Faltam os dias em que o ficheiro da OMIE veio incompleto: metadata.json → dias_em_falta."
    ],
    "bytes": 17813496,
-   "cadencia": "2x/dia (90 dias depois do dia de mercado)",
+   "cadencia": "1x/dia (90 dias depois do dia de mercado)",
    "caminho": "data/omie/tecnologia-marginal/",
    "colunas": [
     "dia_mercado",
@@ -363,7 +363,7 @@
     "origem: lista (lista de unidades da OMIE), nome (o nome nas ofertas: C.T. = carvão, C.C. = ciclo combinado…), codigo (padrão do código: …VDnn e …REnn = vendas de representantes do regime especial, …RMnn e …Cnn = compras de comercializadores), lado (só compra = comercializadores e consumidores), interligacao (ligações entre zonas) ou sem. grupo é o da unidade; nos ficheiros mensais, o de cada oferta depende também do lado (uma bateria a carregar é ARMC, uma interligação a exportar é INTC)."
    ],
    "bytes": 400517,
-   "cadencia": "2x/dia",
+   "cadencia": "1x/dia",
    "caminho": "data/omie/tecnologia-marginal/unidades.csv",
    "colunas": [
     "codigo",
@@ -393,7 +393,7 @@
     "Em hora de Portugal (resumo.json) o último dia é a véspera do último dia de mercado (metadata.json → ultima_data_pt): a última hora do dia português, 23h–24h, pertence ao dia de mercado seguinte."
    ],
    "bytes": 733336,
-   "cadencia": "2x/dia",
+   "cadencia": "1x/dia",
    "caminho": "data/omie/tecnologia-marginal/",
    "descricao": "Para Portugal e Espanha, por ano, por mês e nos últimos 12 meses: horas com cada grupo ao preço (presença), horas com alguma oferta de venda e de compra ao preço, horas repartidas por igual pelos grupos de cada período, o preço médio quando cada grupo está ao preço, o mesmo nos 25 % de horas mais baratas e mais caras e, por ano, por hora do dia. É o que a página /quem-marca-o-preco lê. resumo.json conta Portugal pelo dia e pela hora de Portugal; resumo_cet.json, pelo dia de mercado (hora CET). Espanha conta sempre pelo dia e pela hora de Espanha.",
    "ficheiros": 2,
@@ -410,8 +410,8 @@
    "avisos": [
     "A última coluna, data_utc, é o início do intervalo em UTC (AAAA-MM-DD HH:MM). Nos dias de mudança de hora o 'intervalo' repete-se (outubro) ou salta (março); o data_utc não."
    ],
-   "bytes": 4186263,
-   "cadencia": "cada 4h",
+   "bytes": 4186363,
+   "cadencia": "cada 2h",
    "caminho": "data/producao/producao_dados_atuais.csv",
    "colunas": [
     "dia",
@@ -500,7 +500,7 @@
   },
   {
    "bytes": 106156,
-   "cadencia": "cada 4h",
+   "cadencia": "cada 2h",
    "caminho": "data/producao/producao_bombagem_diaria.csv",
    "colunas": [
     "dia",
@@ -937,7 +937,7 @@
    "id": "producao-albufeiras-snirh",
    "linhas": 9460,
    "titulo": "Albufeiras — água guardada em cada uma, por dia",
-   "tolerancia_dias": 5,
+   "tolerancia_dias": 60,
    "ultima_data": "2026-11-25",
    "url": "https://dados.tiagofelicia.pt/data/producao/albufeiras_snirh_diario.csv"
   },
@@ -998,10 +998,10 @@
     "A maioria das estações dá um valor por hora; algumas (as de Espanha, por exemplo) de 15 em 15 minutos e as de rega do Alentejo um por dia. As horas são o início do intervalo, em UTC (data_utc). O InfoÁgua dá a hora sem fuso: é tratada como hora de Lisboa. A chave de cada albufeira é a coluna do producao-albufeiras-snirh ou, nas que lá não estão, o nome com a mesma regra (minúsculas, sem acentos, «_»).",
     "Valores de tempo real, como a APA os publica no InfoÁgua: a percentagem pode diferir um pouco da do producao-albufeiras-snirh (valor diário do SNIRH), e o caudal afluente nem sempre vem em todas as horas."
    ],
-   "bytes": 101315,
+   "bytes": 101179,
    "cadencia": "de hora a hora",
    "caminho": "data/producao/albufeiras_agora.json",
-   "descricao": "Volume armazenado (% da capacidade, como a APA o publica), cota (m) e caudais afluente e efluente (m3/s), de hora a hora, nas últimas 48 horas, nas albufeiras do todas as estações de albufeira do InfoÁgua (62 em novembro de 2026, 9 delas em Espanha, junto à fronteira). Fonte: APA (InfoÁgua).",
+   "descricao": "Volume armazenado (% da capacidade, como a APA o publica), cota (m) e caudais afluente e efluente (m3/s), de hora a hora, nas últimas 48 horas, nas estações de albufeira do InfoÁgua que publicaram nesse período: o InfoÁgua tem 62 (em novembro de 2026), 9 delas em Espanha, junto à fronteira, e as que publicam mudam de dia para dia. Fonte: APA (InfoÁgua).",
    "ficheiros": 1,
    "formato": "json",
    "grupo": "producao",
@@ -1017,7 +1017,7 @@
     "Uma linha por valor publicado: na maioria das estações, um por hora; nalgumas, de 15 em 15 minutos; nas de rega do Alentejo, um por dia.",
     "Começa com as 48 horas antes da primeira recolha (21/11/2026): o InfoÁgua não guarda mais. Uma hora que a APA não publicou, ou que caiu numa corrida falhada há mais de 48 h, fica em falta."
    ],
-   "bytes": 1271169,
+   "bytes": 1274153,
    "cadencia": "de hora a hora",
    "caminho": "data/producao/albufeiras-horario/",
    "colunas": [
@@ -1034,7 +1034,7 @@
    "formato": "csv",
    "grupo": "producao",
    "id": "producao-albufeiras-horario",
-   "linhas": 19660,
+   "linhas": 19705,
    "padrao": "data/producao/albufeiras-horario/albufeiras_horario_*.csv",
    "titulo": "Albufeiras — histórico de hora a hora",
    "tolerancia_dias": 1,
@@ -1097,7 +1097,7 @@
   },
   {
    "bytes": 11920,
-   "cadencia": "cada 4h",
+   "cadencia": "cada 2h",
    "caminho": "data/producao/records_producao.json",
    "descricao": "Recordes do balanço energético e agregados mensais e anuais.",
    "ficheiros": 1,
@@ -1110,7 +1110,7 @@
    "url": "https://dados.tiagofelicia.pt/data/producao/records_producao.json"
   },
   {
-   "bytes": 13481,
+   "bytes": 14675,
    "cadencia": "a cada actualização",
    "caminho": "data/producao/hoje.json",
    "descricao": "Mix quarto-horário, resumo diário e estado no último intervalo, para dashboards (~15 KB).",
@@ -1135,7 +1135,7 @@
     "A resolução varia por país e cada ficheiro declara a sua em interval_minutes: 15 minutos em 20 países, 60 em 13 (entre eles Portugal, que na ENTSO-E é horário apesar de a REN publicar a 15 minutos) e 30 em Chipre e Irlanda."
    ],
    "bytes": 177911923,
-   "cadencia": "cada 4h (PT/ES) · 2x/dia (todos)",
+   "cadencia": "cada 3h (PT/ES) · 2x/dia (todos)",
    "caminho": "data/producao/producao-entsoe/",
    "descricao": "Geração por tecnologia, consumo, previsões day-ahead e intradiárias, preços e fluxos transfronteiriços, para 35 países. Um ficheiro por país e semana ISO.",
    "ficheiros": 1670,
@@ -1157,7 +1157,7 @@
     "RO até 17/06/2021, PL até 19/11/2019 e BG até 21/01/2022 vinham da ENTSO-E na moeda local (RON, PLN e BGN) e foram convertidos para euros em outubro de 2026: BGN à taxa fixa de 1,95583; RON à taxa do BNR publicada antes do dia do leilão (a que o OPCOM usou); PLN à taxa de referência do BCE do dia. Esses zona-dias têm moeda_original e taxa_cambio (euros = valor original / taxa_cambio)."
    ],
    "bytes": 103527778,
-   "cadencia": "1x/dia",
+   "cadencia": "3x/dia",
    "caminho": "data/mapas/precos_qh/",
    "descricao": "Preços por zona de mercado europeia (48 zonas), um ficheiro por mês desde 2018-01. Por dia e zona: média, mínimo, máximo e a série quarto-horária do dia local (96 valores; 92 e 100 nos dias de mudança de hora).",
    "ficheiros": 109,
@@ -1200,7 +1200,7 @@
   },
   {
    "bytes": 5268163,
-   "cadencia": "2x/dia",
+   "cadencia": "3x/dia",
    "caminho": "data/mapas/producao/",
    "descricao": "Produção diária por país e tecnologia (GWh) e quota renovável, para 28 países, desde 2026-01.",
    "ficheiros": 13,
@@ -1220,7 +1220,7 @@
     "Para somar dias: preço capturado do período = Σ(preço × GWh) / Σ GWh."
    ],
    "bytes": 658528,
-   "cadencia": "cada 4h · 2x/dia",
+   "cadencia": "cada 3h · 2x/dia",
    "caminho": "data/mapas/captura/",
    "descricao": "Por zona e dia: o preço day-ahead pesado pela produção solar e pela eólica do país (preço capturado) e essa produção em GWh. Um ficheiro por mês, desde 2026-01.",
    "ficheiros": 13,
@@ -1260,7 +1260,7 @@
     "AL, MK e XK não têm consumo na fonte."
    ],
    "bytes": 116355,
-   "cadencia": "2x/dia",
+   "cadencia": "3x/dia",
    "caminho": "data/mapas/consumo_paises.json",
    "descricao": "Consumo de eletricidade por país europeu (GWh/dia), real e previsto para o dia seguinte, e a quota fixa de cada país. Pesa pelo consumo a média europeia do europe-prices. 28 países, desde 2026-01.",
    "ficheiros": 1,
@@ -1274,7 +1274,7 @@
   },
   {
    "bytes": 200836,
-   "cadencia": "2x/dia",
+   "cadencia": "3x/dia",
    "caminho": "data/gas/mibgas_spot.csv",
    "colunas": [
     "dia",
@@ -1320,7 +1320,7 @@
     "horizonte 'intradiario' entrega no próprio dia da sessão e 'dia' entrega de D+1 a D+3: ambos têm dias_entrega=1."
    ],
    "bytes": 3439111,
-   "cadencia": "2x/dia",
+   "cadencia": "3x/dia",
    "caminho": "data/gas/mibgas_futuros.csv",
    "colunas": [
     "dia",
@@ -1354,7 +1354,7 @@
     "A chave é (data_iso, produto, entrega_inicio): os produtos de estação W e S cotam duas estações em simultâneo e aparecem duas vezes na mesma sessão."
    ],
    "bytes": 659094,
-   "cadencia": "2x/dia",
+   "cadencia": "3x/dia",
    "caminho": "data/gas/mibgas_ttf_spread.csv",
    "colunas": [
     "dia",
@@ -1882,7 +1882,7 @@
     "O sem_iva das empresas exclui também os outros impostos recuperáveis."
    ],
    "bytes": 958505,
-   "cadencia": "semestral (verificada 2x/semana)",
+   "cadencia": "semestral (verificada 1x/semana)",
    "caminho": "data/precos-consumidor/",
    "colunas": [
     "periodo",
@@ -1914,7 +1914,7 @@
     "As faixas do gás estão em GJ por ano no Eurostat: D1 < 20 GJ (~5 600 kWh), D2 20–199 GJ, D3 ≥ 200 GJ; I1 < 1 000 GJ … I6 ≥ 4 000 000 GJ."
    ],
    "bytes": 556160,
-   "cadencia": "semestral (verificada 2x/semana)",
+   "cadencia": "semestral (verificada 1x/semana)",
    "caminho": "data/precos-consumidor/",
    "colunas": [
     "periodo",
@@ -1947,7 +1947,7 @@
     "As colunas reducoes_* são as reduções e isenções declaradas à parte, já descontadas nos impostos; o sinal varia de país para país."
    ],
    "bytes": 330274,
-   "cadencia": "anual (verificada 2x/semana)",
+   "cadencia": "anual (verificada 1x/semana)",
    "caminho": "data/precos-consumidor/",
    "colunas": [
     "ano",
@@ -1988,7 +1988,7 @@
     "impostos_taxas inclui o IVA: o preço sem IVA é energia_fornecimento + redes + impostos_taxas − iva."
    ],
    "bytes": 185215,
-   "cadencia": "anual (verificada 2x/semana)",
+   "cadencia": "anual (verificada 1x/semana)",
    "caminho": "data/precos-consumidor/",
    "colunas": [
     "ano",
@@ -2491,7 +2491,7 @@
    "url": "https://dados.tiagofelicia.pt/data/regulado/"
   }
  ],
- "gerado_em": "2026-12-06T21:12:22+00:00",
+ "gerado_em": "2026-12-06T22:17:24+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -2517,7 +2517,7 @@
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 631400672,
+  "bytes": 631404814,
   "datasets": 83,
   "ficheiros": 2470
  }

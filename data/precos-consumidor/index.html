@@ -42,28 +42,28 @@ ul.ficheiros.em-linha { display: flex; flex-wrap: wrap; gap: 2px 16px; }
 <h2>Preços da eletricidade nas famílias e nas empresas, por país</h2>
 <p>Preço médio da eletricidade pago pelas famílias e pelas empresas em cada país europeu, por semestre desde 2007 e por faixa de consumo anual: sem impostos, sem IVA e com todos os impostos, em €/kWh e em paridade de poder de compra (PPS/kWh). Fonte: Eurostat (nrg_pc_204, nrg_pc_205).</p>
 <ul><li>EU27_2020 (União Europeia a 27) e EA (zona euro) são médias calculadas pelo Eurostat, pesadas pelo consumo de cada país; EL é a Grécia.</li><li>estado junta as marcas do Eurostat dos valores da linha: e estimado, p provisório, d definição diferente, b quebra de série, n pouco significativo, u pouco fiável.</li><li>Uma faixa que um país não publica (confidencial ou sem consumidores) não tem linha; TOT é a média de todas as faixas.</li><li>O sem_iva das empresas exclui também os outros impostos recuperáveis.</li></ul>
-<p class="nota">2 ficheiros · <code>data/precos-consumidor/eletricidade_precos_*.csv</code> · semestral (verificada 2x/semana)</p>
+<p class="nota">2 ficheiros · <code>data/precos-consumidor/eletricidade_precos_*.csv</code> · semestral (verificada 1x/semana)</p>
 <ul class="ficheiros"><li><a href="eletricidade_precos_empresas.csv">eletricidade_precos_empresas.csv</a></li><li><a href="eletricidade_precos_familias.csv">eletricidade_precos_familias.csv</a></li></ul>
 </section>
 <section id="precos-consumidor-gas">
 <h2>Preços do gás natural nas famílias e nas empresas, por país</h2>
 <p>Preço médio do gás natural pago pelas famílias e pelas empresas em cada país europeu, por semestre desde 2007 e por faixa de consumo anual: sem impostos, sem IVA e com todos os impostos, em €/kWh (poder calorífico superior) e em PPS/kWh. Fonte: Eurostat (nrg_pc_202, nrg_pc_203).</p>
 <ul><li>EU27_2020 (União Europeia a 27) e EA (zona euro) são médias calculadas pelo Eurostat, pesadas pelo consumo de cada país; EL é a Grécia.</li><li>estado junta as marcas do Eurostat dos valores da linha: e estimado, p provisório, d definição diferente, b quebra de série, n pouco significativo, u pouco fiável.</li><li>As faixas do gás estão em GJ por ano no Eurostat: D1 &lt; 20 GJ (~5 600 kWh), D2 20–199 GJ, D3 ≥ 200 GJ; I1 &lt; 1 000 GJ … I6 ≥ 4 000 000 GJ.</li></ul>
-<p class="nota">2 ficheiros · <code>data/precos-consumidor/gas_precos_*.csv</code> · semestral (verificada 2x/semana)</p>
+<p class="nota">2 ficheiros · <code>data/precos-consumidor/gas_precos_*.csv</code> · semestral (verificada 1x/semana)</p>
 <ul class="ficheiros"><li><a href="gas_precos_empresas.csv">gas_precos_empresas.csv</a></li><li><a href="gas_precos_familias.csv">gas_precos_familias.csv</a></li></ul>
 </section>
 <section id="precos-consumidor-eletricidade-componentes">
 <h2>De que é feito o preço da eletricidade, por país</h2>
 <p>O preço médio anual da eletricidade das famílias e das empresas em cada país europeu, desde 2017, dividido em energia e fornecimento, redes e impostos e taxas (renováveis, capacidade, ambientais, nuclear, outros e IVA), em €/kWh. Fonte: Eurostat (nrg_pc_204_c, nrg_pc_205_c).</p>
 <ul><li>EU27_2020 (União Europeia a 27) e EA (zona euro) são médias calculadas pelo Eurostat, pesadas pelo consumo de cada país; EL é a Grécia.</li><li>estado junta as marcas do Eurostat dos valores da linha: e estimado, p provisório, d definição diferente, b quebra de série, n pouco significativo, u pouco fiável.</li><li>impostos_taxas inclui o IVA: o preço sem IVA é energia_fornecimento + redes + impostos_taxas − iva.</li><li>As colunas reducoes_* são as reduções e isenções declaradas à parte, já descontadas nos impostos; o sinal varia de país para país.</li></ul>
-<p class="nota">2 ficheiros · <code>data/precos-consumidor/eletricidade_componentes_*.csv</code> · anual (verificada 2x/semana)</p>
+<p class="nota">2 ficheiros · <code>data/precos-consumidor/eletricidade_componentes_*.csv</code> · anual (verificada 1x/semana)</p>
 <ul class="ficheiros"><li><a href="eletricidade_componentes_empresas.csv">eletricidade_componentes_empresas.csv</a></li><li><a href="eletricidade_componentes_familias.csv">eletricidade_componentes_familias.csv</a></li></ul>
 </section>
 <section id="precos-consumidor-gas-componentes">
 <h2>De que é feito o preço do gás natural, por país</h2>
 <p>O preço médio anual do gás natural das famílias e das empresas em cada país europeu, desde 2017, dividido em energia e fornecimento, redes e impostos e taxas, em €/kWh. Fonte: Eurostat (nrg_pc_202_c, nrg_pc_203_c).</p>
 <ul><li>EU27_2020 (União Europeia a 27) e EA (zona euro) são médias calculadas pelo Eurostat, pesadas pelo consumo de cada país; EL é a Grécia.</li><li>estado junta as marcas do Eurostat dos valores da linha: e estimado, p provisório, d definição diferente, b quebra de série, n pouco significativo, u pouco fiável.</li><li>impostos_taxas inclui o IVA: o preço sem IVA é energia_fornecimento + redes + impostos_taxas − iva.</li></ul>
-<p class="nota">2 ficheiros · <code>data/precos-consumidor/gas_componentes_*.csv</code> · anual (verificada 2x/semana)</p>
+<p class="nota">2 ficheiros · <code>data/precos-consumidor/gas_componentes_*.csv</code> · anual (verificada 1x/semana)</p>
 <ul class="ficheiros"><li><a href="gas_componentes_empresas.csv">gas_componentes_empresas.csv</a></li><li><a href="gas_componentes_familias.csv">gas_componentes_familias.csv</a></li></ul>
 </section>
 </main>
