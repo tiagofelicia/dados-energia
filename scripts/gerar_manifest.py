@@ -282,7 +282,7 @@ REGISTO = [
                    "nuclear, solar, eólica, cogeração, baterias, comercializadores e consumidores, "
                    "interligações… Um ficheiro por mês. Fonte: OMIE (curvas "
                    "do mercado diário com as unidades, nomes das unidades nas ofertas e lista de unidades).",
-         cadencia="2x/dia (90 dias depois do dia de mercado)", tolerancia_dias=100,
+         cadencia="1x/dia (90 dias depois do dia de mercado)", tolerancia_dias=100,
          deteccao="meta:ultima_data", resolucao_nativa=RESOLUCAO_MIBEL,
          avisos=["Estar ao preço não é o mesmo que marcar o preço: num período podem estar várias "
                  "tecnologias ao preço, e com o acoplamento europeu o preço pode vir de fora do MIBEL. "
@@ -300,7 +300,7 @@ REGISTO = [
          descricao="As unidades de oferta que já estiveram ao preço do mercado diário desde 2018: "
                    "código e nome da OMIE, lado (venda/compra), tipo e tecnologia da lista da OMIE, "
                    "grupo de tecnologia, origem da classificação e o primeiro e o último dia ao preço.",
-         cadencia="2x/dia", tolerancia_dias=100, deteccao="meta:ultima_data",
+         cadencia="1x/dia", tolerancia_dias=100, deteccao="meta:ultima_data",
          avisos=["origem: lista (lista de unidades da OMIE), nome (o nome nas ofertas: C.T. = carvão, "
                  "C.C. = ciclo combinado…), codigo (padrão do código: …VDnn e …REnn = vendas de "
                  "representantes do regime especial, …RMnn e …Cnn = compras de comercializadores), "
@@ -317,7 +317,7 @@ REGISTO = [
                    "e, por ano, por hora do dia. É o que a página /quem-marca-o-preco lê. resumo.json conta "
                    "Portugal pelo dia e pela hora de Portugal; resumo_cet.json, pelo dia de mercado (hora CET). "
                    "Espanha conta sempre pelo dia e pela hora de Espanha.",
-         cadencia="2x/dia", tolerancia_dias=100, deteccao="meta:ultima_data",
+         cadencia="1x/dia", tolerancia_dias=100, deteccao="meta:ultima_data",
          avisos=["Em hora de Portugal (resumo.json) o último dia é a véspera do último dia de mercado "
                  "(metadata.json → ultima_data_pt): a última hora do dia português, 23h–24h, pertence ao "
                  "dia de mercado seguinte."]),
@@ -327,7 +327,7 @@ REGISTO = [
          titulo="Produção elétrica do ano corrente",
          descricao="Produção por fonte em Portugal, potência média (MW) por "
                    "intervalo de 15 minutos.",
-         cadencia="cada 4h", tolerancia_dias=1, deteccao="csv_col:dia",
+         cadencia="cada 2h", tolerancia_dias=1, deteccao="csv_col:dia",
          resolucao_nativa=RESOLUCAO_REN,
          avisos=[AVISO_DATA_UTC]),
     dict(id="producao-historico", grupo="producao",
@@ -342,7 +342,7 @@ REGISTO = [
          titulo="Bombagem hidroelétrica diária",
          descricao="Produção por bombagem (turbinagem de reversíveis), em GWh/dia, "
                    "desde 2010. Permite separar a parcela não renovável da hídrica.",
-         cadencia="cada 4h", tolerancia_dias=2, deteccao="csv_col:dia"),
+         cadencia="cada 2h", tolerancia_dias=2, deteccao="csv_col:dia"),
     dict(id="producao-albufeiras", grupo="producao",
          caminho="data/producao/albufeiras_semanal.csv",
          titulo="Albufeiras — energia guardada por semana",
@@ -481,7 +481,11 @@ REGISTO = [
                    "energia (as das centrais hidroelétricas, diárias, e as de rega com central, semanais) e "
                    "29 sem central, de rega, de abastecimento e de outros usos (diárias ou semanais). "
                    "Fonte: SNIRH (Agência Portuguesa do Ambiente).",
-         cadencia="1x/dia (num PC em Portugal)", tolerancia_dias=5, deteccao="csv_col_iso:data"),
+         # Temporário (lote 181, 06/12/2026): a recolha do SNIRH está parada desde 26/11/2026, à espera de que o
+         # SNIRH volte a aceitar as ligações do PC que a faz; os dias em falta têm os provisórios do InfoÁgua
+         # (producao-albufeiras-provisorio). Com 5 dias, o «Validar dados» chumbava todos os dias desde 01/12.
+         # 60 dias chegam até 24/01/2027 (última data 25/11); repor 5 quando a recolha voltar.
+         cadencia="1x/dia (num PC em Portugal)", tolerancia_dias=60, deteccao="csv_col_iso:data"),
     dict(id="producao-albufeiras-snirh-lista", grupo="producao",
          caminho="data/producao/albufeiras_snirh.csv",
          titulo="Albufeiras — lista, capacidades e referência",
@@ -515,9 +519,9 @@ REGISTO = [
          caminho="data/producao/albufeiras_agora.json",
          titulo="Albufeiras — as últimas 48 horas, de hora a hora",  # (algumas de 15 em 15 min)
          descricao="Volume armazenado (% da capacidade, como a APA o publica), cota (m) e caudais afluente e "
-                   "efluente (m3/s), de hora a hora, nas últimas 48 horas, nas albufeiras do "
-                   "todas as estações de albufeira do InfoÁgua (62 em novembro de 2026, 9 delas em Espanha, junto à "
-                   "fronteira). Fonte: APA (InfoÁgua).",
+                   "efluente (m3/s), de hora a hora, nas últimas 48 horas, nas estações de albufeira do InfoÁgua que "
+                   "publicaram nesse período: o InfoÁgua tem 62 (em novembro de 2026), 9 delas em Espanha, junto à "
+                   "fronteira, e as que publicam mudam de dia para dia. Fonte: APA (InfoÁgua).",
          # tolerancia_dias=1: corre de hora a hora e a última data é o dia (de Lisboa) do valor mais recente
          cadencia="de hora a hora", tolerancia_dias=1, deteccao="meta:ultima_data",
          avisos=["A maioria das estações dá um valor por hora; algumas (as de Espanha, por exemplo) de 15 em 15 "
@@ -572,7 +576,7 @@ REGISTO = [
     dict(id="producao-records", grupo="producao", caminho="data/producao/records_producao.json",
          titulo="Recordes de produção",
          descricao="Recordes do balanço energético e agregados mensais e anuais.",
-         cadencia="cada 4h", tolerancia_dias=2, deteccao="meta:geradoEm"),
+         cadencia="cada 2h", tolerancia_dias=2, deteccao="meta:geradoEm"),
     dict(id="producao-hoje", grupo="producao", caminho="data/producao/hoje.json",
          titulo="Instantâneo de produção do dia",
          descricao="Mix quarto-horário, resumo diário e estado no último "
@@ -584,7 +588,7 @@ REGISTO = [
          descricao="Geração por tecnologia, consumo, previsões day-ahead e "
                    "intradiárias, preços e fluxos transfronteiriços, para 35 países. "
                    "Um ficheiro por país e semana ISO.",
-         cadencia="cada 4h (PT/ES) · 2x/dia (todos)", tolerancia_dias=2,
+         cadencia="cada 3h (PT/ES) · 2x/dia (todos)", tolerancia_dias=2,
          deteccao="meta_paises",
          # Sem resolucao_nativa de propósito: aqui varia por país e cada ficheiro
          # já declara a sua. Repetir no catálogo criava um segundo sítio a dizer
@@ -601,7 +605,7 @@ REGISTO = [
                    "por mês desde 2018-01. Por dia e zona: média, mínimo, máximo "
                    "e a série quarto-horária do dia local (96 valores; 92 e 100 nos "
                    "dias de mudança de hora).",
-         cadencia="1x/dia", tolerancia_dias=1, deteccao="meta:ultima_data",
+         cadencia="3x/dia", tolerancia_dias=1, deteccao="meta:ultima_data",
          resolucao_nativa=RESOLUCAO_MAPA_PRECOS,
          avisos=["O campo resolution diz sempre PT15M, mesmo no histórico horário: "
                  "os valores horários são replicados pelos 4 quartos. A resolução "
@@ -628,13 +632,13 @@ REGISTO = [
          titulo="Mix de produção europeu diário",
          descricao="Produção diária por país e tecnologia (GWh) e quota renovável, "
                    "para 28 países, desde 2026-01.",
-         cadencia="2x/dia", tolerancia_dias=1, deteccao="meta:ultima_data"),
+         cadencia="3x/dia", tolerancia_dias=1, deteccao="meta:ultima_data"),
     dict(id="mapas-captura", grupo="mapas", caminho="data/mapas/captura/*.json",
          titulo="Preço capturado solar e eólico",
          descricao="Por zona e dia: o preço day-ahead pesado pela produção solar e "
                    "pela eólica do país (preço capturado) e essa produção em GWh. Um "
                    "ficheiro por mês, desde 2026-01.",
-         cadencia="cada 4h · 2x/dia", tolerancia_dias=3, deteccao="meta:ultima_data",
+         cadencia="cada 3h · 2x/dia", tolerancia_dias=3, deteccao="meta:ultima_data",
          avisos=["A produção é a do país (ENTSO-E, data/producao/producao-entsoe): nas "
                  "zonas de um mesmo país (Itália, Noruega, Suécia, Dinamarca) usa-se a "
                  "produção do país com o preço de cada zona.",
@@ -661,7 +665,7 @@ REGISTO = [
                    "previsto para o dia seguinte, e a quota fixa de cada país. "
                    "Pesa pelo consumo a média europeia do europe-prices. 28 países, "
                    "desde 2026-01.",
-         cadencia="2x/dia", tolerancia_dias=2, deteccao="meta:ultima_data",
+         cadencia="3x/dia", tolerancia_dias=2, deteccao="meta:ultima_data",
          avisos=["Tirado de data/mapas/producao (Energy-Charts): 'dias' tem o "
                  "consumo real, 'previsao' a previsão day-ahead onde ainda não "
                  "há real (o dia seguinte e o dia a meio).",
@@ -676,7 +680,7 @@ REGISTO = [
          descricao="Índices diários do mercado ibérico de gás natural (PT, ES, "
                    "VTP, PVB, GNL, armazenamento), desde 17/12/2015. Só preços "
                    "reais: sem futuros, sem preenchimento de lacunas.",
-         cadencia="2x/dia", tolerancia_dias=2, deteccao="meta:ultima_data"),
+         cadencia="3x/dia", tolerancia_dias=2, deteccao="meta:ultima_data"),
     # tolerancia_dias=2 e não 1: o índice de um dia de gás só é publicado depois
     # de esse dia fechar, por isso este ficheiro está normalmente em D-1.
     dict(id="gas-hoje", grupo="gas", caminho="data/gas/hoje.json",
@@ -691,7 +695,7 @@ REGISTO = [
                    "do intradiário ao ano Y+2, desde 16/12/2015. A coluna "
                    "'rotulo' traduz o código relativo (GMES_M+2) no período de "
                    "entrega a que a cotação se refere (Maio 2025).",
-         cadencia="2x/dia", tolerancia_dias=4, deteccao="csv_col_iso:data_iso",
+         cadencia="3x/dia", tolerancia_dias=4, deteccao="csv_col_iso:data_iso",
          avisos=["Os produtos de médio e longo prazo existem só para ES — a "
                  "liquidez forward está no hub espanhol.",
                  "Só há linhas em dias de sessão; nem todos os produtos "
@@ -702,7 +706,7 @@ REGISTO = [
          titulo="Spread PVB-TTF",
          descricao="Prémio do gás ibérico face ao benchmark europeu TTF, para 15 "
                    "produtos de D+1 a Y+2, desde 02/01/2024.",
-         cadencia="2x/dia", tolerancia_dias=4, deteccao="csv_col_iso:data_iso",
+         cadencia="3x/dia", tolerancia_dias=4, deteccao="csv_col_iso:data_iso",
          avisos=["Só há linhas em dias de sessão (~255/ano): fins de semana e "
                  "feriados não têm cotação.",
                  "ttf_derivado é uma estimativa (±1 EUR/MWh), não o índice oficial.",
@@ -926,7 +930,7 @@ REGISTO = [
                    "país europeu, por semestre desde 2007 e por faixa de consumo anual: sem "
                    "impostos, sem IVA e com todos os impostos, em €/kWh e em paridade de poder "
                    "de compra (PPS/kWh). Fonte: Eurostat (nrg_pc_204, nrg_pc_205).",
-         cadencia="semestral (verificada 2x/semana)", tolerancia_dias=340,
+         cadencia="semestral (verificada 1x/semana)", tolerancia_dias=340,
          deteccao="meta:grupos.eletricidade_precos.data_fim",
          avisos=[AVISO_EUROSTAT_MEDIAS, AVISO_EUROSTAT_ESTADO,
                  "Uma faixa que um país não publica (confidencial ou sem consumidores) não "
@@ -939,7 +943,7 @@ REGISTO = [
                    "país europeu, por semestre desde 2007 e por faixa de consumo anual: sem "
                    "impostos, sem IVA e com todos os impostos, em €/kWh (poder calorífico "
                    "superior) e em PPS/kWh. Fonte: Eurostat (nrg_pc_202, nrg_pc_203).",
-         cadencia="semestral (verificada 2x/semana)", tolerancia_dias=340,
+         cadencia="semestral (verificada 1x/semana)", tolerancia_dias=340,
          deteccao="meta:grupos.gas_precos.data_fim",
          avisos=[AVISO_EUROSTAT_MEDIAS, AVISO_EUROSTAT_ESTADO,
                  "As faixas do gás estão em GJ por ano no Eurostat: D1 < 20 GJ (~5 600 kWh), "
@@ -951,7 +955,7 @@ REGISTO = [
                    "europeu, desde 2017, dividido em energia e fornecimento, redes e impostos e "
                    "taxas (renováveis, capacidade, ambientais, nuclear, outros e IVA), em €/kWh. "
                    "Fonte: Eurostat (nrg_pc_204_c, nrg_pc_205_c).",
-         cadencia="anual (verificada 2x/semana)", tolerancia_dias=700,
+         cadencia="anual (verificada 1x/semana)", tolerancia_dias=700,
          deteccao="meta:grupos.eletricidade_componentes.data_fim",
          avisos=[AVISO_EUROSTAT_MEDIAS, AVISO_EUROSTAT_ESTADO,
                  "impostos_taxas inclui o IVA: o preço sem IVA é energia_fornecimento + redes + "
@@ -964,7 +968,7 @@ REGISTO = [
          descricao="O preço médio anual do gás natural das famílias e das empresas em cada país "
                    "europeu, desde 2017, dividido em energia e fornecimento, redes e impostos e "
                    "taxas, em €/kWh. Fonte: Eurostat (nrg_pc_202_c, nrg_pc_203_c).",
-         cadencia="anual (verificada 2x/semana)", tolerancia_dias=700,
+         cadencia="anual (verificada 1x/semana)", tolerancia_dias=700,
          deteccao="meta:grupos.gas_componentes.data_fim",
          avisos=[AVISO_EUROSTAT_MEDIAS, AVISO_EUROSTAT_ESTADO,
                  "impostos_taxas inclui o IVA: o preço sem IVA é energia_fornecimento + redes + "
