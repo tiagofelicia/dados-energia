@@ -22,9 +22,9 @@
  "ficheiros": {
   "quota_renovaveis.csv": {
    "codigo_eurostat": "nrg_ind_ren",
-   "titulo_eurostat": "Main indicators - share of renewable energy",
+   "titulo_eurostat": "Renewable energy share",
    "url_eurostat": "https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ren/default/table?lang=en",
-   "atualizado_eurostat": "2026-09-15T23:00:00+0200",
+   "atualizado_eurostat": "2026-12-02T11:00:00+0100",
    "primeiro_ano": "2004",
    "ultimo_ano": "2025",
    "linhas": 795,
