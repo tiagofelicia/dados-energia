@@ -12,9 +12,9 @@
   },
   "producao": {
     "primeira_data": "2010-01-01",
-    "ultima_data": "2026-12-06",
-    "dias": 6184
+    "ultima_data": "2026-12-07",
+    "dias": 6185
   },
-  "gerado_em": "2026-12-07T20:39:53+00:00",
+  "gerado_em": "2026-12-08T07:11:55+00:00",
   "nota": "Derivados de data/omie/ e data/producao/. Os dias futuros estimados a partir dos futuros OMIP estão excluídos."
 }
