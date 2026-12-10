@@ -1842,7 +1842,7 @@
     "Filtre por tipo='EUA' para as licenças gerais; 'EUAA' são de aviação e são outro instrumento.",
     "Só há leilões em dias úteis, e nem todos: cerca de 220 por ano."
    ],
-   "bytes": 187394,
+   "bytes": 187515,
    "cadencia": "1x/dia",
    "caminho": "data/emissoes/eua_co2.csv",
    "colunas": [
@@ -1868,10 +1868,10 @@
    "formato": "csv",
    "grupo": "emissoes",
    "id": "emissoes-eua",
-   "linhas": 1538,
+   "linhas": 1539,
    "titulo": "Leilões de licenças de CO2 (EU ETS)",
    "tolerancia_dias": 5,
-   "ultima_data": "2026-12-08",
+   "ultima_data": "2026-12-09",
    "url": "https://dados.tiagofelicia.pt/data/emissoes/eua_co2.csv"
   },
   {
@@ -2491,7 +2491,7 @@
    "url": "https://dados.tiagofelicia.pt/data/regulado/"
   }
  ],
- "gerado_em": "2026-12-10T05:00:30+00:00",
+ "gerado_em": "2026-12-10T05:01:39+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -2517,7 +2517,7 @@
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 634799567,
+  "bytes": 634799688,
   "datasets": 83,
   "ficheiros": 2508
  }
