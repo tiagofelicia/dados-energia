@@ -1199,7 +1199,7 @@
    "url": "https://dados.tiagofelicia.pt/data/mapas/precos_qh/"
   },
   {
-   "bytes": 5338095,
+   "bytes": 5344929,
    "cadencia": "3x/dia",
    "caminho": "data/mapas/producao/",
    "descricao": "Produção diária por país e tecnologia (GWh) e quota renovável, para 28 países, desde 2026-01.",
@@ -1210,7 +1210,7 @@
    "padrao": "data/mapas/producao/*.json",
    "titulo": "Mix de produção europeu diário",
    "tolerancia_dias": 1,
-   "ultima_data": "2026-12-11",
+   "ultima_data": "2026-12-12",
    "url": "https://dados.tiagofelicia.pt/data/mapas/producao/"
   },
   {
@@ -1239,7 +1239,7 @@
     "Em cada ano, a posição i de cada país é o dia primeiro_dia + i; null = sem valor. Os países sem armazenamento estão em metadata.json → sem_dados.",
     "estado: E estimado, C confirmado, R valor da REN (só Portugal, nos dias que a AGSI ainda não confirmou)."
    ],
-   "bytes": 3032050,
+   "bytes": 3032616,
    "cadencia": "1x/dia",
    "caminho": "data/mapas/reservas-gas/",
    "descricao": "Gás guardado nos armazenamentos subterrâneos de cada país europeu coberto pela GIE AGSI e da UE, por dia de gás, desde 2011: enchimento (%), TWh armazenados e capacidade. Um ficheiro por ano e um metadata.json com o último dia, o mesmo dia de há um ano e o mínimo, a média e o máximo dos cinco anos anteriores. Fonte: GIE AGSI.",
@@ -1250,7 +1250,7 @@
    "padrao": "data/mapas/reservas-gas/*.json",
    "titulo": "Reservas de gás natural na Europa",
    "tolerancia_dias": 4,
-   "ultima_data": "2026-12-08",
+   "ultima_data": "2026-12-09",
    "url": "https://dados.tiagofelicia.pt/data/mapas/reservas-gas/"
   },
   {
@@ -1259,7 +1259,7 @@
     "quotas é o consumo médio diário real de cada país nos últimos 365 dias, a dividir pela soma dos países: serve os dias sem dados (antes de 2026) e os países sem valor num dia.",
     "AL, MK e XK não têm consumo na fonte."
    ],
-   "bytes": 117778,
+   "bytes": 117913,
    "cadencia": "3x/dia",
    "caminho": "data/mapas/consumo_paises.json",
    "descricao": "Consumo de eletricidade por país europeu (GWh/dia), real e previsto para o dia seguinte, e a quota fixa de cada país. Pesa pelo consumo a média europeia do europe-prices. 28 países, desde 2026-01.",
@@ -1269,7 +1269,7 @@
    "id": "mapas-consumo",
    "titulo": "Consumo diário por país",
    "tolerancia_dias": 2,
-   "ultima_data": "2026-12-09",
+   "ultima_data": "2026-12-10",
    "url": "https://dados.tiagofelicia.pt/data/mapas/consumo_paises.json"
   },
   {
@@ -1406,7 +1406,7 @@
     "Uma linha por dia e zona (PT, ES, EU); EU é o agregado da própria AGSI. Portugal só tem valores desde 12/11/2011.",
     "estado: E estimado, C confirmado (a AGSI revê os dias recentes), R valor da REN — só Portugal, nos dias que a AGSI ainda não confirmou."
    ],
-   "bytes": 796009,
+   "bytes": 796186,
    "cadencia": "1x/dia",
    "caminho": "data/gas/reservas_gas.csv",
    "colunas": [
@@ -1424,10 +1424,10 @@
    "formato": "csv",
    "grupo": "gas",
    "id": "gas-reservas",
-   "linhas": 17148,
+   "linhas": 17152,
    "titulo": "Reservas de gás natural de Portugal, de Espanha e da UE",
    "tolerancia_dias": 4,
-   "ultima_data": "2026-12-08",
+   "ultima_data": "2026-12-10",
    "url": "https://dados.tiagofelicia.pt/data/gas/reservas_gas.csv"
   },
   {
@@ -2366,7 +2366,7 @@
     "No OMIE, um quarto de hora conta se o seu dia de mercado já foi leiloado: em hora de Portugal, o último dia publicado acaba às 23:00.",
     "Os blocos que falharam vêm a null e são listados em 'erros'."
    ],
-   "bytes": 22302,
+   "bytes": 22304,
    "cadencia": "a cada actualização",
    "caminho": "data/resumo/resumo_dia.json",
    "descricao": "Para a página Resumo do dia do site, tudo já calculado num só ficheiro (~20 KB): o OMIE PT de hoje, de amanhã e dos últimos 14 dias em hora de Portugal e em hora de mercado (CET), com o OMIE ES do dia de mercado, o contexto desde 2010 e os novos máximos e mínimos quarto-horários; o preço final nos tarifários indexados (mediana e intervalo); Portugal entre as zonas de preço europeias; o índice MIBGAS PT e ES; os futuros OMIP PT e MIBGAS ES do mês, do trimestre e do ano seguintes, com a variação face à sessão anterior e a uma semana; o ERC (último dia, 7 dias, mês e a previsão própria); a produção por fonte do último dia completo da REN (com o perfil quarto-horário, os picos, os recordes desde 2010 e as comparações), as emissões de CO2 e a de hoje até agora, o consumo e o abastecimento; a água nas albufeiras (SNIRH e InfoÁgua); as reservas de gás PT, ES e UE; e os leilões de CO2.",
@@ -2384,7 +2384,7 @@
     "Os dias de 23/10 a 29/11/2026, antes da página, foram reconstruídos com o estado deste repositório no fim de cada dia (o último commit antes da meia-noite de Lisboa). Antes de 23/10/2026 os ficheiros ainda não tinham data_utc e não dá para os reconstruir.",
     "Nesses dias faltam as albufeiras até 30/10 e as reservas de gás até 22/11 (o bloco vem a null e o motivo em 'erros')."
    ],
-   "bytes": 1250799,
+   "bytes": 1250801,
    "cadencia": "1 ficheiro por dia",
    "caminho": "data/resumo/",
    "descricao": "O resumo de cada dia, como ficou na última atualização desse dia, num ficheiro por dia (resumo_AAAA-MM-DD.json), numa pasta por ano, desde 23/10/2026. O mesmo formato do resumo_dia.json.",
@@ -2491,7 +2491,7 @@
    "url": "https://dados.tiagofelicia.pt/data/regulado/"
   }
  ],
- "gerado_em": "2026-12-11T09:47:52+00:00",
+ "gerado_em": "2026-12-11T10:10:22+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -2517,7 +2517,7 @@
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 635709986,
+  "bytes": 635717702,
   "datasets": 83,
   "ficheiros": 2509
  }
