@@ -1537,7 +1537,7 @@
     "A solar é a que entra na rede: o autoconsumo não está aqui.",
     "Os dias da mudança da hora têm 23 e 25 horas; o ficheiro do ano em curso vai até ao último dia completo."
    ],
-   "bytes": 3624450,
+   "bytes": 3625040,
    "cadencia": "1x/dia",
    "caminho": "data/agregados/eolica_solar/",
    "colunas": [
@@ -1553,11 +1553,11 @@
    "padrao": "data/agregados/eolica_solar/eolica_solar_*.csv",
    "titulo": "Eólica e solar hora a hora (REN)",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-12-09",
+   "ultima_data": "2026-12-10",
    "url": "https://dados.tiagofelicia.pt/data/agregados/eolica_solar/"
   },
   {
-   "bytes": 823528,
+   "bytes": 823663,
    "cadencia": "1x/dia",
    "caminho": "data/agregados/",
    "colunas": [
@@ -1592,14 +1592,14 @@
    "padrao": "data/agregados/producao_*.csv",
    "titulo": "Agregados de produção (diário, mensal, anual)",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-12-09",
+   "ultima_data": "2026-12-10",
    "url": "https://dados.tiagofelicia.pt/data/agregados/"
   },
   {
    "avisos": [
     "O bloco 'previsao' NÃO é real: é a previsão própria para os 14 dias seguintes ao último publicado (erc_previsao.py) e o erro dessa previsão em cada antecedência, medido no último ano."
    ],
-   "bytes": 47527,
+   "bytes": 47533,
    "cadencia": "1x/dia",
    "caminho": "data/agregados/erc_resumo.json",
    "descricao": "Encargos de regulação da REN: intervalo publicado, componentes, intervalos dos ficheiros erc_diario/, erc_omie/ e erc_tipo/, grupos e nomes dos tipos de encargo, e a previsão própria para os 14 dias seguintes ao último publicado. Derivado de data/erc/isp/.",
@@ -1617,7 +1617,7 @@
     "Os totais em 'mercado' são por dia de MERCADO (das 23:00 da véspera às 23:00, hora de Portugal); os de 'dias' são por dia em hora de Portugal.",
     "'p' e 'c' só existem desde 2025; 'c' segue a ordem de 'ordem_c'."
    ],
-   "bytes": 767872,
+   "bytes": 767877,
    "cadencia": "1x/dia",
    "caminho": "data/agregados/erc_diario/",
    "descricao": "Totais por dia de mercado (MWh, EUR e EUR por componente) e, por dia em hora de Portugal, ERC, consumo e OMIE PT de cada hora, extremos, fator de perdas e ERC por período horário BTN pesado pelo perfil ERSE BTN C e quota solar de cada hora, desde 14/03/2024. Derivado de data/erc/isp/, data/omie/, data/producao/ e da tabela OMIE_PERDAS_CICLOS do simulador.",
@@ -1636,7 +1636,7 @@
     "Nos dias ainda sem ERC publicado, o ERC é previsão própria (erc_previsao.py); 'erc_previsto' diz quantos quartos de hora do dia o são.",
     "'slots' só aparece nos dias de mudança de hora (92 ou 100 quartos de hora)."
    ],
-   "bytes": 1801443,
+   "bytes": 1801411,
    "cadencia": "1x/dia",
    "caminho": "data/agregados/erc_omie/",
    "descricao": "Por dia e quarto de hora, em hora de Portugal: o OMIE PT, o ERC e o fator de perdas BT da ERSE (desde 2025), desde 14/03/2024. Derivado de data/omie/, data/erc/isp/ e da tabela OMIE_PERDAS_CICLOS do simulador.",
@@ -1655,7 +1655,7 @@
     "Um agente (BRP) pode representar vários comercializadores: as quotas são por agente de mercado, não por marca comercial.",
     "Nos períodos com ERC total ≈ 0 usa-se a quota do agente nesse dia; o brp foi horário até 30/09/2025."
    ],
-   "bytes": 688299,
+   "bytes": 688302,
    "cadencia": "1x/dia",
    "caminho": "data/agregados/agentes/",
    "descricao": "Por dia de mercado, o consumo abastecido e o ERC imputado a cada agente (BRP), e por mês o consumo de cada agente em cada hora, desde 14/03/2024. Consumo = (ERC do agente ÷ ERC total) × consumo do mercado, período a período. Derivado de data/erc/brp/, data/erc/isp/ e data/erc/erc_agentes.csv.",
@@ -1741,7 +1741,7 @@
     "São emissões de CICLO DE VIDA, não diretas: não comparáveis com o Inventário Nacional da APA nem com o indicador da EEA.",
     "Cobre a produção nacional, não o consumo: as importações de Espanha (25% do consumo em 2024) não estão incluídas. A intensidade do consumo, com as importações, está em origem_importacoes_*.csv (desde 2015)."
    ],
-   "bytes": 483150,
+   "bytes": 483228,
    "cadencia": "1x/dia",
    "caminho": "data/emissoes/",
    "colunas": [
@@ -1765,7 +1765,7 @@
    "padrao": "data/emissoes/intensidade_*.csv",
    "titulo": "Intensidade carbónica da produção elétrica",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-12-09",
+   "ultima_data": "2026-12-10",
    "url": "https://dados.tiagofelicia.pt/data/emissoes/"
   },
   {
@@ -2179,7 +2179,7 @@
    "linhas": 13,
    "titulo": "Estimativa própria da eletricidade renovável na conta da meta",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-12-09",
+   "ultima_data": "2026-12-10",
    "url": "https://dados.tiagofelicia.pt/data/renovaveis/estimativa_eletricidade.csv"
   },
   {
@@ -2366,7 +2366,7 @@
     "No OMIE, um quarto de hora conta se o seu dia de mercado já foi leiloado: em hora de Portugal, o último dia publicado acaba às 23:00.",
     "Os blocos que falharam vêm a null e são listados em 'erros'."
    ],
-   "bytes": 22304,
+   "bytes": 22302,
    "cadencia": "a cada actualização",
    "caminho": "data/resumo/resumo_dia.json",
    "descricao": "Para a página Resumo do dia do site, tudo já calculado num só ficheiro (~20 KB): o OMIE PT de hoje, de amanhã e dos últimos 14 dias em hora de Portugal e em hora de mercado (CET), com o OMIE ES do dia de mercado, o contexto desde 2010 e os novos máximos e mínimos quarto-horários; o preço final nos tarifários indexados (mediana e intervalo); Portugal entre as zonas de preço europeias; o índice MIBGAS PT e ES; os futuros OMIP PT e MIBGAS ES do mês, do trimestre e do ano seguintes, com a variação face à sessão anterior e a uma semana; o ERC (último dia, 7 dias, mês e a previsão própria); a produção por fonte do último dia completo da REN (com o perfil quarto-horário, os picos, os recordes desde 2010 e as comparações), as emissões de CO2 e a de hoje até agora, o consumo e o abastecimento; a água nas albufeiras (SNIRH e InfoÁgua); as reservas de gás PT, ES e UE; e os leilões de CO2.",
@@ -2384,7 +2384,7 @@
     "Os dias de 23/10 a 29/11/2026, antes da página, foram reconstruídos com o estado deste repositório no fim de cada dia (o último commit antes da meia-noite de Lisboa). Antes de 23/10/2026 os ficheiros ainda não tinham data_utc e não dá para os reconstruir.",
     "Nesses dias faltam as albufeiras até 30/10 e as reservas de gás até 22/11 (o bloco vem a null e o motivo em 'erros')."
    ],
-   "bytes": 1250801,
+   "bytes": 1250799,
    "cadencia": "1 ficheiro por dia",
    "caminho": "data/resumo/",
    "descricao": "O resumo de cada dia, como ficou na última atualização desse dia, num ficheiro por dia (resumo_AAAA-MM-DD.json), numa pasta por ano, desde 23/10/2026. O mesmo formato do resumo_dia.json.",
@@ -2491,7 +2491,7 @@
    "url": "https://dados.tiagofelicia.pt/data/regulado/"
   }
  ],
- "gerado_em": "2026-12-11T09:46:08+00:00",
+ "gerado_em": "2026-12-11T09:47:52+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -2517,7 +2517,7 @@
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 635709205,
+  "bytes": 635709986,
   "datasets": 83,
   "ficheiros": 2509
  }
