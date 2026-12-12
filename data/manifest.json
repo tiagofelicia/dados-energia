@@ -1537,7 +1537,7 @@
     "A solar é a que entra na rede: o autoconsumo não está aqui.",
     "Os dias da mudança da hora têm 23 e 25 horas; o ficheiro do ano em curso vai até ao último dia completo."
    ],
-   "bytes": 3625040,
+   "bytes": 3625642,
    "cadencia": "1x/dia",
    "caminho": "data/agregados/eolica_solar/",
    "colunas": [
@@ -1553,11 +1553,11 @@
    "padrao": "data/agregados/eolica_solar/eolica_solar_*.csv",
    "titulo": "Eólica e solar hora a hora (REN)",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-12-10",
+   "ultima_data": "2026-12-11",
    "url": "https://dados.tiagofelicia.pt/data/agregados/eolica_solar/"
   },
   {
-   "bytes": 823663,
+   "bytes": 823797,
    "cadencia": "1x/dia",
    "caminho": "data/agregados/",
    "colunas": [
@@ -1592,7 +1592,7 @@
    "padrao": "data/agregados/producao_*.csv",
    "titulo": "Agregados de produção (diário, mensal, anual)",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-12-10",
+   "ultima_data": "2026-12-11",
    "url": "https://dados.tiagofelicia.pt/data/agregados/"
   },
   {
@@ -1741,7 +1741,7 @@
     "São emissões de CICLO DE VIDA, não diretas: não comparáveis com o Inventário Nacional da APA nem com o indicador da EEA.",
     "Cobre a produção nacional, não o consumo: as importações de Espanha (25% do consumo em 2024) não estão incluídas. A intensidade do consumo, com as importações, está em origem_importacoes_*.csv (desde 2015)."
    ],
-   "bytes": 483229,
+   "bytes": 483305,
    "cadencia": "1x/dia",
    "caminho": "data/emissoes/",
    "colunas": [
@@ -1765,7 +1765,7 @@
    "padrao": "data/emissoes/intensidade_*.csv",
    "titulo": "Intensidade carbónica da produção elétrica",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-12-10",
+   "ultima_data": "2026-12-11",
    "url": "https://dados.tiagofelicia.pt/data/emissoes/"
   },
   {
@@ -2179,7 +2179,7 @@
    "linhas": 13,
    "titulo": "Estimativa própria da eletricidade renovável na conta da meta",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-12-10",
+   "ultima_data": "2026-12-11",
    "url": "https://dados.tiagofelicia.pt/data/renovaveis/estimativa_eletricidade.csv"
   },
   {
@@ -2491,7 +2491,7 @@
    "url": "https://dados.tiagofelicia.pt/data/regulado/"
   }
  ],
- "gerado_em": "2026-12-12T10:44:55+00:00",
+ "gerado_em": "2026-12-12T11:18:46+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -2517,7 +2517,7 @@
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 636474038,
+  "bytes": 636474850,
   "datasets": 83,
   "ficheiros": 2510
  }
