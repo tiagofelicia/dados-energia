@@ -122,7 +122,14 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      # continue-on-error: uma secção do gerar_hoje.py que falhe não pode travar o
+      # resumo, o manifesto e o commit do que correu bem (a 12/12/2026 a produção
+      # rebentou e, com ela, os preços reais de amanhã ficaram por publicar). O
+      # script grava o que pode e só sai com erro no fim; a corrida fica vermelha
+      # no último passo, "Assinalar a falha do hoje.json".
       - name: Gerar hoje.json
+        id: hoje
+        continue-on-error: true
         run: |
           # set -o pipefail: sem isto o exit code passa a ser o do tee e uma
           # falha do script daria um step verde.
@@ -176,3 +183,11 @@ jobs:
           name: log-hoje
           path: logs/hoje.log
           retention-days: 30
+
+      # Depois de tudo gravado e enviado: o continue-on-error do "Gerar hoje.json"
+      # deixaria a corrida verde, e uma falha que não se vê não se corrige.
+      - name: Assinalar a falha do hoje.json
+        if: steps.hoje.outcome == 'failure'
+        run: |
+          echo "::error::O gerar_hoje.py falhou numa ou mais secções (ver as anotações e o artefacto log-hoje). O resto foi gravado."
+          exit 1
