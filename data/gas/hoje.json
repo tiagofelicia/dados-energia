@@ -1,7 +1,7 @@
 {
  "data": "2026-12-11",
- "dias_atraso": 0,
- "e_hoje": true,
+ "dias_atraso": 1,
+ "e_hoje": false,
  "es": {
   "max_30d": 90.58,
   "max_30d_dia": "2026-11-14",
@@ -14,7 +14,7 @@
   "var_dia_pct": 0.92
  },
  "fonte": "MIBGAS (mercado ibérico de gás natural)",
- "gerado_em": "2026-12-11T23:32:14+00:00",
+ "gerado_em": "2026-12-12T00:13:01+00:00",
  "pt": {
   "max_30d": 93.54,
   "max_30d_dia": "2026-11-14",
