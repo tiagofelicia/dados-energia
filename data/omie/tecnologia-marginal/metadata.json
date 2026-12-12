@@ -1,6 +1,6 @@
 {
- "ultima_data": "2026-09-11",
- "ultima_data_pt": "2026-09-10",
+ "ultima_data": "2026-09-12",
+ "ultima_data_pt": "2026-09-11",
  "primeira_data": "2018-01-01",
  "dias_em_falta": [],
  "resumos": {
@@ -166,7 +166,7 @@
    "PT": 0.5
   },
   "2026": {
-   "ES": 1.0,
+   "ES": 0.9,
    "PT": 0.9
   }
  },
