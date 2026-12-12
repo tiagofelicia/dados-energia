@@ -72,6 +72,7 @@ import csv
 import json
 import os
 import sys
+import traceback
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -275,14 +276,24 @@ def gerar_producao(alvo):
     # Mesmo critério do OMIE: o fallback não salta para um dia futuro.
     dia = alvo if alvo in disponiveis else max(
         (d for d in disponiveis if d <= alvo), default=disponiveis[0])
-    g = bruto[bruto["_d"] == dia].copy()
 
     # O dia em curso traz sempre 96 intervalos, mas a partir da hora da recolha
     # as fontes despacháveis vêm a zero. Aqui NÃO se exclui o dia — o ponto do
     # ficheiro é mostrá-lo — mas trunca-se no último intervalo reportado, para
     # que o resumo e o bloco "agora" não descrevam um sistema que não existe
     # (ex.: 100 % renovável com 815 MW contra 6 072 MW de consumo).
-    n_real = intervalos_reportados(g)
+    # Um dia sem NENHUM intervalo reportado não tem "agora" nem resumo: recua-se
+    # para o dia anterior, e o "dias_atraso" di-lo. Sem isto a série ficava vazia
+    # e o s.iloc[-1] lá em baixo rebentava (12/12/2026).
+    for dia in [d for d in disponiveis if d <= dia][::-1]:
+        g = bruto[bruto["_d"] == dia].copy()
+        n_real = intervalos_reportados(g)
+        if n_real > 0:
+            break
+        print(f"  ⚠️  {dia}: nenhum intervalo reportado pela REN — a recuar um dia.")
+    else:
+        print("  ⚠️  nenhum dia com intervalos reportados — a saltar produção.")
+        return None
     n_total = len(g)
     if n_real < n_total:
         print(f"  ✂️  {n_total - n_real} intervalos ainda não reportados pela REN "
@@ -499,8 +510,7 @@ def main():
             return ""
         return f"  (atraso de {n} dia{'' if n == 1 else 's'})"
 
-    if quer("omie"):
-        print("\n🔌 OMIE")
+    def omie():
         d = gerar_omie(alvo)
         if d:
             print(f"   {d['hoje']['data']} · média PT {d['hoje']['pt']['medio']}"
@@ -511,8 +521,7 @@ def main():
                 print(f"   {am['data']} · média PT {am['pt']['medio']} EUR/MWh · {origem}")
             gravar(d, os.path.join(PASTA_OMIE, "hoje.json"))
 
-    if quer("producao"):
-        print("\n⚡ Produção")
+    def producao():
         d = gerar_producao(alvo)
         if d:
             r = d.get("resumo") or {}
@@ -521,8 +530,7 @@ def main():
                   f"renovável {r.get('perc_renovavel')}%{nota_atraso(d)}")
             gravar(d, os.path.join(PASTA_PROD, "hoje.json"))
 
-    if quer("gas"):
-        print("\n🔥 Gás (MIBGAS)")
+    def gas():
         d = gerar_gas(alvo)
         if d:
             pt, es = d.get("pt") or {}, d.get("es") or {}
@@ -531,7 +539,33 @@ def main():
                   f" · média 30d {pt.get('media_30d')}{nota_atraso(d)}")
             gravar(d, os.path.join(PASTA_GAS, "hoje.json"))
 
+    # As três secções são independentes: uma que falhe (a 12/12/2026 foi a
+    # produção) não pode impedir as outras de gravar — antes, um erro na produção
+    # deixava também o gás por fazer e, no workflow, travava o resumo, o manifesto
+    # e o commit do OMIE (os preços reais de amanhã não chegavam ao hoje.json).
+    # A falha não fica calada: o erro vai para o log e para as anotações da
+    # corrida, e o script sai com código 1 no fim, depois de gravar o que pôde.
+    falhas = []
+    for nome, titulo, fn in (("omie", "🔌 OMIE", omie),
+                             ("producao", "⚡ Produção", producao),
+                             ("gas", "🔥 Gás (MIBGAS)", gas)):
+        if not quer(nome):
+            continue
+        print(f"\n{titulo}")
+        try:
+            fn()
+        except Exception as e:  # noqa: BLE001 — qualquer erro de uma secção
+            falhas.append(nome)
+            sys.stdout.flush()
+            traceback.print_exc()
+            sys.stderr.flush()
+            msg = f"{type(e).__name__}: {e}".replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+            print(f"::error title=gerar_hoje.py ({nome})::{msg}")
+
     print()
+    if falhas:
+        print(f"❌ Falhou: {', '.join(falhas)}. As outras secções foram gravadas.")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

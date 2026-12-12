@@ -105,11 +105,21 @@ def intervalos_reportados(g):
     """Quantos intervalos do início do dia estão realmente reportados.
 
     Devolve len(g) quando o dia está completo.
+
+    Os intervalos por reportar são sempre uma CAUDA: a partir da hora da recolha
+    as fontes despacháveis vêm a zero e o balanço deixa de fechar até ao fim do
+    dia. Por isso conta-se até ao ÚLTIMO intervalo que fecha, e não até ao
+    primeiro que não fecha. Um intervalo isolado fora da tolerância é um dado
+    publicado pela REN com um desvio, não o fim dos dados: a 12/12/2026 o
+    00:00-00:15 veio com 224 MW e os seguintes com ~20 MW, e contar até ao
+    primeiro dava zero intervalos (o gerar_hoje.py rebentou o dia todo). Em 2026
+    houve mais três dias com um intervalo assim, a meio do dia (23/07, 02/08 e
+    07/10), e cada um ficava cortado nesse ponto enquanto foi o último dia.
     """
     if g.empty:
         return 0
-    mau = _desvio_balanco(g).reset_index(drop=True) > TOLERANCIA_BALANCO_MW
-    return int(mau.idxmax()) if mau.any() else len(g)
+    bom = _desvio_balanco(g).reset_index(drop=True) <= TOLERANCIA_BALANCO_MW
+    return int(bom[bom].index[-1]) + 1 if bom.any() else 0
 
 
 def cortar_dia_incompleto(df, verboso=True):
