@@ -1537,7 +1537,7 @@
     "A solar é a que entra na rede: o autoconsumo não está aqui.",
     "Os dias da mudança da hora têm 23 e 25 horas; o ficheiro do ano em curso vai até ao último dia completo."
    ],
-   "bytes": 3626227,
+   "bytes": 3626794,
    "cadencia": "1x/dia",
    "caminho": "data/agregados/eolica_solar/",
    "colunas": [
@@ -1553,11 +1553,11 @@
    "padrao": "data/agregados/eolica_solar/eolica_solar_*.csv",
    "titulo": "Eólica e solar hora a hora (REN)",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-12-12",
+   "ultima_data": "2026-12-13",
    "url": "https://dados.tiagofelicia.pt/data/agregados/eolica_solar/"
   },
   {
-   "bytes": 823939,
+   "bytes": 824066,
    "cadencia": "1x/dia",
    "caminho": "data/agregados/",
    "colunas": [
@@ -1592,7 +1592,7 @@
    "padrao": "data/agregados/producao_*.csv",
    "titulo": "Agregados de produção (diário, mensal, anual)",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-12-12",
+   "ultima_data": "2026-12-13",
    "url": "https://dados.tiagofelicia.pt/data/agregados/"
   },
   {
@@ -1741,7 +1741,7 @@
     "São emissões de CICLO DE VIDA, não diretas: não comparáveis com o Inventário Nacional da APA nem com o indicador da EEA.",
     "Cobre a produção nacional, não o consumo: as importações de Espanha (25% do consumo em 2024) não estão incluídas. A intensidade do consumo, com as importações, está em origem_importacoes_*.csv (desde 2015)."
    ],
-   "bytes": 483381,
+   "bytes": 483455,
    "cadencia": "1x/dia",
    "caminho": "data/emissoes/",
    "colunas": [
@@ -1765,7 +1765,7 @@
    "padrao": "data/emissoes/intensidade_*.csv",
    "titulo": "Intensidade carbónica da produção elétrica",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-12-12",
+   "ultima_data": "2026-12-13",
    "url": "https://dados.tiagofelicia.pt/data/emissoes/"
   },
   {
@@ -2154,7 +2154,7 @@
     "É uma previsão própria, não o valor oficial: de 2014 a 2025, com o ano anterior como base, falhou o oficial em 0,7 pontos em média (no máximo 1,5).",
     "Num ano a meio, só é fiável a partir de 30 de setembro (coluna fiavel): o inverno pesa muito, e até março falha 13 pontos em média."
    ],
-   "bytes": 948,
+   "bytes": 947,
    "cadencia": "diária",
    "caminho": "data/renovaveis/estimativa_eletricidade.csv",
    "colunas": [
@@ -2179,7 +2179,7 @@
    "linhas": 13,
    "titulo": "Estimativa própria da eletricidade renovável na conta da meta",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-12-12",
+   "ultima_data": "2026-12-13",
    "url": "https://dados.tiagofelicia.pt/data/renovaveis/estimativa_eletricidade.csv"
   },
   {
@@ -2366,7 +2366,7 @@
     "No OMIE, um quarto de hora conta se o seu dia de mercado já foi leiloado: em hora de Portugal, o último dia publicado acaba às 23:00.",
     "Os blocos que falharam vêm a null e são listados em 'erros'."
    ],
-   "bytes": 21973,
+   "bytes": 21972,
    "cadencia": "a cada actualização",
    "caminho": "data/resumo/resumo_dia.json",
    "descricao": "Para a página Resumo do dia do site, tudo já calculado num só ficheiro (~20 KB): o OMIE PT de hoje, de amanhã e dos últimos 14 dias em hora de Portugal e em hora de mercado (CET), com o OMIE ES do dia de mercado, o contexto desde 2010 e os novos máximos e mínimos quarto-horários; o preço final nos tarifários indexados (mediana e intervalo); Portugal entre as zonas de preço europeias; o índice MIBGAS PT e ES; os futuros OMIP PT e MIBGAS ES do mês, do trimestre e do ano seguintes, com a variação face à sessão anterior e a uma semana; o ERC (último dia, 7 dias, mês e a previsão própria); a produção por fonte do último dia completo da REN (com o perfil quarto-horário, os picos, os recordes desde 2010 e as comparações), as emissões de CO2 e a de hoje até agora, o consumo e o abastecimento; a água nas albufeiras (SNIRH e InfoÁgua); as reservas de gás PT, ES e UE; e os leilões de CO2.",
@@ -2384,7 +2384,7 @@
     "Os dias de 23/10 a 29/11/2026, antes da página, foram reconstruídos com o estado deste repositório no fim de cada dia (o último commit antes da meia-noite de Lisboa). Antes de 23/10/2026 os ficheiros ainda não tinham data_utc e não dá para os reconstruir.",
     "Nesses dias faltam as albufeiras até 30/10 e as reservas de gás até 22/11 (o bloco vem a null e o motivo em 'erros')."
    ],
-   "bytes": 1331535,
+   "bytes": 1331534,
    "cadencia": "1 ficheiro por dia",
    "caminho": "data/resumo/",
    "descricao": "O resumo de cada dia, como ficou na última atualização desse dia, num ficheiro por dia (resumo_AAAA-MM-DD.json), numa pasta por ano, desde 23/10/2026. O mesmo formato do resumo_dia.json.",
@@ -2491,7 +2491,7 @@
    "url": "https://dados.tiagofelicia.pt/data/regulado/"
   }
  ],
- "gerado_em": "2026-12-14T09:21:27+00:00",
+ "gerado_em": "2026-12-14T09:36:43+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -2517,7 +2517,7 @@
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 638148470,
+  "bytes": 638149235,
   "datasets": 83,
   "ficheiros": 2543
  }
