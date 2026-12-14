@@ -1,12 +1,12 @@
 {
   "al": {
-    "actualizado_em": "2026-12-13T16:41:30+00:00",
+    "actualizado_em": "2026-12-14T02:30:05+00:00",
     "eic": "10YAL-KESH-----5",
     "ultima_iso_week": 51,
     "ultima_iso_year": 2026
   },
   "at": {
-    "actualizado_em": "2026-12-13T14:08:20+00:00",
+    "actualizado_em": "2026-12-14T00:41:25+00:00",
     "eic": "10YAT-APG------L",
     "ultima_iso_week": 51,
     "ultima_iso_year": 2026
@@ -24,7 +24,7 @@
     "ultima_iso_year": 2026
   },
   "bg": {
-    "actualizado_em": "2026-12-13T14:18:08+00:00",
+    "actualizado_em": "2026-12-14T00:47:22+00:00",
     "eic": "10YCA-BULGARIA-R",
     "ultima_iso_week": 51,
     "ultima_iso_year": 2026
@@ -36,13 +36,13 @@
     "ultima_iso_year": 2026
   },
   "cy": {
-    "actualizado_em": "2026-12-13T16:50:30+00:00",
+    "actualizado_em": "2026-12-14T02:36:47+00:00",
     "eic": "10YCY-1001A0003J",
     "ultima_iso_week": 51,
     "ultima_iso_year": 2026
   },
   "cz": {
-    "actualizado_em": "2026-12-13T14:27:27+00:00",
+    "actualizado_em": "2026-12-14T00:55:04+00:00",
     "eic": "10YCZ-CEPS-----N",
     "ultima_iso_week": 51,
     "ultima_iso_year": 2026
@@ -54,7 +54,7 @@
     "ultima_iso_year": 2026
   },
   "dk": {
-    "actualizado_em": "2026-12-13T14:37:41+00:00",
+    "actualizado_em": "2026-12-14T00:55:47+00:00",
     "eic": "10YDK-1--------W",
     "ultima_iso_week": 51,
     "ultima_iso_year": 2026
@@ -66,7 +66,7 @@
     "ultima_iso_year": 2026
   },
   "es": {
-    "actualizado_em": "2026-12-14T00:11:08+00:00",
+    "actualizado_em": "2026-12-14T01:00:00+00:00",
     "eic": "10YES-REE------0",
     "ultima_iso_week": 51,
     "ultima_iso_year": 2026
@@ -78,7 +78,7 @@
     "ultima_iso_year": 2026
   },
   "fr": {
-    "actualizado_em": "2026-12-13T14:53:07+00:00",
+    "actualizado_em": "2026-12-14T01:13:14+00:00",
     "eic": "10YFR-RTE------C",
     "ultima_iso_week": 51,
     "ultima_iso_year": 2026
@@ -96,7 +96,7 @@
     "ultima_iso_year": 2026
   },
   "hr": {
-    "actualizado_em": "2026-12-13T15:02:45+00:00",
+    "actualizado_em": "2026-12-14T01:20:26+00:00",
     "eic": "10YHR-HEP------M",
     "ultima_iso_week": 51,
     "ultima_iso_year": 2026
@@ -108,7 +108,7 @@
     "ultima_iso_year": 2026
   },
   "ie": {
-    "actualizado_em": "2026-12-13T15:13:34+00:00",
+    "actualizado_em": "2026-12-14T01:24:16+00:00",
     "eic": "10Y1001A1001A59C",
     "ultima_iso_week": 51,
     "ultima_iso_year": 2026
@@ -120,7 +120,7 @@
     "ultima_iso_year": 2026
   },
   "lt": {
-    "actualizado_em": "2026-12-13T15:25:10+00:00",
+    "actualizado_em": "2026-12-14T01:29:42+00:00",
     "eic": "10YLT-1001A0008Q",
     "ultima_iso_week": 51,
     "ultima_iso_year": 2026
@@ -132,13 +132,13 @@
     "ultima_iso_year": 2026
   },
   "md": {
-    "actualizado_em": "2026-12-13T16:53:25+00:00",
+    "actualizado_em": "2026-12-14T02:39:33+00:00",
     "eic": "10Y1001A1001A990",
     "ultima_iso_week": 51,
     "ultima_iso_year": 2026
   },
   "me": {
-    "actualizado_em": "2026-12-13T15:35:22+00:00",
+    "actualizado_em": "2026-12-14T01:37:41+00:00",
     "eic": "10YCS-CG-TSO---S",
     "ultima_iso_week": 51,
     "ultima_iso_year": 2026
@@ -156,7 +156,7 @@
     "ultima_iso_year": 2026
   },
   "no": {
-    "actualizado_em": "2026-12-13T15:49:02+00:00",
+    "actualizado_em": "2026-12-14T01:47:55+00:00",
     "eic": "10YNO-1--------2",
     "ultima_iso_week": 51,
     "ultima_iso_year": 2026
@@ -168,7 +168,7 @@
     "ultima_iso_year": 2026
   },
   "pt": {
-    "actualizado_em": "2026-12-14T00:03:52+00:00",
+    "actualizado_em": "2026-12-14T01:54:35+00:00",
     "eic": "10YPT-REN------W",
     "ultima_iso_week": 51,
     "ultima_iso_year": 2026
@@ -180,7 +180,7 @@
     "ultima_iso_year": 2026
   },
   "rs": {
-    "actualizado_em": "2026-12-13T16:17:16+00:00",
+    "actualizado_em": "2026-12-14T02:17:52+00:00",
     "eic": "10YCS-SERBIATSOV",
     "ultima_iso_week": 51,
     "ultima_iso_year": 2026
@@ -192,7 +192,7 @@
     "ultima_iso_year": 2026
   },
   "si": {
-    "actualizado_em": "2026-12-13T16:34:05+00:00",
+    "actualizado_em": "2026-12-14T02:28:27+00:00",
     "eic": "10YSI-ELES-----O",
     "ultima_iso_week": 51,
     "ultima_iso_year": 2026
@@ -204,7 +204,7 @@
     "ultima_iso_year": 2026
   },
   "xk": {
-    "actualizado_em": "2026-12-13T16:44:42+00:00",
+    "actualizado_em": "2026-12-14T02:33:37+00:00",
     "eic": "10Y1001C--00100H",
     "ultima_iso_week": 51,
     "ultima_iso_year": 2026
