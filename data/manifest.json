@@ -250,7 +250,7 @@
    "id": "omie-records",
    "titulo": "Recordes OMIE",
    "tolerancia_dias": 2,
-   "ultima_data": "2026-12-14",
+   "ultima_data": "2026-12-15",
    "url": "https://dados.tiagofelicia.pt/data/omie/records_omie.json"
   },
   {
@@ -2491,7 +2491,7 @@
    "url": "https://dados.tiagofelicia.pt/data/regulado/"
   }
  ],
- "gerado_em": "2026-12-15T10:11:37+00:00",
+ "gerado_em": "2026-12-15T10:12:33+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
