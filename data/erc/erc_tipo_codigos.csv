@@ -84,5 +84,6 @@ APAGAOPIBC2,APAGAO,Apagão 28 de abril 2025 - Acerto e Reposição,PIBCI 2ª Ses
 APAGAOPIBC3,APAGAO,Apagão 28 de abril 2025 - Acerto e Reposição,PIBCI 3ª Sessão,April 28 2025 Blackout - Settlement and Restoration,PIBCI 3ª Session,
 APAGAOPBCIC,APAGAO,Apagão 28 de abril 2025 - Acerto e Reposição,PIBCIC,April 28 2025 Blackout - Settlement and Restoration,PIBCIC,
 APAGAOREPOS,APAGAO,Apagão 28 de abril 2025 - Acerto e Reposição,Reposição,April 28 2025 Blackout - Settlement and Restoration,Restoration,
-CURTLMENRG,CURTLM,Redução de Geração (Curtailment) - Energia Mobilizada,,Generation Curtailment – Mobilised Energy,,MWh
-CURTLMINC,CURTLM,Redução de Geração (Curtailment) - Incumprimentos,,Generation Curtailment – Non-compliance,,MWh
+CURTLMENRG,CURTLM,Redução de Geração (Curtailment),Energia Mobilizada,Generation Curtailment,Mobilised Energy,MWh
+CURTLMINC,CURTLM,Redução de Geração (Curtailment),Incumprimentos,Generation Curtailment,Non-compliance,MWh
+CURTLM,CURTLM,Compensação Tarifas de Acesso às Redes - Diretiva ERSE 5/2026,,Network Access Tariff Compensation - ERSE Directive 5/2026,,MWh
