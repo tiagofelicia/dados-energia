@@ -29,3 +29,6 @@ Endesa_Gas_A4,0.067911
 GE_Gas_(1+Perdas),1.036
 GE_Gas_QTarifa,0.01074
 GE_Gas_CG,0.06
+TAR_Seguinte_Em_Vigor,01/01/2027
+TAR_Seguinte_Mostrar_Desde,12/16/2026
+TAR_Seguinte_Forcar,
