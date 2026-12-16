@@ -1599,7 +1599,7 @@
    "avisos": [
     "O bloco 'previsao' NÃO é real: é a previsão própria para os 14 dias seguintes ao último publicado (erc_previsao.py) e o erro dessa previsão em cada antecedência, medido no último ano."
    ],
-   "bytes": 47611,
+   "bytes": 47710,
    "cadencia": "1x/dia",
    "caminho": "data/agregados/erc_resumo.json",
    "descricao": "Encargos de regulação da REN: intervalo publicado, componentes, intervalos dos ficheiros erc_diario/, erc_omie/ e erc_tipo/, grupos e nomes dos tipos de encargo, e a previsão própria para os 14 dias seguintes ao último publicado. Derivado de data/erc/isp/.",
@@ -1693,7 +1693,7 @@
     "Lista plana por dia: [quartos de hora, i, EUR, quantidade, …], com i = posição do código em 'codigos'; nomes, unidades e grupos em erc_resumo.json → tipos.",
     "EUR positivo = custo, negativo = receita. A soma dos códigos de um dia dá a soma das componentes; o total publicado fica abaixo dela nalguns quartos de hora, na fonte."
    ],
-   "bytes": 594685,
+   "bytes": 594807,
    "cadencia": "1x/dia",
    "caminho": "data/agregados/erc_tipo/",
    "descricao": "Por dia de mercado, o valor (EUR) e a quantidade (MWh ou MW) de cada código da vista Tipo da REN: restrições técnicas, bandas e energia de reserva, desvios, incumprimentos e outros serviços, desde 14/03/2024. Derivado de data/erc/tipo/.",
@@ -2491,7 +2491,7 @@
    "url": "https://dados.tiagofelicia.pt/data/regulado/"
   }
  ],
- "gerado_em": "2026-12-16T09:46:11+00:00",
+ "gerado_em": "2026-12-16T09:47:51+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -2517,7 +2517,7 @@
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 640624048,
+  "bytes": 640624269,
   "datasets": 83,
   "ficheiros": 2548
  }
