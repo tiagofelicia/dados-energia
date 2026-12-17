@@ -2202,7 +2202,7 @@
     "A chave é (data_iso, periodo). Nos dias de mudança de hora o 'intervalo' repete-se ou salta; o 'data_utc' não.",
     "Em 137 períodos de 18 dias (fevereiro de 2026 e 09/05/2026) o erc_total_eur publicado pela REN fica abaixo da soma das componentes (241 371 EUR no conjunto). Os valores são guardados como a fonte os dá; nos restantes períodos a diferença é de arredondamento (< 0,01 EUR)."
    ],
-   "bytes": 13954515,
+   "bytes": 13970483,
    "cadencia": "2x/dia (num PC em Portugal)",
    "caminho": "data/erc/isp/",
    "colunas": [
@@ -2242,7 +2242,7 @@
    ],
    "titulo": "Encargos de regulação (ERC) — por período",
    "tolerancia_dias": 5,
-   "ultima_data": "2026-12-13",
+   "ultima_data": "2026-12-14",
    "url": "https://dados.tiagofelicia.pt/data/erc/isp/"
   },
   {
@@ -2287,7 +2287,7 @@
    "avisos": [
     "A unidade da quantidade varia com o código (MWh para energia, MW para banda): ver a coluna 'unidade' do dicionário."
    ],
-   "bytes": 74441451,
+   "bytes": 74674433,
    "cadencia": "2x/dia (num PC em Portugal)",
    "caminho": "data/erc/tipo/",
    "colunas": [
@@ -2312,11 +2312,11 @@
    ],
    "titulo": "Encargos de regulação (ERC) — por tipo de encargo",
    "tolerancia_dias": 5,
-   "ultima_data": "2026-12-13",
+   "ultima_data": "2026-12-14",
    "url": "https://dados.tiagofelicia.pt/data/erc/tipo/"
   },
   {
-   "bytes": 10409,
+   "bytes": 10557,
    "cadencia": "quando há tipos novos",
    "caminho": "data/erc/erc_tipo_codigos.csv",
    "colunas": [
@@ -2333,7 +2333,7 @@
    "formato": "csv",
    "grupo": "erc",
    "id": "erc-codigos",
-   "linhas": 88,
+   "linhas": 89,
    "titulo": "Encargos de regulação (ERC) — códigos dos tipos de encargo",
    "tolerancia_dias": 400,
    "ultima_data": null,
@@ -2491,7 +2491,7 @@
    "url": "https://dados.tiagofelicia.pt/data/regulado/"
   }
  ],
- "gerado_em": "2026-12-17T10:17:27+00:00",
+ "gerado_em": "2026-12-17T10:42:35+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -2517,7 +2517,7 @@
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 641353226,
+  "bytes": 641602324,
   "datasets": 83,
   "ficheiros": 2549
  }
