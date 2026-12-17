@@ -518,7 +518,7 @@
    "url": "https://dados.tiagofelicia.pt/data/producao/producao_bombagem_diaria.csv"
   },
   {
-   "bytes": 27271,
+   "bytes": 27315,
    "cadencia": "3x/semana",
    "caminho": "data/producao/albufeiras_semanal.csv",
    "colunas": [
@@ -533,10 +533,10 @@
    "formato": "csv",
    "grupo": "producao",
    "id": "producao-albufeiras",
-   "linhas": 623,
+   "linhas": 624,
    "titulo": "Albufeiras — energia guardada por semana",
    "tolerancia_dias": 21,
-   "ultima_data": "2026-11-30",
+   "ultima_data": "2026-12-07",
    "url": "https://dados.tiagofelicia.pt/data/producao/albufeiras_semanal.csv"
   },
   {
@@ -2491,7 +2491,7 @@
    "url": "https://dados.tiagofelicia.pt/data/regulado/"
   }
  ],
- "gerado_em": "2026-12-17T14:17:28+00:00",
+ "gerado_em": "2026-12-17T14:23:51+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -2517,7 +2517,7 @@
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 641732500,
+  "bytes": 641732544,
   "datasets": 83,
   "ficheiros": 2549
  }
