@@ -20,11 +20,11 @@
  "fonte": "GIE AGSI (Gas Infrastructure Europe); Portugal: REN nos dias que a AGSI ainda não confirmou (estado R)",
  "paises": {
   "AT": {
-   "armazenado_twh": 51.725,
+   "armazenado_twh": 51.7167,
    "capacidade_twh": 100.2789,
-   "cheio_pct": 51.58,
+   "cheio_pct": 51.57,
    "data": "2026-12-18",
-   "estado": "E",
+   "estado": "C",
    "ha_um_ano_data": "2025-12-18",
    "ha_um_ano_pct": 69.29,
    "max_5a_pct": 92.29,
@@ -33,11 +33,11 @@
    "primeiro_dia": "2011-01-01"
   },
   "BE": {
-   "armazenado_twh": 4.4052,
+   "armazenado_twh": 4.4413,
    "capacidade_twh": 7.61,
-   "cheio_pct": 57.89,
+   "cheio_pct": 58.36,
    "data": "2026-12-18",
-   "estado": "E",
+   "estado": "C",
    "ha_um_ano_data": "2025-12-18",
    "ha_um_ano_pct": 65.24,
    "max_5a_pct": 80.5,
@@ -46,11 +46,11 @@
    "primeiro_dia": "2011-01-01"
   },
   "BG": {
-   "armazenado_twh": 3.9245,
+   "armazenado_twh": 3.9246,
    "capacidade_twh": 7.02,
-   "cheio_pct": 55.9,
+   "cheio_pct": 55.91,
    "data": "2026-12-18",
-   "estado": "E",
+   "estado": "C",
    "ha_um_ano_data": "2025-12-18",
    "ha_um_ano_pct": 75.66,
    "max_5a_pct": 85.11,
@@ -59,11 +59,11 @@
    "primeiro_dia": "2011-01-01"
   },
   "CZ": {
-   "armazenado_twh": 23.7425,
+   "armazenado_twh": 23.781,
    "capacidade_twh": 45.3059,
-   "cheio_pct": 52.4,
+   "cheio_pct": 52.49,
    "data": "2026-12-18",
-   "estado": "E",
+   "estado": "C",
    "ha_um_ano_data": "2025-12-18",
    "ha_um_ano_pct": 76.26,
    "max_5a_pct": 89.54,
@@ -72,9 +72,9 @@
    "primeiro_dia": "2011-01-01"
   },
   "DE": {
-   "armazenado_twh": 109.8926,
+   "armazenado_twh": 110.0926,
    "capacidade_twh": 247.3563,
-   "cheio_pct": 44.43,
+   "cheio_pct": 44.51,
    "data": "2026-12-18",
    "estado": "E",
    "ha_um_ano_data": "2025-12-18",
@@ -85,11 +85,11 @@
    "primeiro_dia": "2011-01-01"
   },
   "DK": {
-   "armazenado_twh": 6.0175,
+   "armazenado_twh": 5.9901,
    "capacidade_twh": 8.19,
-   "cheio_pct": 73.47,
+   "cheio_pct": 73.14,
    "data": "2026-12-18",
-   "estado": "E",
+   "estado": "C",
    "ha_um_ano_data": "2025-12-18",
    "ha_um_ano_pct": 53.68,
    "max_5a_pct": 89.43,
@@ -111,9 +111,9 @@
    "primeiro_dia": "2011-01-01"
   },
   "EU": {
-   "armazenado_twh": 631.5745,
+   "armazenado_twh": 632.036,
    "capacidade_twh": 1132.3616,
-   "cheio_pct": 55.77,
+   "cheio_pct": 55.82,
    "data": "2026-12-18",
    "estado": "E",
    "ha_um_ano_data": "2025-12-18",
@@ -124,9 +124,9 @@
    "primeiro_dia": "2011-01-01"
   },
   "FR": {
-   "armazenado_twh": 64.5078,
+   "armazenado_twh": 64.5552,
    "capacidade_twh": 123.8779,
-   "cheio_pct": 52.07,
+   "cheio_pct": 52.11,
    "data": "2026-12-18",
    "estado": "E",
    "ha_um_ano_data": "2025-12-18",
@@ -150,11 +150,11 @@
    "primeiro_dia": "2012-05-01"
   },
   "HR": {
-   "armazenado_twh": 2.4666,
+   "armazenado_twh": 2.4752,
    "capacidade_twh": 4.7725,
-   "cheio_pct": 51.68,
+   "cheio_pct": 51.86,
    "data": "2026-12-18",
-   "estado": "E",
+   "estado": "C",
    "ha_um_ano_data": "2025-12-18",
    "ha_um_ano_pct": 43.17,
    "max_5a_pct": 92.66,
@@ -163,9 +163,9 @@
    "primeiro_dia": "2014-04-01"
   },
   "HU": {
-   "armazenado_twh": 41.29,
+   "armazenado_twh": 41.3263,
    "capacidade_twh": 68.0767,
-   "cheio_pct": 60.65,
+   "cheio_pct": 60.71,
    "data": "2026-12-18",
    "estado": "E",
    "ha_um_ano_data": "2025-12-18",
@@ -189,11 +189,11 @@
    "primeiro_dia": "2016-04-05"
   },
   "IT": {
-   "armazenado_twh": 148.4579,
+   "armazenado_twh": 148.4556,
    "capacidade_twh": 203.4249,
    "cheio_pct": 72.98,
    "data": "2026-12-18",
-   "estado": "E",
+   "estado": "C",
    "ha_um_ano_data": "2025-12-18",
    "ha_um_ano_pct": 78.43,
    "max_5a_pct": 86.06,
@@ -202,7 +202,7 @@
    "primeiro_dia": "2011-01-01"
   },
   "LV": {
-   "armazenado_twh": 11.5974,
+   "armazenado_twh": 11.5973,
    "capacidade_twh": 24.4053,
    "cheio_pct": 47.52,
    "data": "2026-12-18",
@@ -215,9 +215,9 @@
    "primeiro_dia": "2011-01-01"
   },
   "NL": {
-   "armazenado_twh": 68.4889,
+   "armazenado_twh": 68.6333,
    "capacidade_twh": 144.0428,
-   "cheio_pct": 47.55,
+   "cheio_pct": 47.65,
    "data": "2026-12-18",
    "estado": "E",
    "ha_um_ano_data": "2025-12-18",
@@ -228,11 +228,11 @@
    "primeiro_dia": "2011-01-01"
   },
   "PL": {
-   "armazenado_twh": 30.0882,
+   "armazenado_twh": 30.063,
    "capacidade_twh": 36.8491,
-   "cheio_pct": 81.65,
+   "cheio_pct": 81.58,
    "data": "2026-12-18",
-   "estado": "E",
+   "estado": "C",
    "ha_um_ano_data": "2025-12-18",
    "ha_um_ano_pct": 86.23,
    "max_5a_pct": 96.22,
@@ -241,11 +241,11 @@
    "primeiro_dia": "2011-01-01"
   },
   "PT": {
-   "armazenado_twh": 3.4097,
+   "armazenado_twh": 3.699,
    "capacidade_twh": 3.57,
-   "cheio_pct": 95.51,
+   "cheio_pct": 103.61,
    "data": "2026-12-18",
-   "estado": "E",
+   "estado": "R",
    "ha_um_ano_data": "2025-12-18",
    "ha_um_ano_pct": 93.49,
    "max_5a_pct": 106.62,
@@ -254,11 +254,11 @@
    "primeiro_dia": "2011-11-12"
   },
   "RO": {
-   "armazenado_twh": 23.0549,
+   "armazenado_twh": 23.0499,
    "capacidade_twh": 33.8636,
-   "cheio_pct": 68.08,
+   "cheio_pct": 68.07,
    "data": "2026-12-18",
-   "estado": "E",
+   "estado": "C",
    "ha_um_ano_data": "2025-12-18",
    "ha_um_ano_pct": 81.83,
    "max_5a_pct": 88.24,
@@ -269,9 +269,9 @@
   "SE": {
    "armazenado_twh": 0.0751,
    "capacidade_twh": 0.083,
-   "cheio_pct": 90.49,
+   "cheio_pct": 90.5,
    "data": "2026-12-18",
-   "estado": "E",
+   "estado": "C",
    "ha_um_ano_data": "2025-12-18",
    "ha_um_ano_pct": 102.08,
    "max_5a_pct": 102.08,
@@ -280,11 +280,11 @@
    "primeiro_dia": "2017-03-18"
   },
   "SK": {
-   "armazenado_twh": 13.2532,
+   "armazenado_twh": 13.2714,
    "capacidade_twh": 37.803,
-   "cheio_pct": 35.06,
+   "cheio_pct": 35.11,
    "data": "2026-12-18",
-   "estado": "E",
+   "estado": "C",
    "ha_um_ano_data": "2025-12-18",
    "ha_um_ano_pct": 63.32,
    "max_5a_pct": 83.19,
@@ -293,11 +293,11 @@
    "primeiro_dia": "2011-01-01"
   },
   "UA": {
-   "armazenado_twh": 93.1334,
-   "capacidade_twh": 320.6505,
-   "cheio_pct": 29.05,
+   "armazenado_twh": 93.0998,
+   "capacidade_twh": 320.6714,
+   "cheio_pct": 29.03,
    "data": "2026-12-18",
-   "estado": "E",
+   "estado": "C",
    "ha_um_ano_data": "2025-12-18",
    "ha_um_ano_pct": 26.56,
    "max_5a_pct": 30.3,
