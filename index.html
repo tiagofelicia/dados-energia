@@ -126,7 +126,7 @@ const recordes = await r.json();</code></pre>
         <td>Séries anuais 2010–presente, mesmo schema. Ex.: <a href="data/omie/historico/omie_historico_2024.csv">2024</a></td>
         <td>Fecho de ano</td></tr>
     <tr><td><a href="data/omie/precos-horarios.csv">precos-horarios.csv</a></td>
-        <td>Preço final quarto-horário por tarifário indexado e opção horária (<a href="https://www.tiagofelicia.pt/formulas-tarifarios-indexados" rel="noopener">fórmulas</a>).</td>
+        <td>Preço final quarto-horário por tarifário indexado e opção horária (<a href="https://www.tiagofelicia.pt/formulas-tarifarios-indexados" rel="noopener">fórmulas</a>). <strong>Direitos reservados</strong>: fora da CC BY 4.0 (<a href="#licenca">ver a licença</a>).</td>
         <td>~5×/dia útil</td></tr>
     <tr><td><a href="data/omie/hoje.json">hoje.json</a></td>
         <td>Instantâneo do dia para dashboards e widgets: preços de hoje e de amanhã, médias por período do ciclo horário (~8 KB).</td>
@@ -501,7 +501,7 @@ const recordes = await r.json();</code></pre>
      decorativas antes do cabeçalho real.</p>
 </section>
 
-<section>
+<section id="licenca">
   <h2>Fontes, licença e citação</h2>
   <p>Os dados são recolhidos e processados a partir de fontes oficiais e públicas:
      <a href="https://www.omie.es" rel="noopener">OMIE</a>,
@@ -531,12 +531,18 @@ const recordes = await r.json();</code></pre>
      pode copiar, redistribuir e adaptar, inclusive comercialmente, desde que dê crédito. Citação sugerida:</p>
   <pre><code>Dados: Tiago Felícia — www.tiagofelicia.pt (fontes originais: OMIE, REN, ENTSO-E, MIBGAS, GIE AGSI),
 via dados.tiagofelicia.pt</code></pre>
-  <p class="nota"><strong>Exceção — <code>data/simuladores/</code>:</strong> os comparativos de tarifários
-     de eletricidade e gás <strong>não estão abrangidos pela CC BY 4.0</strong> e são reservados
-     (© Tiago Felícia, todos os direitos reservados). Ao contrário do resto do site, não são recolha
-     automática de uma fonte pública: resultam de pesquisa, verificação e agregação manual, oferta a
-     oferta. Estão acessíveis porque alimentam os simuladores de tiagofelicia.pt, não como dado aberto.
-     Para os reutilizar, <a href="https://www.tiagofelicia.pt/contacto" rel="noopener">contacte o autor</a>.</p>
+  <p class="nota"><strong>Exceções — <code>data/simuladores/</code> e <code>data/omie/precos-horarios.csv</code>:</strong>
+     os comparativos de tarifários de eletricidade e gás e o preço final de cada tarifário indexado
+     <strong>não estão abrangidos pela CC BY 4.0</strong> e são reservados (© Tiago Felícia, todos os
+     direitos reservados). Ao contrário do resto do site, não são recolha automática de uma fonte pública:
+     os primeiros resultam de pesquisa, verificação e agregação manual, oferta a oferta; o segundo é calculado
+     com as fórmulas e as constantes desses tarifários. Estão acessíveis porque alimentam os simuladores e as
+     páginas de tiagofelicia.pt, não como dado aberto. As versões do <code>precos-horarios.csv</code>
+     publicadas antes desta exceção (dezembro de 2026) continuam sob a CC BY 4.0.
+     Os termos estão no <a href="https://github.com/tiagofelicia/dados-energia/blob/main/data/simuladores/LICENSE.md" rel="noopener">LICENSE.md</a>.
+     Para os reutilizar, <a href="https://www.tiagofelicia.pt/contacto" rel="noopener">contacte o autor</a>.
+     Para uso pessoal, em sua casa, pode usar o <code>precos-horarios.csv</code> sem pedir autorização,
+     desde que não o redistribua nem o use em sites, aplicações ou serviços para outras pessoas.</p>
   <p class="nota">Os dados são disponibilizados "tal como estão", sem garantias — podem existir falhas, atrasos ou correções retroativas nas fontes originais. Os nomes e caminhos dos ficheiros são estáveis; alterações serão anunciadas no <a href="https://github.com/tiagofelicia/dados-energia" rel="noopener">repositório</a>.
      O estado de atualização de cada dataset está em <a href="status.html">Estado dos dados</a>.</p>
 </section>
@@ -556,7 +562,7 @@ via dados.tiagofelicia.pt</code></pre>
 
 <footer>
   © 2022–2026 <a href="https://www.tiagofelicia.pt" rel="noopener">Tiago Felícia</a> ·
-  Dados sob <a href="https://creativecommons.org/licenses/by/4.0/deed.pt" rel="noopener">CC BY 4.0</a> ·
+  Dados sob <a href="https://creativecommons.org/licenses/by/4.0/deed.pt" rel="noopener">CC BY 4.0</a>, salvo indicação em contrário ·
   Sugestões e erros: <a href="https://www.tiagofelicia.pt/contacto" rel="noopener">contacto</a>
 </footer>
 

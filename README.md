@@ -73,7 +73,7 @@ data/
 | `omie_dados_atuais.csv` | Preços quarto-horários do ano corrente, incluindo datas futuras estimadas a partir dos futuros OMIP | ~5×/dia útil |
 | `historico/omie_historico_AAAA.csv` | Séries históricas anuais (2010–presente), mesmo schema | Fecho de ano |
 | `hoje.json` | Instantâneo do dia: preços de hoje e de amanhã, médias por período do ciclo horário (~8 KB); no último dia publicado a última hora (23h–24h PT, ainda por leiloar) vem a `null` e fica fora das médias — ver `intervalos_reais` | A cada atualização |
-| `precos-horarios.csv` | Preço quarto-horário final por tarifário indexado e opção horária | ~5×/dia útil |
+| `precos-horarios.csv` | Preço quarto-horário final por tarifário indexado e opção horária. **Direitos reservados**: fora da CC BY 4.0 (ver [Licença](#licença-e-atribuição)) | ~5×/dia útil |
 | `futuros_omip.csv` | Versão leve só com as tabelas de metadados e futuros OMIP da sessão em curso (~3 KB) | ~5×/dia útil |
 | `omie_recentes.csv` | Versão leve de `omie_dados_atuais.csv`: os últimos 100 dias reais e as estimativas até ao fim do mês do último dia real, com as mesmas tabelas no fim (~100 KB comprimidos, contra ~310 KB). Não passa de 1 de janeiro | ~5×/dia útil |
 | `historico/omip_historico_AAAA.csv` | Histórico de sessões OMIP: uma linha por sessão × zona × contrato | Diária |
@@ -597,19 +597,22 @@ Os dados originais pertencem às respetivas entidades e podem estar sujeitos aos
 
 ## Licença e atribuição
 
-As compilações e os datasets derivados deste repositório estão licenciados sob **[CC BY 4.0](LICENSE)** (Creative Commons Atribuição 4.0 Internacional), **com a exceção indicada abaixo**.
+As compilações e os datasets derivados deste repositório estão licenciados sob **[CC BY 4.0](LICENSE)** (Creative Commons Atribuição 4.0 Internacional), **com as exceções indicadas abaixo**.
 
-### Exceção: `data/simuladores/`
-
-Os ficheiros em `data/simuladores/` — comparativos de tarifários de eletricidade e gás do mercado português — **não estão abrangidos pela licença CC BY 4.0** e são reservados: © Tiago Felícia, todos os direitos reservados.
-
-Ao contrário do resto do repositório, não são recolha automática de uma fonte pública: resultam de pesquisa, verificação e agregação manual, oferta a oferta, a partir das condições publicadas por cada comercializador. Estão acessíveis porque alimentam os simuladores de [tiagofelicia.pt](https://www.tiagofelicia.pt), não como dado aberto.
-
-Os termos estão em [`data/simuladores/LICENSE.md`](data/simuladores/LICENSE.md), e o `data/manifest.json` e os `manifest.json` dos simuladores dizem o mesmo (campos `licenca_excecoes` e `licenca`). Para reutilizar estes ficheiros, [contacte o autor](https://www.tiagofelicia.pt/contacto).
-
-Pode copiar, redistribuir e adaptar os dados, inclusive para fins comerciais, desde que dê o devido crédito. Forma de citação sugerida:
+Pode copiar, redistribuir e adaptar os dados sob esta licença, inclusive para fins comerciais, desde que dê o devido crédito. Forma de citação sugerida:
 
 > Dados: Tiago Felícia — [www.tiagofelicia.pt](https://www.tiagofelicia.pt) (fontes originais: OMIE, REN, ENTSO-E, MIBGAS, GIE AGSI), via [dados.tiagofelicia.pt](https://dados.tiagofelicia.pt/)
+
+### Exceções: `data/simuladores/` e `precos-horarios.csv`
+
+Não estão abrangidos pela licença CC BY 4.0 e são reservados (© Tiago Felícia, todos os direitos reservados):
+
+- os ficheiros em **`data/simuladores/`** (comparativos de tarifários de eletricidade e gás do mercado português), que resultam de pesquisa, verificação e agregação manual, oferta a oferta, a partir das condições publicadas por cada comercializador;
+- o ficheiro **`data/omie/precos-horarios.csv`** (o preço final de cada tarifário indexado, por quarto de hora), calculado com as fórmulas e as constantes desses tarifários. As versões publicadas antes desta exceção (dezembro de 2026) continuam sob a CC BY 4.0.
+
+Ao contrário do resto do repositório, não são recolha automática de uma fonte pública. Estão acessíveis porque alimentam os simuladores e as páginas de [tiagofelicia.pt](https://www.tiagofelicia.pt), não como dado aberto.
+
+Os termos estão em [`data/simuladores/LICENSE.md`](data/simuladores/LICENSE.md), e o `data/manifest.json` e os `manifest.json` dos simuladores dizem o mesmo (campos `licenca_excecoes` e `licenca`). Para reutilizar estes ficheiros, [contacte o autor](https://www.tiagofelicia.pt/contacto). Para uso pessoal, em sua casa, pode usar o `precos-horarios.csv` sem pedir autorização, desde que não o redistribua nem o use em sites, aplicações ou serviços para outras pessoas.
 
 ## Avisos
 
