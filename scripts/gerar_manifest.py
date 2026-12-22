@@ -105,6 +105,12 @@ BASE_URL = "https://dados.tiagofelicia.pt"
 # manual do autor, não de recolha automática de fonte pública, e não estão sob
 # a CC BY 4.0 que cobre o resto do repositório — ver a nota de licença no
 # README. Não os acrescentar aqui.
+#
+# O precos-horarios.csv também é reservado, mas fica no catálogo: é por ele que
+# o status.html vigia se está em dia. Leva o campo 'licenca', que só existe nos
+# datasets que não estão sob a licença geral do manifesto.
+LICENCA_RESERVADA = "Todos os direitos reservados (© Tiago Felícia)"
+LICENCA_RESERVADA_URL = BASE_URL + "/data/simuladores/LICENSE.md"
 
 # ============================================================
 # Resolução nativa
@@ -218,7 +224,10 @@ REGISTO = [
          descricao="Preço quarto-horário final por tarifário indexado e opção horária.",
          cadencia="~5x/dia útil", tolerancia_dias=1, deteccao="csv_col:dia",
          resolucao_nativa=RESOLUCAO_MIBEL,
-         avisos=["Não abre com pd.read_csv sem argumentos: tem tabelas concatenadas "
+         licenca=LICENCA_RESERVADA,
+         avisos=["Direitos reservados: não está sob a CC BY 4.0 dos outros dados (ver "
+                 "data/simuladores/LICENSE.md).",
+                 "Não abre com pd.read_csv sem argumentos: tem tabelas concatenadas "
                  "horizontalmente (TABELA_HORARIA na coluna 11, TABELA_CONSTANTES na 19), "
                  "o que dá linhas de 10, 11, 16, 19 e 20 campos.",
                  "Na tabela quarto-horária, a 2.ª passagem pela hora que se repete em "
@@ -1344,6 +1353,9 @@ def inspecionar(entrada):
         out["resolucao_nativa"] = entrada["resolucao_nativa"]
     if entrada.get("avisos"):
         out["avisos"] = entrada["avisos"]
+    if entrada.get("licenca"):
+        out["licenca"] = entrada["licenca"]
+        out["licenca_url"] = LICENCA_RESERVADA_URL
     if entrada.get("intermedio"):
         out["intermedio"] = True
     return out
@@ -1522,11 +1534,17 @@ def main():
         "atribuicao": "Dados: Tiago Felícia — www.tiagofelicia.pt "
                       "(fontes originais: OMIE, REN, ENTSO-E, MIBGAS, GIE AGSI), "
                       "via dados.tiagofelicia.pt",
-        # data/simuladores/ fica de fora da CC BY 4.0 e do catálogo (ver a NOTA no topo)
+        # Fora da CC BY 4.0 (ver a NOTA no topo)
         "licenca_excecoes": [{
             "caminho": "data/simuladores/",
-            "licenca": "Todos os direitos reservados (© Tiago Felícia)",
-            "url": BASE_URL + "/data/simuladores/LICENSE.md",
+            "licenca": LICENCA_RESERVADA,
+            "url": LICENCA_RESERVADA_URL,
+        }, {
+            "caminho": "data/omie/precos-horarios.csv",
+            "licenca": LICENCA_RESERVADA,
+            "url": LICENCA_RESERVADA_URL,
+            "nota": "As versões publicadas antes desta exceção (dezembro de 2026) "
+                    "continuam sob a CC BY 4.0.",
         }],
         "grupos": GRUPOS,
         "datasets": datasets,
