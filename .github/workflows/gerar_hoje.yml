@@ -5,6 +5,10 @@
 #   → data/producao/hoje.json   mix de produção de hoje      (~15 KB)
 #   → data/gas/hoje.json        índice MIBGAS do dia         (~2 KB)
 #
+# gerar_precos_indexados.py
+#   → data/simuladores/precos-horarios/precos_indexados.json
+#                               o preço de cada tarifário indexado por quarto de hora (~90 KB)
+#
 # gerar_resumo_dia.py
 #   → data/resumo/resumo_dia.json               o resumo do dia, para a página /resumo-do-dia (~20 KB)
 #   → data/resumo/AAAA/resumo_AAAA-MM-DD.json   o arquivo, um por dia (como ficou na última corrida do dia)
@@ -14,7 +18,7 @@
 #   → data/**/index.html        a lista dos ficheiros de cada pasta com vários
 #                               (o 'url' do manifesto aponta para lá)
 #
-# Nenhum dos dois recolhe nada de fora: derivam do que já está no repositório.
+# Nenhum recolhe nada de fora: derivam do que já está no repositório.
 #
 # DISPARO POR workflow_run, NÃO POR CRON
 # --------------------------------------
@@ -137,6 +141,16 @@ jobs:
           mkdir -p logs
           python scripts/gerar_hoje.py 2>&1 | tee logs/hoje.log
 
+      # O preço de cada tarifário indexado, tirado do precos-horarios.csv para um
+      # ficheiro pequeno. continue-on-error como no hoje.json: se falhar, fica o
+      # ficheiro anterior, o resto sai na mesma e o último passo assinala a falha.
+      - name: Gerar preços dos indexados (ficheiro leve)
+        id: indexados
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python scripts/gerar_precos_indexados.py 2>&1 | tee -a logs/hoje.log
+
       # O resumo do dia (data/resumo/) junta os mercados todos para a página
       # /resumo-do-dia do site. continue-on-error: um erro no resumo não pode
       # impedir o hoje.json e o manifesto de saírem; um resumo parado é apanhado
@@ -154,14 +168,15 @@ jobs:
           set -o pipefail
           python scripts/gerar_manifest.py 2>&1 | tee -a logs/hoje.log
 
-      # O git add falha com um caminho que não existe: data/resumo só entra no
-      # commit se a pasta existir (se o resumo falhar antes do primeiro ficheiro,
-      # o hoje.json e o manifesto continuam a sair).
+      # O git add falha com um caminho que não existe: data/resumo e os preços dos
+      # indexados só entram no commit se a pasta existir (se falharem antes do
+      # primeiro ficheiro, o hoje.json e o manifesto continuam a sair).
       - name: Ficheiros do commit
         id: ficheiros
         run: |
           p="data/omie/hoje.json data/producao/hoje.json data/gas/hoje.json data/manifest.json data/*index.html"
           if [ -d data/resumo ]; then p="$p data/resumo"; fi
+          if [ -d data/simuladores/precos-horarios ]; then p="$p data/simuladores/precos-horarios"; fi
           echo "padrao=$p" >> "$GITHUB_OUTPUT"
 
       # Os scripts ignoram o carimbo gerado_em ao comparar, por isso só reescrevem
@@ -184,10 +199,11 @@ jobs:
           path: logs/hoje.log
           retention-days: 30
 
-      # Depois de tudo gravado e enviado: o continue-on-error do "Gerar hoje.json"
-      # deixaria a corrida verde, e uma falha que não se vê não se corrige.
-      - name: Assinalar a falha do hoje.json
-        if: steps.hoje.outcome == 'failure'
+      # Depois de tudo gravado e enviado: o continue-on-error do "Gerar hoje.json" e
+      # dos preços dos indexados deixaria a corrida verde, e uma falha que não se vê
+      # não se corrige.
+      - name: Assinalar a falha do hoje.json ou dos preços dos indexados
+        if: steps.hoje.outcome == 'failure' || steps.indexados.outcome == 'failure'
         run: |
-          echo "::error::O gerar_hoje.py falhou numa ou mais secções (ver as anotações e o artefacto log-hoje). O resto foi gravado."
+          echo "::error::Falharam: gerar_hoje.py (${{ steps.hoje.outcome }}) ou gerar_precos_indexados.py (${{ steps.indexados.outcome }}) — ver as anotações e o artefacto log-hoje. O resto foi gravado."
           exit 1
