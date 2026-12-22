@@ -92,6 +92,7 @@
   },
   {
    "avisos": [
+    "Direitos reservados: não está sob a CC BY 4.0 dos outros dados (ver data/simuladores/LICENSE.md).",
     "Não abre com pd.read_csv sem argumentos: tem tabelas concatenadas horizontalmente (TABELA_HORARIA na coluna 11, TABELA_CONSTANTES na 19), o que dá linhas de 10, 11, 16, 19 e 20 campos.",
     "Na tabela quarto-horária, a 2.ª passagem pela hora que se repete em outubro leva ' (2.ª)' no intervalo, e a última coluna, data_utc, é o início do intervalo em UTC."
    ],
@@ -115,6 +116,8 @@
    "formato": "csv",
    "grupo": "omie",
    "id": "omie-precos-horarios",
+   "licenca": "Todos os direitos reservados (© Tiago Felícia)",
+   "licenca_url": "https://dados.tiagofelicia.pt/data/simuladores/LICENSE.md",
    "linhas": 13958,
    "resolucao_nativa": [
     {
@@ -591,7 +594,7 @@
     "GWh inteiros e % com uma casa, como a REN os publica. A energia afluente das albufeiras sai do balanço (variação = afluente − produção − descarregamento + bombagem) e pode ser negativa; nos fios de água e nas mini-hídricas é igual à produção do dia. A produção inclui a da água antes bombeada.",
     "A capacidade que conta como 100% foi subindo com as albufeiras novas (cerca de 3 080 GWh em 2015 e 3 250 GWh em 2026). A REN revê valores semanas depois de os publicar: o workflow volta a pedir os últimos 14 dias em cada corrida e os últimos 365 ao domingo."
    ],
-   "bytes": 505658,
+   "bytes": 505741,
    "cadencia": "3x/dia",
    "caminho": "data/producao/balanco_hidraulico_ren.csv",
    "colunas": [
@@ -623,10 +626,10 @@
    "formato": "csv",
    "grupo": "producao",
    "id": "producao-balanco-hidraulico",
-   "linhas": 6198,
+   "linhas": 6199,
    "titulo": "Balanço hidráulico — afluências, energia guardada e descarregamentos por dia",
    "tolerancia_dias": 4,
-   "ultima_data": "2026-12-20",
+   "ultima_data": "2026-12-21",
    "url": "https://dados.tiagofelicia.pt/data/producao/balanco_hidraulico_ren.csv"
   },
   {
@@ -2491,7 +2494,7 @@
    "url": "https://dados.tiagofelicia.pt/data/regulado/"
   }
  ],
- "gerado_em": "2026-12-22T14:17:47+00:00",
+ "gerado_em": "2026-12-22T14:42:19+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -2512,12 +2515,18 @@
    "caminho": "data/simuladores/",
    "licenca": "Todos os direitos reservados (© Tiago Felícia)",
    "url": "https://dados.tiagofelicia.pt/data/simuladores/LICENSE.md"
+  },
+  {
+   "caminho": "data/omie/precos-horarios.csv",
+   "licenca": "Todos os direitos reservados (© Tiago Felícia)",
+   "nota": "As versões publicadas antes desta exceção (dezembro de 2026) continuam sob a CC BY 4.0.",
+   "url": "https://dados.tiagofelicia.pt/data/simuladores/LICENSE.md"
   }
  ],
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 645268229,
+  "bytes": 645268312,
   "datasets": 83,
   "ficheiros": 2569
  }
