@@ -2469,7 +2469,7 @@
     "A estrutura das tabelas muda ao longo dos anos (por exemplo, até 2014 a BTN até 2,3 kVA tinha uma tabela à parte, e até 2015 a tarifa social ia só até 4,6 kVA).",
     "A potência vem por dia; até 2021 a ERSE publicava também o valor mensal, que fica de fora."
    ],
-   "bytes": 467175,
+   "bytes": 472905,
    "cadencia": "quando a ERSE publica",
    "caminho": "data/regulado/",
    "colunas": [
@@ -2490,11 +2490,11 @@
    "padrao": "data/regulado/*_historico.csv",
    "titulo": "Tarifas de eletricidade desde 2009: TAR, tarifa regulada e tarifa social",
    "tolerancia_dias": 400,
-   "ultima_data": "2026-10-01",
+   "ultima_data": "2027-01-01",
    "url": "https://dados.tiagofelicia.pt/data/regulado/"
   }
  ],
- "gerado_em": "2026-12-23T12:47:42+00:00",
+ "gerado_em": "2026-12-23T13:27:05+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -2526,7 +2526,7 @@
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 647279885,
+  "bytes": 647285615,
   "datasets": 83,
   "ficheiros": 2589
  }
