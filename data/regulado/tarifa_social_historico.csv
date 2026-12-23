@@ -999,3 +999,45 @@ de,ate,tabela,secao,opcao,escalao_kva_ou_periodo,unidade,valor
 2026-10-01,2026-12-31,"TARIFA SOCIAL DE ACESSO ÀS REDES EM BTN (≤ 6,9 kVA)",Energia ativa,Tarifa tri-horária,Horas de ponta,EUR/kWh,0.1984
 2026-10-01,2026-12-31,"TARIFA SOCIAL DE ACESSO ÀS REDES EM BTN (≤ 6,9 kVA)",Energia ativa,Tarifa tri-horária,Hora cheias,EUR/kWh,-0.0056
 2026-10-01,2026-12-31,"TARIFA SOCIAL DE ACESSO ÀS REDES EM BTN (≤ 6,9 kVA)",Energia ativa,Tarifa tri-horária,Horas de vazio,EUR/kWh,-0.0310
+2027-01-01,2027-12-31,"DESCONTO TARIFA SOCIAL EM BTN (≤ 6,9 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",1.15,EUR/dia,0.0366
+2027-01-01,2027-12-31,"DESCONTO TARIFA SOCIAL EM BTN (≤ 6,9 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",2.30,EUR/dia,0.0734
+2027-01-01,2027-12-31,"DESCONTO TARIFA SOCIAL EM BTN (≤ 6,9 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",3.45,EUR/dia,0.1100
+2027-01-01,2027-12-31,"DESCONTO TARIFA SOCIAL EM BTN (≤ 6,9 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",4.60,EUR/dia,0.1467
+2027-01-01,2027-12-31,"DESCONTO TARIFA SOCIAL EM BTN (≤ 6,9 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",5.75,EUR/dia,0.1834
+2027-01-01,2027-12-31,"DESCONTO TARIFA SOCIAL EM BTN (≤ 6,9 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",6.90,EUR/dia,0.2201
+2027-01-01,2027-12-31,"DESCONTO TARIFA SOCIAL EM BTN (≤ 6,9 kVA)",Energia ativa,Tarifa simples,,EUR/kWh,0.0499
+2027-01-01,2027-12-31,"DESCONTO TARIFA SOCIAL EM BTN (≤ 6,9 kVA)",Energia ativa,Tarifa bi-horária,Horas de fora de vazio,EUR/kWh,0.0499
+2027-01-01,2027-12-31,"DESCONTO TARIFA SOCIAL EM BTN (≤ 6,9 kVA)",Energia ativa,Tarifa bi-horária,Horas de vazio,EUR/kWh,0.0499
+2027-01-01,2027-12-31,"DESCONTO TARIFA SOCIAL EM BTN (≤ 6,9 kVA)",Energia ativa,Tarifa tri-horária,Horas de ponta,EUR/kWh,0.0499
+2027-01-01,2027-12-31,"DESCONTO TARIFA SOCIAL EM BTN (≤ 6,9 kVA)",Energia ativa,Tarifa tri-horária,Hora cheias,EUR/kWh,0.0499
+2027-01-01,2027-12-31,"DESCONTO TARIFA SOCIAL EM BTN (≤ 6,9 kVA)",Energia ativa,Tarifa tri-horária,Horas de vazio,EUR/kWh,0.0499
+2027-01-01,2027-12-31,"TARIFA SOCIAL DE VENDA A CLIENTES FINAIS EM BTN (≤ 6,9 kVA e > 2,3 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",3.45,EUR/dia,0.0881
+2027-01-01,2027-12-31,"TARIFA SOCIAL DE VENDA A CLIENTES FINAIS EM BTN (≤ 6,9 kVA e > 2,3 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",4.60,EUR/dia,0.1116
+2027-01-01,2027-12-31,"TARIFA SOCIAL DE VENDA A CLIENTES FINAIS EM BTN (≤ 6,9 kVA e > 2,3 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",5.75,EUR/dia,0.1304
+2027-01-01,2027-12-31,"TARIFA SOCIAL DE VENDA A CLIENTES FINAIS EM BTN (≤ 6,9 kVA e > 2,3 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",6.90,EUR/dia,0.1519
+2027-01-01,2027-12-31,"TARIFA SOCIAL DE VENDA A CLIENTES FINAIS EM BTN (≤ 6,9 kVA e > 2,3 kVA)",Energia ativa,Tarifa simples,,EUR/kWh,0.1241
+2027-01-01,2027-12-31,"TARIFA SOCIAL DE VENDA A CLIENTES FINAIS EM BTN (≤ 6,9 kVA e > 2,3 kVA)",Energia ativa,Tarifa bi-horária,Horas de fora de vazio,EUR/kWh,0.1565
+2027-01-01,2027-12-31,"TARIFA SOCIAL DE VENDA A CLIENTES FINAIS EM BTN (≤ 6,9 kVA e > 2,3 kVA)",Energia ativa,Tarifa bi-horária,Horas de vazio,EUR/kWh,0.0682
+2027-01-01,2027-12-31,"TARIFA SOCIAL DE VENDA A CLIENTES FINAIS EM BTN (≤ 6,9 kVA e > 2,3 kVA)",Energia ativa,Tarifa tri-horária,Horas de ponta,EUR/kWh,0.2139
+2027-01-01,2027-12-31,"TARIFA SOCIAL DE VENDA A CLIENTES FINAIS EM BTN (≤ 6,9 kVA e > 2,3 kVA)",Energia ativa,Tarifa tri-horária,Horas cheias,EUR/kWh,0.1257
+2027-01-01,2027-12-31,"TARIFA SOCIAL DE VENDA A CLIENTES FINAIS EM BTN (≤ 6,9 kVA e > 2,3 kVA)",Energia ativa,Tarifa tri-horária,Horas de vazio,EUR/kWh,0.0682
+2027-01-01,2027-12-31,"TARIFA SOCIAL DE VENDA A CLIENTES FINAIS EM BTN (≤ 2,3 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",1.15,EUR/dia,0.0557
+2027-01-01,2027-12-31,"TARIFA SOCIAL DE VENDA A CLIENTES FINAIS EM BTN (≤ 2,3 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",2.30,EUR/dia,0.0793
+2027-01-01,2027-12-31,"TARIFA SOCIAL DE VENDA A CLIENTES FINAIS EM BTN (≤ 2,3 kVA)",Energia ativa,Tarifa simples,,EUR/kWh,0.1217
+2027-01-01,2027-12-31,"TARIFA SOCIAL DE VENDA A CLIENTES FINAIS EM BTN (≤ 2,3 kVA)",Energia ativa,Tarifa bi-horária,Horas de fora de vazio,EUR/kWh,0.1565
+2027-01-01,2027-12-31,"TARIFA SOCIAL DE VENDA A CLIENTES FINAIS EM BTN (≤ 2,3 kVA)",Energia ativa,Tarifa bi-horária,Horas de vazio,EUR/kWh,0.0682
+2027-01-01,2027-12-31,"TARIFA SOCIAL DE VENDA A CLIENTES FINAIS EM BTN (≤ 2,3 kVA)",Energia ativa,Tarifa tri-horária,Horas de ponta,EUR/kWh,0.2139
+2027-01-01,2027-12-31,"TARIFA SOCIAL DE VENDA A CLIENTES FINAIS EM BTN (≤ 2,3 kVA)",Energia ativa,Tarifa tri-horária,Horas cheias,EUR/kWh,0.1257
+2027-01-01,2027-12-31,"TARIFA SOCIAL DE VENDA A CLIENTES FINAIS EM BTN (≤ 2,3 kVA)",Energia ativa,Tarifa tri-horária,Horas de vazio,EUR/kWh,0.0682
+2027-01-01,2027-12-31,"TARIFA SOCIAL DE ACESSO ÀS REDES EM BTN (≤ 6,9 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",1.15,EUR/dia,0.0173
+2027-01-01,2027-12-31,"TARIFA SOCIAL DE ACESSO ÀS REDES EM BTN (≤ 6,9 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",2.30,EUR/dia,0.0345
+2027-01-01,2027-12-31,"TARIFA SOCIAL DE ACESSO ÀS REDES EM BTN (≤ 6,9 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",3.45,EUR/dia,0.0518
+2027-01-01,2027-12-31,"TARIFA SOCIAL DE ACESSO ÀS REDES EM BTN (≤ 6,9 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",4.60,EUR/dia,0.0690
+2027-01-01,2027-12-31,"TARIFA SOCIAL DE ACESSO ÀS REDES EM BTN (≤ 6,9 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",5.75,EUR/dia,0.0863
+2027-01-01,2027-12-31,"TARIFA SOCIAL DE ACESSO ÀS REDES EM BTN (≤ 6,9 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",6.90,EUR/dia,0.1035
+2027-01-01,2027-12-31,"TARIFA SOCIAL DE ACESSO ÀS REDES EM BTN (≤ 6,9 kVA)",Energia ativa,Tarifa simples,,EUR/kWh,-0.0042
+2027-01-01,2027-12-31,"TARIFA SOCIAL DE ACESSO ÀS REDES EM BTN (≤ 6,9 kVA)",Energia ativa,Tarifa bi-horária,Horas de fora de vazio,EUR/kWh,0.0110
+2027-01-01,2027-12-31,"TARIFA SOCIAL DE ACESSO ÀS REDES EM BTN (≤ 6,9 kVA)",Energia ativa,Tarifa bi-horária,Horas de vazio,EUR/kWh,-0.0349
+2027-01-01,2027-12-31,"TARIFA SOCIAL DE ACESSO ÀS REDES EM BTN (≤ 6,9 kVA)",Energia ativa,Tarifa tri-horária,Horas de ponta,EUR/kWh,0.1159
+2027-01-01,2027-12-31,"TARIFA SOCIAL DE ACESSO ÀS REDES EM BTN (≤ 6,9 kVA)",Energia ativa,Tarifa tri-horária,Hora cheias,EUR/kWh,-0.0166
+2027-01-01,2027-12-31,"TARIFA SOCIAL DE ACESSO ÀS REDES EM BTN (≤ 6,9 kVA)",Energia ativa,Tarifa tri-horária,Horas de vazio,EUR/kWh,-0.0349

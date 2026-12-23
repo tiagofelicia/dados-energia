@@ -849,3 +849,35 @@ de,ate,tabela,secao,opcao,escalao_kva_ou_periodo,unidade,valor
 2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas de super vazio,EUR/kWh,0.0063
 2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Indutiva,EUR/kvarh,0.0236
 2026-01-01,2026-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Capacitiva,EUR/kvarh,0.0177
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Horas de ponta,EUR/(kW.dia),0.5034
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Potência,,Contratada,EUR/(kW.dia),0.0464
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de ponta,EUR/kWh,0.0304
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas cheias,EUR/kWh,0.0252
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0210
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia ativa,,Horas de super vazio,EUR/kWh,0.0180
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Indutiva,EUR/kvarh,0.0334
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM BTE,Energia reativa,,Capacitiva,EUR/kvarh,0.0255
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Horas de ponta,EUR/(kW.dia),0.2124
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Potência,,Contratada,EUR/(kW.dia),0.0335
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas de ponta,EUR/kWh,0.0168
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas cheias,EUR/kWh,0.0145
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0120
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia ativa,,Horas de super vazio,EUR/kWh,0.0110
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Indutiva,EUR/kvarh,0.0264
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM MT,Energia reativa,,Capacitiva,EUR/kvarh,0.0198
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Horas de ponta,EUR/(kW.dia),0.1326
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Potência,,Contratada,EUR/(kW.dia),0.0062
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas de ponta,EUR/kWh,0.0113
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas cheias,EUR/kWh,0.0101
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0091
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia ativa,,Horas de super vazio,EUR/kWh,0.0087
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Indutiva,EUR/kvarh,0.0242
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM AT,Energia reativa,,Capacitiva,EUR/kvarh,0.0182
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Horas de ponta,EUR/(kW.dia),0.0624
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Potência,,Contratada,EUR/(kW.dia),0.0087
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas de ponta,EUR/kWh,0.0078
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas cheias,EUR/kWh,0.0071
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas de vazio normal,EUR/kWh,0.0069
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia ativa,,Horas de super vazio,EUR/kWh,0.0067
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Indutiva,EUR/kvarh,0.0242
+2027-01-01,2027-12-31,TARIFA DE ACESSO ÀS REDES EM MAT,Energia reativa,,Capacitiva,EUR/kvarh,0.0182

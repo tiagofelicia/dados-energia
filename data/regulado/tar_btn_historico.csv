@@ -483,3 +483,25 @@ de,ate,tabela,secao,opcao,escalao_kva_ou_periodo,unidade,valor
 2026-01-01,2026-12-31,"TARIFA DE ACESSO ÀS REDES EM BTN (>20,7 kVA)",Energia ativa,Tarifa tri-horária,Horas de ponta,EUR/kWh,0.2457
 2026-01-01,2026-12-31,"TARIFA DE ACESSO ÀS REDES EM BTN (>20,7 kVA)",Energia ativa,Tarifa tri-horária,Horas cheias,EUR/kWh,0.0524
 2026-01-01,2026-12-31,"TARIFA DE ACESSO ÀS REDES EM BTN (>20,7 kVA)",Energia ativa,Tarifa tri-horária,Horas de vazio,EUR/kWh,0.0150
+2027-01-01,2027-12-31,"TARIFA DE ACESSO ÀS REDES EM BTN (≤20,7 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",1.15,EUR/dia,0.0539
+2027-01-01,2027-12-31,"TARIFA DE ACESSO ÀS REDES EM BTN (≤20,7 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",2.30,EUR/dia,0.1079
+2027-01-01,2027-12-31,"TARIFA DE ACESSO ÀS REDES EM BTN (≤20,7 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",3.45,EUR/dia,0.1618
+2027-01-01,2027-12-31,"TARIFA DE ACESSO ÀS REDES EM BTN (≤20,7 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",4.60,EUR/dia,0.2157
+2027-01-01,2027-12-31,"TARIFA DE ACESSO ÀS REDES EM BTN (≤20,7 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",5.75,EUR/dia,0.2697
+2027-01-01,2027-12-31,"TARIFA DE ACESSO ÀS REDES EM BTN (≤20,7 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",6.90,EUR/dia,0.3236
+2027-01-01,2027-12-31,"TARIFA DE ACESSO ÀS REDES EM BTN (≤20,7 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",10.35,EUR/dia,0.4854
+2027-01-01,2027-12-31,"TARIFA DE ACESSO ÀS REDES EM BTN (≤20,7 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",13.80,EUR/dia,0.6472
+2027-01-01,2027-12-31,"TARIFA DE ACESSO ÀS REDES EM BTN (≤20,7 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",17.25,EUR/dia,0.8090
+2027-01-01,2027-12-31,"TARIFA DE ACESSO ÀS REDES EM BTN (≤20,7 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",20.70,EUR/dia,0.9708
+2027-01-01,2027-12-31,"TARIFA DE ACESSO ÀS REDES EM BTN (≤20,7 kVA)",Energia ativa,Tarifa simples,,EUR/kWh,0.0457
+2027-01-01,2027-12-31,"TARIFA DE ACESSO ÀS REDES EM BTN (≤20,7 kVA)",Energia ativa,Tarifa bi-horária,Horas de fora de vazio,EUR/kWh,0.0609
+2027-01-01,2027-12-31,"TARIFA DE ACESSO ÀS REDES EM BTN (≤20,7 kVA)",Energia ativa,Tarifa bi-horária,Horas de vazio,EUR/kWh,0.0150
+2027-01-01,2027-12-31,"TARIFA DE ACESSO ÀS REDES EM BTN (≤20,7 kVA)",Energia ativa,Tarifa tri-horária,Horas de ponta,EUR/kWh,0.1658
+2027-01-01,2027-12-31,"TARIFA DE ACESSO ÀS REDES EM BTN (≤20,7 kVA)",Energia ativa,Tarifa tri-horária,Horas cheias,EUR/kWh,0.0333
+2027-01-01,2027-12-31,"TARIFA DE ACESSO ÀS REDES EM BTN (≤20,7 kVA)",Energia ativa,Tarifa tri-horária,Horas de vazio,EUR/kWh,0.0150
+2027-01-01,2027-12-31,"TARIFA DE ACESSO ÀS REDES EM BTN (>20,7 kVA)",Potência contratada,Tarifa tri-horária,27.6,EUR/dia,1.2944
+2027-01-01,2027-12-31,"TARIFA DE ACESSO ÀS REDES EM BTN (>20,7 kVA)",Potência contratada,Tarifa tri-horária,34.5,EUR/dia,1.6181
+2027-01-01,2027-12-31,"TARIFA DE ACESSO ÀS REDES EM BTN (>20,7 kVA)",Potência contratada,Tarifa tri-horária,41.4,EUR/dia,1.9417
+2027-01-01,2027-12-31,"TARIFA DE ACESSO ÀS REDES EM BTN (>20,7 kVA)",Energia ativa,Tarifa tri-horária,Horas de ponta,EUR/kWh,0.1758
+2027-01-01,2027-12-31,"TARIFA DE ACESSO ÀS REDES EM BTN (>20,7 kVA)",Energia ativa,Tarifa tri-horária,Horas cheias,EUR/kWh,0.0433
+2027-01-01,2027-12-31,"TARIFA DE ACESSO ÀS REDES EM BTN (>20,7 kVA)",Energia ativa,Tarifa tri-horária,Horas de vazio,EUR/kWh,0.0150
