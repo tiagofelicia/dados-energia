@@ -83,6 +83,19 @@ TARIFARIOS_COM_ERC = {
 # constantes da BD (e avisa-se). O .bat local usa o data/erc do clone, que não é
 # atualizado, e por isso também cai aí ao fim de umas semanas.
 
+# ============================================================
+# 0c. TAR JÁ ANUNCIADAS PARA UMA DATA FUTURA
+# ============================================================
+# A folha "Constantes" pode trazer já os valores que só valem a partir de uma data (as TAR
+# de 1 de janeiro), como nos simuladores do site (regras_tar.js):
+#   linha TAR_Seguinte_Em_Vigor   a data, em MM/DD/AAAA;
+#   coluna valor_seguinte         o valor a partir dessa data (vazia = não muda).
+# Cada quarto de hora usa as constantes em vigor no seu dia, em hora de Portugal. Sem isto,
+# a 31/12 os preços de amanhã saíam com as TAR do ano que acaba. Quando a base passar os
+# valores novos para valor_unitário, a coluna e a data ficam vazias e não há nada a escolher.
+CHAVE_EM_VIGOR = 'TAR_Seguinte_Em_Vigor'
+COLUNA_SEGUINTE = 'valor_seguinte'
+
 
 def validar_constantes(constantes_dict):
     """
@@ -126,6 +139,67 @@ def validar_constantes(constantes_dict):
     print("   data/simuladores/simulador-tarifarios-eletricidade/tarifarios_eletricidade_Tiago_Felicia.xlsx")
     print("=" * 72)
     return False
+
+
+def avisar(mensagem):
+    """Aviso no log e, no GitHub Actions, no resumo da corrida (o log só fica como artefacto)."""
+    print(f"⚠️ {mensagem}")
+    resumo = os.environ.get("GITHUB_STEP_SUMMARY")
+    if resumo:
+        with open(resumo, "a", encoding="utf-8") as f:
+            f.write(f"### ⚠️ Preços Horários\n\n{mensagem}\n\n")
+
+
+def ler_numero(valor):
+    """float, ou None se estiver vazio ou não for um número ("0,0457" em texto conta, como no site)."""
+    try:
+        n = float(str(valor).strip().replace(',', '.'))
+    except ValueError:
+        return None
+    return n if pd.notna(n) else None
+
+
+def ler_data_constante(valor):
+    """Data da folha Constantes (MM/DD/AAAA, AAAA-MM-DD ou célula de data do Excel), ou None."""
+    if isinstance(valor, datetime):
+        return valor.date()
+    for formato in ('%m/%d/%Y', '%Y-%m-%d'):
+        try:
+            return datetime.strptime(str(valor).strip(), formato).date()
+        except ValueError:
+            continue
+    return None
+
+
+def ler_constantes_novas(constantes_df, constantes_dict, ultimo_dia):
+    """
+    As TAR já anunciadas para uma data (ver o bloco 0c no topo). Devolve (data, constantes):
+    as constantes a usar a partir dessa data, ou (None, constantes_dict) se não houver data.
+
+    Um valor_seguinte vazio quer dizer que a constante não muda. Mas se já houver dias a
+    calcular a partir da data (ultimo_dia) e faltar o de alguma TAR, a corrida deixa um aviso.
+    """
+    celula = constantes_dict.get(CHAVE_EM_VIGOR)
+    if pd.isna(celula) or not str(celula).strip():
+        return None, constantes_dict
+    em_vigor = ler_data_constante(celula)
+    if em_vigor is None:
+        avisar(f"TAR novas: não se consegue ler a data {CHAVE_EM_VIGOR} da folha Constantes, \"{celula}\" "
+               "(escreve-se MM/DD/AAAA). Os preços saem todos com o valor_unitário.")
+        return None, constantes_dict
+
+    coluna = constantes_df[COLUNA_SEGUINTE] if COLUNA_SEGUINTE in constantes_df.columns else []
+    novas = {k: ler_numero(v) for k, v in zip(constantes_df["constante"], coluna)}
+    novas = {k: v for k, v in novas.items() if v is not None}
+
+    if ultimo_dia >= em_vigor:
+        print(f"   - TAR novas em vigor a {em_vigor:%d/%m/%Y}: usadas nos preços desse dia em diante.")
+        em_falta = sorted(k for k in CHAVES_CONSTANTES_UTILIZADAS if k.startswith('TAR_') and k not in novas)
+        if em_falta:
+            avisar(f"TAR novas: já há preços a partir de {em_vigor:%d/%m/%Y}, mas na folha Constantes falta o "
+                   f"{COLUNA_SEGUINTE} de: {', '.join(em_falta)}. Usa-se o valor_unitário. Se este já for o "
+                   f"novo, apague a data {CHAVE_EM_VIGOR} e o aviso desaparece.")
+    return em_vigor, {**constantes_dict, **novas}
 
 
 def ler_omie_perdas_ciclos():
@@ -285,6 +359,10 @@ def gerar_tabelas_tarifarias(df_omie, ficheiro_config, previsao_erc=None):
         # Guarda: constantes em falta dariam preços a 0 sem qualquer erro visível
         validar_constantes(constantes_dict)
 
+        # TAR já anunciadas para uma data (bloco 0c): desse dia em diante valem as constantes_novas
+        em_vigor, constantes_novas = ler_constantes_novas(constantes_df, constantes_dict,
+                                                          df_omie['Data'].max().date())
+
         # Períodos horários e perdas: os ficheiros por ano da OMIE_PERDAS_CICLOS
         # (já não são uma folha do xlsx — ver omie_perdas_ciclos.py)
         omie_perdas_ciclos = ler_omie_perdas_ciclos()
@@ -293,6 +371,10 @@ def gerar_tabelas_tarifarias(df_omie, ficheiro_config, previsao_erc=None):
     except Exception as e:
         print(f"❌ Erro ao carregar configuração: {e}")
         raise
+
+    def constantes_do_dia(dia):
+        """As constantes em vigor nesse dia (hora de Portugal)."""
+        return constantes_novas if em_vigor and dia >= em_vigor else constantes_dict
 
     # 2. Preparar DataFrame OMIE com o início de cada quarto de hora em UTC. Os merges fazem-se
     # SEMPRE em UTC: em hora de Portugal sem fuso, a hora que se repete em outubro aparecia duas
@@ -407,9 +489,10 @@ def gerar_tabelas_tarifarias(df_omie, ficheiro_config, previsao_erc=None):
             # ERC previsto deste quarto de hora (€/MWh), ou None → constante da BD
             erc_mwh = previsao_erc.get((dt.date(), hora_inicio))
             erc_kwh = erc_mwh / 1000.0 if erc_mwh is not None else None
+            constantes_dia = constantes_do_dia(dt.date())
 
             for comercializador in comercializadores:
-                preco_comercializador_kwh = calcular_preco_comercializador(comercializador, omie_kwh, perdas, constantes_dict, erc_kwh)
+                preco_comercializador_kwh = calcular_preco_comercializador(comercializador, omie_kwh, perdas, constantes_dia, erc_kwh)
                 # Só nas linhas dos tarifários que o usam: vazio = não se aplica ou usou-se a constante
                 erc_linha = erc_mwh if comercializador in TARIFARIOS_COM_ERC else None
                 
@@ -433,7 +516,7 @@ def gerar_tabelas_tarifarias(df_omie, ficheiro_config, previsao_erc=None):
 
                 for ciclo_info in ciclos_processar:
                     # Se a tar_key não for encontrada, tar_kwh será 0.0 (seguro)
-                    tar_kwh = constantes_dict.get(ciclo_info['tar_key'], 0.0) 
+                    tar_kwh = constantes_dia.get(ciclo_info['tar_key'], 0.0) 
                     valor_final_kwh = preco_comercializador_kwh + tar_kwh
                     omie_perdas_tar_kwh = (omie_kwh * perdas) + tar_kwh
                     
@@ -494,8 +577,10 @@ def gerar_tabelas_tarifarias(df_omie, ficheiro_config, previsao_erc=None):
     print("✅ Cálculos concluídos.")
 
     # Filtrar apenas as constantes efetivamente utilizadas nos cálculos
-    # (lista única em CHAVES_CONSTANTES_UTILIZADAS, no topo do ficheiro)
-    constantes_utilizadas = {k: v for k, v in constantes_dict.items() if k in CHAVES_CONSTANTES_UTILIZADAS}
+    # (lista única em CHAVES_CONSTANTES_UTILIZADAS, no topo do ficheiro), com os valores
+    # do primeiro dia; a TAR de cada quarto de hora está na coluna 'tar'
+    constantes_utilizadas = {k: v for k, v in constantes_do_dia(min(dias_a_processar)).items()
+                             if k in CHAVES_CONSTANTES_UTILIZADAS}
 
     return df_quarto_horario_final, df_horario_final, constantes_utilizadas
 
