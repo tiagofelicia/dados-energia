@@ -1434,7 +1434,7 @@
    "url": "https://dados.tiagofelicia.pt/data/gas/reservas_gas.csv"
   },
   {
-   "bytes": 2028981,
+   "bytes": 2029325,
    "cadencia": "1x/dia",
    "caminho": "data/agregados/",
    "colunas": [
@@ -1477,7 +1477,7 @@
    "padrao": "data/agregados/omie_*.csv",
    "titulo": "Agregados OMIE (diário, mensal, anual)",
    "tolerancia_dias": 2,
-   "ultima_data": "2026-12-23",
+   "ultima_data": "2026-12-24",
    "url": "https://dados.tiagofelicia.pt/data/agregados/"
   },
   {
@@ -1486,7 +1486,7 @@
     "De 15/06/2022 a 31/12/2023 o mecanismo ibérico baixou o OMIE; o custo do ajuste, pago à parte pelos consumidores, não está aqui.",
     "As colunas omip não são histórico do OMIE: são os futuros OMIP da sessão em omip_sessao e, nos períodos horários, uma previsão própria (o OMIP é um só preço para todas as horas). As colunas omie são só o OMIE real."
    ],
-   "bytes": 4747,
+   "bytes": 4906,
    "cadencia": "1x/dia",
    "caminho": "data/agregados/tar_omie_btn.csv",
    "colunas": [
@@ -1529,10 +1529,10 @@
    "formato": "csv",
    "grupo": "agregados",
    "id": "agregados-tar-omie",
-   "linhas": 20,
+   "linhas": 21,
    "titulo": "TAR de energia em BTN e OMIE por período da TAR",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-12-23",
+   "ultima_data": "2026-12-24",
    "url": "https://dados.tiagofelicia.pt/data/agregados/tar_omie_btn.csv"
   },
   {
@@ -1540,7 +1540,7 @@
     "A solar é a que entra na rede: o autoconsumo não está aqui.",
     "Os dias da mudança da hora têm 23 e 25 horas; o ficheiro do ano em curso vai até ao último dia completo."
    ],
-   "bytes": 3632148,
+   "bytes": 3632142,
    "cadencia": "1x/dia",
    "caminho": "data/agregados/eolica_solar/",
    "colunas": [
@@ -1560,7 +1560,7 @@
    "url": "https://dados.tiagofelicia.pt/data/agregados/eolica_solar/"
   },
   {
-   "bytes": 825253,
+   "bytes": 825260,
    "cadencia": "1x/dia",
    "caminho": "data/agregados/",
    "colunas": [
@@ -1639,7 +1639,7 @@
     "Nos dias ainda sem ERC publicado, o ERC é previsão própria (erc_previsao.py); 'erc_previsto' diz quantos quartos de hora do dia o são.",
     "'slots' só aparece nos dias de mudança de hora (92 ou 100 quartos de hora)."
    ],
-   "bytes": 1823270,
+   "bytes": 1825150,
    "cadencia": "1x/dia",
    "caminho": "data/agregados/erc_omie/",
    "descricao": "Por dia e quarto de hora, em hora de Portugal: o OMIE PT, o ERC e o fator de perdas BT da ERSE (desde 2025), desde 14/03/2024. Derivado de data/omie/, data/erc/isp/ e da tabela OMIE_PERDAS_CICLOS do simulador.",
@@ -1650,7 +1650,7 @@
    "padrao": "data/agregados/erc_omie/*.json",
    "titulo": "OMIE PT, ERC e perdas por quarto de hora (um ficheiro por mês)",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-12-23",
+   "ultima_data": "2026-12-24",
    "url": "https://dados.tiagofelicia.pt/data/agregados/erc_omie/"
   },
   {
@@ -1736,7 +1736,7 @@
    "linhas": 390,
    "titulo": "Mercados de energia por trimestre",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-12-23",
+   "ultima_data": "2026-12-24",
    "url": "https://dados.tiagofelicia.pt/data/agregados/mercados_trimestral.csv"
   },
   {
@@ -1744,7 +1744,7 @@
     "São emissões de CICLO DE VIDA, não diretas: não comparáveis com o Inventário Nacional da APA nem com o indicador da EEA.",
     "Cobre a produção nacional, não o consumo: as importações de Espanha (25% do consumo em 2024) não estão incluídas. A intensidade do consumo, com as importações, está em origem_importacoes_*.csv (desde 2015)."
    ],
-   "bytes": 484128,
+   "bytes": 484130,
    "cadencia": "1x/dia",
    "caminho": "data/emissoes/",
    "colunas": [
@@ -2494,7 +2494,7 @@
    "url": "https://dados.tiagofelicia.pt/data/regulado/"
   }
  ],
- "gerado_em": "2026-12-23T13:57:29+00:00",
+ "gerado_em": "2026-12-23T14:10:57+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -2526,7 +2526,7 @@
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 647315508,
+  "bytes": 647317894,
   "datasets": 83,
   "ficheiros": 2589
  }
