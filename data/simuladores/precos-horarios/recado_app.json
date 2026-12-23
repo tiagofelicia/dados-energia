@@ -1,0 +1,9 @@
+{
+  "_ajuda": "Recado que aparece no topo da app «Preço da Luz». Sem título, não aparece nada. id: um texto diferente em cada recado (quem já fechou um não o volta a ver). ligacao: uma página do site, ou vazio. de e ate: AAAA-MM-DD, ou vazio.",
+  "id": "",
+  "titulo": "",
+  "texto": "",
+  "ligacao": "",
+  "de": "",
+  "ate": ""
+}
