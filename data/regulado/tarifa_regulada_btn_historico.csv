@@ -948,3 +948,37 @@ de,ate,tabela,secao,opcao,escalao_kva_ou_periodo,unidade,valor
 2026-10-01,2026-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (>20,7 kVA)",Energia ativa,Tarifa de longas utilizações,Horas de ponta,EUR/kWh,0.2673
 2026-10-01,2026-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (>20,7 kVA)",Energia ativa,Tarifa de longas utilizações,Horas cheias,EUR/kWh,0.1618
 2026-10-01,2026-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (>20,7 kVA)",Energia ativa,Tarifa de longas utilizações,Horas de vazio,EUR/kWh,0.1010
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (≤20,7 kVA e >2,3 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",3.45,EUR/dia,0.1981
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (≤20,7 kVA e >2,3 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",4.60,EUR/dia,0.2583
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (≤20,7 kVA e >2,3 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",5.75,EUR/dia,0.3138
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (≤20,7 kVA e >2,3 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",6.90,EUR/dia,0.3720
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (≤20,7 kVA e >2,3 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",10.35,EUR/dia,0.5468
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (≤20,7 kVA e >2,3 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",13.80,EUR/dia,0.7216
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (≤20,7 kVA e >2,3 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",17.25,EUR/dia,0.8964
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (≤20,7 kVA e >2,3 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",20.70,EUR/dia,1.0712
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (≤20,7 kVA e >2,3 kVA)",Energia ativa,Tarifa simples,,EUR/kWh,0.1740
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (≤20,7 kVA e >2,3 kVA)",Energia ativa,Tarifa bi-horária,Horas fora de vazio,EUR/kWh,0.2064
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (≤20,7 kVA e >2,3 kVA)",Energia ativa,Tarifa bi-horária,Horas de vazio,EUR/kWh,0.1181
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (≤20,7 kVA e >2,3 kVA)",Energia ativa,Tarifa tri-horária,Horas de ponta,EUR/kWh,0.2638
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (≤20,7 kVA e >2,3 kVA)",Energia ativa,Tarifa tri-horária,Horas cheias,EUR/kWh,0.1756
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (≤20,7 kVA e >2,3 kVA)",Energia ativa,Tarifa tri-horária,Horas de vazio,EUR/kWh,0.1181
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (≤2,3 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",1.15,EUR/dia,0.0923
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (≤2,3 kVA)",Potência contratada,"Tarifa simples, bi-horária e tri-horária",2.30,EUR/dia,0.1527
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (≤2,3 kVA)",Energia ativa,Tarifa simples,,EUR/kWh,0.1716
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (≤2,3 kVA)",Energia ativa,Tarifa bi-horária,Horas fora de vazio,EUR/kWh,0.2064
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (≤2,3 kVA)",Energia ativa,Tarifa bi-horária,Horas de vazio,EUR/kWh,0.1181
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (≤2,3 kVA)",Energia ativa,Tarifa tri-horária,Horas de ponta,EUR/kWh,0.2638
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (≤2,3 kVA)",Energia ativa,Tarifa tri-horária,Horas cheias,EUR/kWh,0.1756
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (≤2,3 kVA)",Energia ativa,Tarifa tri-horária,Horas de vazio,EUR/kWh,0.1181
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (>20,7 kVA)",Potência contratada,Tarifa de médias utilizações,27.6,EUR/dia,1.3833
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (>20,7 kVA)",Potência contratada,Tarifa de médias utilizações,34.5,EUR/dia,1.7186
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (>20,7 kVA)",Potência contratada,Tarifa de médias utilizações,41.4,EUR/dia,2.0540
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (>20,7 kVA)",Potência contratada,Tarifa de longas utilizações,27.6,EUR/dia,2.0248
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (>20,7 kVA)",Potência contratada,Tarifa de longas utilizações,34.5,EUR/dia,2.5232
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (>20,7 kVA)",Potência contratada,Tarifa de longas utilizações,41.4,EUR/dia,3.0215
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (>20,7 kVA)",Energia ativa,Tarifa de médias utilizações,Horas de ponta,EUR/kWh,0.3204
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (>20,7 kVA)",Energia ativa,Tarifa de médias utilizações,Horas cheias,EUR/kWh,0.1723
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (>20,7 kVA)",Energia ativa,Tarifa de médias utilizações,Horas de vazio,EUR/kWh,0.1055
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (>20,7 kVA)",Energia ativa,Tarifa de longas utilizações,Horas de ponta,EUR/kWh,0.2762
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (>20,7 kVA)",Energia ativa,Tarifa de longas utilizações,Horas cheias,EUR/kWh,0.1672
+2027-01-01,2027-12-31,"TARIFA TRANSITÓRIA DE VENDA A CLIENTES FINAIS EM BTN (>20,7 kVA)",Energia ativa,Tarifa de longas utilizações,Horas de vazio,EUR/kWh,0.1044
