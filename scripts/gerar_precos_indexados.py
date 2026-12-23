@@ -10,10 +10,13 @@ PARA QUE SERVE
 O precos-horarios.csv tem ~1,7 MB: serve a página Preços Horários, que mostra
 também o OMIE, a TAR e o ERC de cada intervalo, mas é demasiado para quem só quer
 o preço de agora (um widget de telemóvel, por exemplo). Aqui vão só os preços
-finais: ~90 KB, ~20 KB comprimidos.
+finais: ~100 KB, ~20 KB comprimidos.
 
 Não calcula nada: lê o precos-horarios.csv já publicado, por isso os dois têm
-sempre os mesmos valores.
+sempre os mesmos valores. A tarifa regulada vem do histórico da ERSE
+(data/regulado), pelos períodos horários dos CSV do simulador. No fim do ano, se
+o histórico ainda não tiver a do ano seguinte, o dia 1 de janeiro sai sem ela
+(null) e a corrida deixa um aviso.
 
 O IDENTIFICADOR DE CADA TARIFÁRIO
 ---------------------------------
@@ -31,6 +34,9 @@ FORMATO
   dias[d]                      dia, início em UTC, n.º de intervalos e OMIE de Portugal
   opcoes[o]                    o nome de cada opção horária
   tarifarios[id].precos[o][d]  os preços do dia d, um por quarto de hora
+  reguladas[id].precos[o][d]   o mesmo, da tarifa regulada: para a comparar com os
+                               indexados. Vai à parte porque não é um indexado, e
+                               quem lista os tarifários não a quer lá.
 
 O intervalo i começa em inicio_utc + i × 15 minutos: não é preciso saber nada de
 fusos nem de mudanças de hora (nesses dias há 92 ou 100 intervalos em vez de 96).
@@ -55,6 +61,9 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(os.path.dirname(SCRIPT_DIR), "data")
 ENTRADA = os.path.join(DATA_DIR, "omie", "precos-horarios.csv")
 SAIDA = os.path.join(DATA_DIR, "simuladores", "precos-horarios", "precos_indexados.json")
+REGULADO = os.path.join(DATA_DIR, "regulado", "tarifa_regulada_btn_historico.csv")
+CICLOS = os.path.join(DATA_DIR, "simuladores", "simulador-tarifarios-eletricidade", "csv",
+                      "OMIE_PERDAS_CICLOS_{ano}.csv")
 
 try:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -86,6 +95,24 @@ OPCOES = {
     "Tri-horário > 20.7 kVA - Ciclo Diário": "TDA",
     "Tri-horário > 20.7 kVA - Ciclo Semanal": "TSA",
 }
+
+# Tarifa regulada: identificador → nome, quadro do histórico da ERSE e, para cada
+# opção horária, a tarifa desse quadro. Acima de 20,7 kVA vai só a de médias
+# utilizações, com a potência quase ao preço da TAR, como nos indexados. Na de
+# longas utilizações a potência custa muito mais: comparar só a energia enganava.
+REGULADAS = {
+    "regulada": ("Tarifa regulada", "≤20,7 kVA e >2,3 kVA", {
+        "S": "Tarifa simples",
+        "BD": "Tarifa bi-horária", "BS": "Tarifa bi-horária",
+        "TD": "Tarifa tri-horária", "TS": "Tarifa tri-horária",
+    }),
+    "regulada-medias-utilizacoes": ("Tarifa regulada de médias utilizações", ">20,7 kVA", {
+        "TDA": "Tarifa de médias utilizações", "TSA": "Tarifa de médias utilizações",
+    }),
+}
+# Opção horária → coluna dos períodos nos OMIE_PERDAS_CICLOS_AAAA.csv (a simples não tem)
+COLUNA_PERIODOS = {"BD": "BD", "BS": "BS", "TD": "TD", "TS": "TS", "TDA": "TD", "TSA": "TS"}
+PERIODOS = {"V": "Horas de vazio", "F": "Horas fora de vazio", "C": "Horas cheias", "P": "Horas de ponta"}
 
 PASSO = timedelta(minutes=15)
 INTERVALOS_VALIDOS = (92, 96, 100)   # 23, 24 e 25 horas
@@ -200,6 +227,56 @@ def construir(series):
     return dados, avisos
 
 
+def ler_regulado(caminho, dia):
+    """A energia da tarifa regulada em vigor nesse dia: {(quadro, tarifa, período): €/kWh}."""
+    precos = {}
+    with open(caminho, encoding="utf-8-sig", newline="") as f:
+        for l in csv.DictReader(f):
+            if l["secao"] == "Energia ativa" and l["de"] <= dia <= l["ate"]:
+                quadro = l["tabela"].rpartition("(")[2].rstrip(")")
+                precos[quadro, l["opcao"], l["escalao_kva_ou_periodo"]] = float(l["valor"])
+    return precos
+
+
+def ler_periodos(caminho, dia):
+    """O período horário de cada quarto de hora do dia, por coluna. No CSV vêm por ordem."""
+    a, m, d = dia.split("-")
+    with open(caminho, encoding="utf-8-sig", newline="") as f:
+        linhas = [l for l in csv.DictReader(f) if l["Data"] == f"{m}/{d}/{a}"]
+    return {c: [PERIODOS[l[c]] for l in linhas] for c in set(COLUNA_PERIODOS.values())}
+
+
+def construir_reguladas(dias, regulado, ciclos):
+    """(reguladas, avisos), nos mesmos dias e intervalos dos indexados.
+
+    Serve só para comparar: o que faltar fica a null e deixa um aviso, sem impedir
+    os preços dos indexados de saírem.
+    """
+    avisos = []
+    reguladas = {i: {"nome": nome, "precos": {o: [None] * len(dias) for o in tarifas}}
+                 for i, (nome, _, tarifas) in REGULADAS.items()}
+    for d, dia in enumerate(dias):
+        iso, n = dia["dia"], dia["intervalos"]
+        try:
+            precos = ler_regulado(regulado, iso)
+            if not precos:
+                raise DadosInvalidos("o histórico não tem preços para este dia")
+            periodos = ler_periodos(ciclos.format(ano=iso[:4]), iso)
+            if any(len(p) != n for p in periodos.values()):
+                raise DadosInvalidos(f"períodos horários de {len(periodos['BD'])} intervalos em vez de {n}")
+            series = {(i, o): [precos[quadro, tarifa, p] for p in
+                               (periodos[COLUNA_PERIODOS[o]] if o in COLUNA_PERIODOS else [""] * n)]
+                      for i, (_, quadro, tarifas) in REGULADAS.items() for o, tarifa in tarifas.items()}
+        except KeyError as e:
+            avisos.append(f"{iso}: sem tarifa regulada (falta {e})")
+        except (OSError, ValueError, DadosInvalidos) as e:
+            avisos.append(f"{iso}: sem tarifa regulada ({e})")
+        else:
+            for (i, o), serie in series.items():
+                reguladas[i]["precos"][o][d] = serie
+    return reguladas, avisos
+
+
 def formatar(dados):
     """JSON com cada série numa linha: pequeno e, mesmo assim, legível num diff."""
     def curto(x):
@@ -212,13 +289,14 @@ def formatar(dados):
     linhas.append(",\n".join(curto(d) for d in dados["dias"]))
     linhas.append("],")
     linhas.append(f'"opcoes":{curto(dados["opcoes"])},')
-    linhas.append('"tarifarios":{')
-    blocos = []
-    for ident, t in dados["tarifarios"].items():
-        series = ",\n".join(f'"{o}":{curto(p)}' for o, p in t["precos"].items())
-        blocos.append(f'"{ident}":{{"nome":{curto(t["nome"])},"precos":{{\n{series}\n}}}}')
-    linhas.append(",\n".join(blocos))
-    linhas.append("}")
+    for chave, fim in (("tarifarios", "},"), ("reguladas", "}")):
+        linhas.append(f'"{chave}":{{')
+        blocos = []
+        for ident, t in dados[chave].items():
+            series = ",\n".join(f'"{o}":{curto(p)}' for o, p in t["precos"].items())
+            blocos.append(f'"{ident}":{{"nome":{curto(t["nome"])},"precos":{{\n{series}\n}}}}')
+        linhas.append(",\n".join(blocos))
+        linhas.append(fim)
     linhas.append("}")
     return "\n".join(linhas) + "\n"
 
@@ -251,6 +329,8 @@ def main():
     p = argparse.ArgumentParser(description="Preços dos indexados num ficheiro leve.")
     p.add_argument("--csv", default=ENTRADA)
     p.add_argument("--saida", default=SAIDA)
+    p.add_argument("--regulado", default=REGULADO)
+    p.add_argument("--ciclos", default=CICLOS, help="CSV dos períodos horários, com {ano} no nome")
     args = p.parse_args()
 
     try:
@@ -258,7 +338,8 @@ def main():
     except (OSError, ValueError, KeyError, DadosInvalidos) as e:
         print(f"::error::precos_indexados.json não foi atualizado: {e}")
         return 1
-    for aviso in avisos:
+    dados["reguladas"], sem_regulada = construir_reguladas(dados["dias"], args.regulado, args.ciclos)
+    for aviso in avisos + sem_regulada:
         print(f"::warning::precos_indexados.json: {aviso}")
     gravar(dados, args.saida)
     return 0
