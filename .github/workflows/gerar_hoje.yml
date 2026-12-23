@@ -9,6 +9,12 @@
 #   → data/simuladores/precos-horarios/precos_indexados.json
 #                               o preço de cada tarifário indexado por quarto de hora (~90 KB)
 #
+# gerar_medias_indexados.py
+#   → data/simuladores/precos-horarios/medias_indexados.csv
+#                               a média de cada dia em cada tarifário indexado e na regulada (o histórico)
+#   → data/simuladores/precos-horarios/medias_indexados.json
+#                               os últimos 30 dias e os últimos 13 meses (~25 KB)
+#
 # gerar_resumo_dia.py
 #   → data/resumo/resumo_dia.json               o resumo do dia, para a página /resumo-do-dia (~20 KB)
 #   → data/resumo/AAAA/resumo_AAAA-MM-DD.json   o arquivo, um por dia (como ficou na última corrida do dia)
@@ -151,6 +157,15 @@ jobs:
           set -o pipefail
           python scripts/gerar_precos_indexados.py 2>&1 | tee -a logs/hoje.log
 
+      # A média de cada dia e de cada mês, tirada do precos_indexados.json: só depois
+      # dele. Um dia que falhe é feito na corrida seguinte. continue-on-error como acima.
+      - name: Gerar médias dos indexados
+        id: medias
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python scripts/gerar_medias_indexados.py 2>&1 | tee -a logs/hoje.log
+
       # O resumo do dia (data/resumo/) junta os mercados todos para a página
       # /resumo-do-dia do site. continue-on-error: um erro no resumo não pode
       # impedir o hoje.json e o manifesto de saírem; um resumo parado é apanhado
@@ -203,7 +218,7 @@ jobs:
       # dos preços dos indexados deixaria a corrida verde, e uma falha que não se vê
       # não se corrige.
       - name: Assinalar a falha do hoje.json ou dos preços dos indexados
-        if: steps.hoje.outcome == 'failure' || steps.indexados.outcome == 'failure'
+        if: steps.hoje.outcome == 'failure' || steps.indexados.outcome == 'failure' || steps.medias.outcome == 'failure'
         run: |
-          echo "::error::Falharam: gerar_hoje.py (${{ steps.hoje.outcome }}) ou gerar_precos_indexados.py (${{ steps.indexados.outcome }}) — ver as anotações e o artefacto log-hoje. O resto foi gravado."
+          echo "::error::Falharam: gerar_hoje.py (${{ steps.hoje.outcome }}), gerar_precos_indexados.py (${{ steps.indexados.outcome }}) ou gerar_medias_indexados.py (${{ steps.medias.outcome }}) — ver as anotações e o artefacto log-hoje. O resto foi gravado."
           exit 1
