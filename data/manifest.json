@@ -2205,7 +2205,7 @@
     "A chave é (data_iso, periodo). Nos dias de mudança de hora o 'intervalo' repete-se ou salta; o 'data_utc' não.",
     "Em 137 períodos de 18 dias (fevereiro de 2026 e 09/05/2026) o erc_total_eur publicado pela REN fica abaixo da soma das componentes (241 371 EUR no conjunto). Os valores são guardados como a fonte os dá; nos restantes períodos a diferença é de arredondamento (< 0,01 EUR)."
    ],
-   "bytes": 14068790,
+   "bytes": 14082836,
    "cadencia": "2x/dia (num PC em Portugal)",
    "caminho": "data/erc/isp/",
    "colunas": [
@@ -2245,14 +2245,14 @@
    ],
    "titulo": "Encargos de regulação (ERC) — por período",
    "tolerancia_dias": 5,
-   "ultima_data": "2026-12-21",
+   "ultima_data": "2026-12-22",
    "url": "https://dados.tiagofelicia.pt/data/erc/isp/"
   },
   {
    "avisos": [
     "HORÁRIO até 30/09/2025 (periodo 1-24, minutos=60) e de 15 minutos desde 01/10/2025 (periodo 1-96, minutos=15). Antes de juntar com o erc-isp por (data_iso, periodo), filtre ou agregue pela coluna 'minutos'."
    ],
-   "bytes": 54686817,
+   "bytes": 54765659,
    "cadencia": "2x/dia (num PC em Portugal)",
    "caminho": "data/erc/brp/",
    "colunas": [
@@ -2283,14 +2283,14 @@
    ],
    "titulo": "Encargos de regulação (ERC) — por agente",
    "tolerancia_dias": 5,
-   "ultima_data": "2026-12-21",
+   "ultima_data": "2026-12-22",
    "url": "https://dados.tiagofelicia.pt/data/erc/brp/"
   },
   {
    "avisos": [
     "A unidade da quantidade varia com o código (MWh para energia, MW para banda): ver a coluna 'unidade' do dicionário."
    ],
-   "bytes": 75554600,
+   "bytes": 75618813,
    "cadencia": "2x/dia (num PC em Portugal)",
    "caminho": "data/erc/tipo/",
    "colunas": [
@@ -2315,7 +2315,7 @@
    ],
    "titulo": "Encargos de regulação (ERC) — por tipo de encargo",
    "tolerancia_dias": 5,
-   "ultima_data": "2026-12-21",
+   "ultima_data": "2026-12-22",
    "url": "https://dados.tiagofelicia.pt/data/erc/tipo/"
   },
   {
@@ -2494,7 +2494,7 @@
    "url": "https://dados.tiagofelicia.pt/data/regulado/"
   }
  ],
- "gerado_em": "2026-12-24T14:17:46+00:00",
+ "gerado_em": "2026-12-24T14:23:04+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -2526,7 +2526,7 @@
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 647677969,
+  "bytes": 647835070,
   "datasets": 83,
   "ficheiros": 2590
  }
