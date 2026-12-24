@@ -1001,7 +1001,7 @@
     "A maioria das estações dá um valor por hora; algumas (as de Espanha, por exemplo) de 15 em 15 minutos e as de rega do Alentejo um por dia. As horas são o início do intervalo, em UTC (data_utc). O InfoÁgua dá a hora sem fuso: é tratada como hora de Lisboa. A chave de cada albufeira é a coluna do producao-albufeiras-snirh ou, nas que lá não estão, o nome com a mesma regra (minúsculas, sem acentos, «_»).",
     "Valores de tempo real, como a APA os publica no InfoÁgua: a percentagem pode diferir um pouco da do producao-albufeiras-snirh (valor diário do SNIRH), e o caudal afluente nem sempre vem em todas as horas."
    ],
-   "bytes": 84372,
+   "bytes": 84358,
    "cadencia": "de hora a hora",
    "caminho": "data/producao/albufeiras_agora.json",
    "descricao": "Volume armazenado (% da capacidade, como a APA o publica), cota (m) e caudais afluente e efluente (m3/s), de hora a hora, nas últimas 48 horas, nas estações de albufeira do InfoÁgua que publicaram nesse período: o InfoÁgua tem 62 (em novembro de 2026), 9 delas em Espanha, junto à fronteira, e as que publicam mudam de dia para dia. Fonte: APA (InfoÁgua).",
@@ -1020,7 +1020,7 @@
     "Uma linha por valor publicado: na maioria das estações, um por hora; nalgumas, de 15 em 15 minutos; nas de rega do Alentejo, um por dia.",
     "Começa com as 48 horas antes da primeira recolha (21/11/2026): o InfoÁgua não guarda mais. Uma hora que a APA não publicou, ou que caiu numa corrida falhada há mais de 48 h, fica em falta."
    ],
-   "bytes": 2554389,
+   "bytes": 2556867,
    "cadencia": "de hora a hora",
    "caminho": "data/producao/albufeiras-horario/",
    "colunas": [
@@ -1037,7 +1037,7 @@
    "formato": "csv",
    "grupo": "producao",
    "id": "producao-albufeiras-horario",
-   "linhas": 39811,
+   "linhas": 39849,
    "padrao": "data/producao/albufeiras-horario/albufeiras_horario_*.csv",
    "titulo": "Albufeiras — histórico de hora a hora",
    "tolerancia_dias": 1,
@@ -1051,7 +1051,7 @@
     "Basta um dia em comum com o SNIRH para calcular a capacidade (as semanais só têm um por semana): com poucos dias, a conversão é menos segura.",
     "Ficam de fora as albufeiras sem estação no InfoÁgua, as que o InfoÁgua só dá às 07:00 e as que dariam uma capacidade mais de 25% longe da da lista."
    ],
-   "bytes": 40614,
+   "bytes": 41769,
    "cadencia": "de hora a hora (só há linhas com o SNIRH atrasado)",
    "caminho": "data/producao/albufeiras_provisorio_diario.csv",
    "colunas": [
@@ -1066,7 +1066,7 @@
    "formato": "csv",
    "grupo": "producao",
    "id": "producao-albufeiras-provisorio",
-   "linhas": 1025,
+   "linhas": 1054,
    "titulo": "Albufeiras — valores provisórios dos dias que o SNIRH ainda não publicou",
    "tolerancia_dias": 400,
    "ultima_data": null,
@@ -2494,7 +2494,7 @@
    "url": "https://dados.tiagofelicia.pt/data/regulado/"
   }
  ],
- "gerado_em": "2026-12-24T22:17:32+00:00",
+ "gerado_em": "2026-12-24T23:16:25+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -2526,7 +2526,7 @@
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 648729970,
+  "bytes": 648733589,
   "datasets": 83,
   "ficheiros": 2590
  }
