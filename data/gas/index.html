@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>data/gas/ — Dados Abertos de Energia | Tiago Felícia</title>
+<meta name="description" content="Ficheiros de Índices MIBGAS; Instantâneo MIBGAS do dia; Curva forward do gás ibérico; Spread PVB-TTF; Consumo mensal de gás natural em Portugal; Reservas de gás natural de Portugal, de Espanha e da UE. Licença CC BY 4.0.">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" type="image/svg+xml" href="https://www.tiagofelicia.pt/images/favicon.svg">
+<style>
+:root {
+  --bg: #f4f6f8; --card: #ffffff; --texto: #2c3e50; --texto-2: #5a6a7a;
+  --acento: #2563eb; --borda: #dde4ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a; --card: #1e293b; --texto: #e2e8f0; --texto-2: #94a3b8;
+    --acento: #60a5fa; --borda: #334155;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--texto); line-height: 1.6; }
+a { color: var(--acento); }
+main { max-width: 980px; margin: 0 auto; padding: 20px 16px 60px; }
+h1 { font-size: 1.35rem; margin: 6px 0 4px; overflow-wrap: anywhere; }
+section { background: var(--card); border: 1px solid var(--borda); border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+h2 { font-size: 1.1rem; margin: 0 0 8px; }
+h3 { font-size: .95rem; margin: 14px 0 2px; color: var(--texto-2); }
+p, li { font-size: .92rem; }
+.nota { color: var(--texto-2); }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; overflow-wrap: anywhere; }
+ul.ficheiros { list-style: none; padding: 0; margin: 6px 0 0; }
+ul.ficheiros.em-linha { display: flex; flex-wrap: wrap; gap: 2px 16px; }
+</style>
+</head>
+<body>
+<main>
+<p><a href="/">← Catálogo dos dados</a></p>
+<h1><code>data/gas/</code></h1>
+<p class="nota">Os ficheiros desta pasta, sob licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt">CC BY 4.0</a> (atribuição: Tiago Felícia — www.tiagofelicia.pt). A última data de cada dataset está no <a href="/data/manifest.json">manifest.json</a> e no <a href="/status.html">estado dos dados</a>.</p>
+<section id="gas-mibgas">
+<h2>Índices MIBGAS</h2>
+<p>Índices diários do mercado ibérico de gás natural (PT, ES, VTP, PVB, GNL, armazenamento), desde 17/12/2015. Só preços reais: sem futuros, sem preenchimento de lacunas.</p>
+<p class="nota">1 ficheiro · <code>data/gas/mibgas_spot.csv</code> · 3x/dia</p>
+<ul class="ficheiros"><li><a href="mibgas_spot.csv">mibgas_spot.csv</a></li></ul>
+</section>
+<section id="gas-hoje">
+<h2>Instantâneo MIBGAS do dia</h2>
+<p>Último índice diário PT e ES, variação face ao dia anterior, médias e extremos de 30 dias e a série desses 30 dias, para dashboards e widgets (~2 KB).</p>
+<p class="nota">1 ficheiro · <code>data/gas/hoje.json</code> · a cada atualização</p>
+<ul class="ficheiros"><li><a href="hoje.json">hoje.json</a></li></ul>
+</section>
+<section id="gas-futuros">
+<h2>Curva forward do gás ibérico</h2>
+<p>Produtos a prazo negociados no MIBGAS em preço absoluto, do intradiário ao ano Y+2, desde 16/12/2015. A coluna &#x27;rotulo&#x27; traduz o código relativo (GMES_M+2) no período de entrega a que a cotação se refere (Maio 2025).</p>
+<ul><li>Os produtos de médio e longo prazo existem só para ES — a liquidez forward está no hub espanhol.</li><li>Só há linhas em dias de sessão; nem todos os produtos negoceiam todos os dias.</li><li>horizonte &#x27;intradiario&#x27; entrega no próprio dia da sessão e &#x27;dia&#x27; entrega de D+1 a D+3: ambos têm dias_entrega=1.</li></ul>
+<p class="nota">1 ficheiro · <code>data/gas/mibgas_futuros.csv</code> · 3x/dia</p>
+<ul class="ficheiros"><li><a href="mibgas_futuros.csv">mibgas_futuros.csv</a></li></ul>
+</section>
+<section id="gas-ttf-spread">
+<h2>Spread PVB-TTF</h2>
+<p>Prémio do gás ibérico face ao benchmark europeu TTF, para 15 produtos de D+1 a Y+2, desde 02/01/2024.</p>
+<ul><li>Só há linhas em dias de sessão (~255/ano): fins de semana e feriados não têm cotação.</li><li>ttf_derivado é uma estimativa (±1 EUR/MWh), não o índice oficial.</li><li>A chave é (data_iso, produto, entrega_inicio): os produtos de estação W e S cotam duas estações em simultâneo e aparecem duas vezes na mesma sessão.</li></ul>
+<p class="nota">1 ficheiro · <code>data/gas/mibgas_ttf_spread.csv</code> · 3x/dia</p>
+<ul class="ficheiros"><li><a href="mibgas_ttf_spread.csv">mibgas_ttf_spread.csv</a></li></ul>
+</section>
+<section id="gas-consumo">
+<h2>Consumo mensal de gás natural em Portugal</h2>
+<p>Consumo de gás natural em Portugal continental por mês, em GWh, desde janeiro de 2014: o total, o mercado convencional (consumo doméstico e industrial) e o mercado elétrico (centrais de ciclo combinado). Fonte: REN (Data Hub).</p>
+<ul><li>Os valores são os da REN, em GWh inteiros: o total pode diferir da soma dos dois mercados em 1 GWh por arredondamento.</li></ul>
+<p class="nota">1 ficheiro · <code>data/gas/consumo_gas_mensal.csv</code> · 1x/dia (valor mensal)</p>
+<ul class="ficheiros"><li><a href="consumo_gas_mensal.csv">consumo_gas_mensal.csv</a></li></ul>
+</section>
+<section id="gas-reservas">
+<h2>Reservas de gás natural de Portugal, de Espanha e da UE</h2>
+<p>Gás guardado nos armazenamentos subterrâneos de Portugal, de Espanha e da União Europeia, por dia de gás, desde 2011: TWh armazenados, capacidade, enchimento em %, injeção e extração em GWh/dia. Fonte: GIE AGSI (Gas Infrastructure Europe).</p>
+<ul><li>A atribuição à fonte é obrigatória: «Fonte: GIE AGSI».</li><li>Uma linha por dia e zona (PT, ES, EU); EU é o agregado da própria AGSI. Portugal só tem valores desde 12/11/2011.</li><li>estado: E estimado, C confirmado (a AGSI revê os dias recentes), R valor da REN — só Portugal, nos dias que a AGSI ainda não confirmou.</li></ul>
+<p class="nota">1 ficheiro · <code>data/gas/reservas_gas.csv</code> · 1x/dia</p>
+<ul class="ficheiros"><li><a href="reservas_gas.csv">reservas_gas.csv</a></li></ul>
+</section>
+</main>
+</body>
+</html>
