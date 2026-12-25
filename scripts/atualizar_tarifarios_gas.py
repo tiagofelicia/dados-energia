@@ -125,7 +125,8 @@ def parse_omip_product_name(product_name, today):
     month_map = {'Jan': 1, 'Feb': 2, 'Mar': 3, 'Apr': 4, 'May': 5, 'Jun': 6, 'Jul': 7, 'Aug': 8, 'Sep': 9, 'Oct': 10, 'Nov': 11, 'Dec': 12}
     product_name = str(product_name).strip()
     try:
-        match = re.search(r'FGE\s+D\s+\w+(\d{1,2})(\w{3})-(\d{2})', product_name)
+        # «FGE D Tu29Dec-26»: duas letras do dia da semana e o dia do mês, com um ou dois algarismos
+        match = re.search(r'FGE\s+D\s+[A-Za-z]{2}(\d{1,2})([A-Za-z]{3})-(\d{2})', product_name)
         if match:
             day, month_str, year_short = match.groups(); month = month_map[month_str.capitalize()]; year = 2000 + int(year_short)
             date = datetime.date(year, month, int(day)); return {'start': date, 'end': date, 'priority': 1}
@@ -136,7 +137,8 @@ def parse_omip_product_name(product_name, today):
         match = re.search(r'FGE\s+WkDs(\d{1,2})-(\d{2})', product_name)
         if match:
             week, year_short = match.groups(); year = 2000 + int(year_short)
-            start_date = datetime.datetime.strptime(f'{year}-W{int(week)-1}-1', "%Y-W%W-%w").date(); end_date = start_date + datetime.timedelta(days=4); return {'start': start_date, 'end': end_date, 'priority': 3}
+            # A semana é a ISO: a 53-26 começa a 28/12/2026 e a 01-27 a 04/01/2027
+            start_date = datetime.date.fromisocalendar(year, int(week), 1); end_date = start_date + datetime.timedelta(days=4); return {'start': start_date, 'end': end_date, 'priority': 3}
         match = re.search(r'FGE\s+M\s+(\w{3})-(\d{2})', product_name)
         if match:
             month_str, year_short = match.groups(); month = month_map[month_str.capitalize()]; year = 2000 + int(year_short)

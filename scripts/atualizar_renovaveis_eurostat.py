@@ -76,7 +76,8 @@ SAÍDA
     acaba (o manifesto lê-o para a última data)
 
 Cada ficheiro só se reescreve se mudou, e nunca com menos anos ou muito menos
-linhas do que tinha, sem Portugal ou sem a UE no último ano, ou com valores fora
+linhas do que tinha, sem Portugal ou sem a UE no último ano (se o Eurostat retirar o
+total da UE de um ano já publicado, fica o que lá estava), ou com valores fora
 do possível. Um ficheiro com problemas fica como estava e o script sai com erro;
 os outros escrevem-se na mesma.
 """
@@ -106,7 +107,8 @@ except (AttributeError, OSError):
 API = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data"
 NAVEGADOR = "https://ec.europa.eu/eurostat/databrowser/view/{codigo}/default/table?lang=en"
 TENTATIVAS = 3
-OBRIGATORIOS = ("PT", "EU27_2020")
+UE = "EU27_2020"
+OBRIGATORIOS = ("PT", UE)
 MINIMO_LINHAS = 0.9
 
 # Código do Eurostat → coluna, pela ordem do ficheiro
@@ -275,6 +277,22 @@ def resumo_csv(texto):
     return len(rs), sorted({r[0] for r in rs})
 
 
+def repor_ue(linhas, serie, antigo):
+    """Põe em linhas o total da UE já publicado nos anos em que o Eurostat o retirou; devolve esses anos.
+
+    Ao rever um ano, o Eurostat pode ficar sem o total da UE durante semanas (o de 2025 do nrg_cb_e desapareceu
+    a 17/12/2026). Sem isto, a falta dele prendia as revisões de todos os outros países."""
+    anos, repostos = {k[0] for k in linhas}, []
+    for r in csv.DictReader(io.StringIO(antigo or "")):
+        k = (r["ano"], UE)
+        if r["pais"] != UE or r["ano"] not in anos or k in linhas:
+            continue
+        linhas[k] = {"ano": r["ano"], "pais": UE, "_marcas": set(r["estado"])}
+        linhas[k].update({c: float(r[c]) for c in serie["colunas"].values() if r.get(c)})
+        repostos.append(r["ano"])
+    return repostos
+
+
 def problemas(linhas, serie, antigo):
     erros = []
     if not linhas:
@@ -343,6 +361,10 @@ def main():
             continue
         linhas = linhas_de(j, serie)
         antigo = ler(caminho)
+        repostos = repor_ue(linhas, serie, antigo)
+        if repostos:
+            print(f"::warning::{nome}: o Eurostat não traz o total da UE de {', '.join(repostos)}; "
+                  "fica o que já estava publicado")
         erros = problemas(linhas, serie, antigo)
         if erros:
             print(f"  ✗ {nome}: o ficheiro não foi escrito")

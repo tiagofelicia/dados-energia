@@ -154,6 +154,56 @@ FORECAST_TYPES = ["solar", "wind_onshore", "wind_offshore", "load"]
 # Energy-Charts falhar, o pais fica sem dados nessa corrida. Daí insistir.
 RETRY_STATUS = {429, 500, 502, 503, 504}
 
+# ----- API parada ------------------------------------------------------------
+# A 24 e 25/12/2026 a API respondeu 503 a tudo. Insistir 5 vezes em cada um dos
+# 28 paises levava a corrida alem dos 45 minutos do workflow, que a cancelava sem
+# gravar nada. Agora, quando um pedido falha de vez, ve-se se a API responde a
+# outros paises. Se nao, espera-se por ela e repete-se o pedido; se nao voltar a
+# tempo, a corrida acaba e grava o que ja recolheu.
+ESPERA_MAX = 10   # minutos a espera da API, no total da corrida
+MAX_MINUTOS = 38  # a corrida normal para aqui, antes de o workflow a cancelar aos 45
+_espera = ESPERA_MAX * 60
+_parada = False
+_prazo = None
+
+
+def sem_tempo():
+    """A corrida normal ja gastou os MAX_MINUTOS? (o backfill nao tem prazo)"""
+    return _prazo is not None and time.monotonic() >= _prazo
+
+
+def _api_responde(url, params):
+    """O mesmo pedido, curto, para outros dois paises."""
+    for pais in ("de", "fr"):
+        try:
+            resp = requests.get(url, params={**params, "country": pais}, timeout=20)
+            if resp.status_code not in RETRY_STATUS:
+                return True
+        except requests.RequestException:
+            pass
+    return False
+
+
+def esperar_pela_api(url, params):
+    """Um pedido falhou de vez: True se vale a pena repeti-lo (a API parou e voltou).
+
+    False se a API responde aos outros paises (o problema e so deste) ou se nao
+    voltou em ESPERA_MAX minutos; neste caso _parada acaba com a recolha.
+    """
+    global _espera, _parada
+    if _api_responde(url, params):
+        return False
+    print(" [aviso] A Energy-Charts nao responde a nenhum pais; a aguardar...",
+          end=" ", flush=True)
+    while _espera > 0 and not sem_tempo():
+        time.sleep(60)
+        _espera -= 60
+        if _api_responde(url, params):
+            print("voltou.", end=" ", flush=True)
+            return True
+    _parada = True
+    return False
+
 
 def _retry_wait(resp, attempt):
     """Espera antes de nova tentativa, respeitando Retry-After quando existe."""
@@ -175,11 +225,13 @@ def fetch_production(country, start_date, end_date, max_retries=5):
     params = {"country": country, "start": start_date, "end": end_date}
 
     for attempt in range(max_retries):
-        last_attempt = attempt == max_retries - 1
+        last_attempt = attempt == max_retries - 1 or sem_tempo()
         try:
             resp = requests.get(API_BASE, params=params, timeout=60)
         except requests.RequestException as e:
             if last_attempt:
+                if esperar_pela_api(API_BASE, params):
+                    return fetch_production(country, start_date, end_date, max_retries)
                 raise
             wait = 10 * (attempt + 1)
             print(f" [Aviso rede] {type(e).__name__}; nova tentativa em {wait}s...",
@@ -198,6 +250,8 @@ def fetch_production(country, start_date, end_date, max_retries=5):
             time.sleep(wait)
             continue
 
+        if resp.status_code in RETRY_STATUS and esperar_pela_api(API_BASE, params):
+            return fetch_production(country, start_date, end_date, max_retries)
         resp.raise_for_status()
         return resp.json()
 
@@ -217,11 +271,13 @@ def fetch_forecast(country, production_type):
         "forecast_type": "day-ahead",
     }
     for attempt in range(3):
-        last_attempt = attempt == 2
+        last_attempt = attempt == 2 or sem_tempo()
         try:
             resp = requests.get(API_FORECAST_BASE, params=params, timeout=60)
         except requests.RequestException:
             if last_attempt:
+                if esperar_pela_api(API_FORECAST_BASE, params):
+                    return fetch_forecast(country, production_type)
                 return None  # Previsao e opcional: nao vale a pena falhar o pais
             time.sleep(5 * (attempt + 1))
             continue
@@ -230,6 +286,8 @@ def fetch_forecast(country, production_type):
         if resp.status_code in RETRY_STATUS and not last_attempt:
             time.sleep(_retry_wait(resp, attempt))
             continue
+        if resp.status_code in RETRY_STATUS and esperar_pela_api(API_FORECAST_BASE, params):
+            return fetch_forecast(country, production_type)
         resp.raise_for_status()
         return resp.json()
     # Tentativas esgotadas
@@ -248,6 +306,8 @@ def compute_daily_forecasts(country, tz_name):
     daily_fc = {}
 
     for ptype in FORECAST_TYPES:
+        if _parada or sem_tempo():
+            break
         try:
             data = fetch_forecast(country, ptype)
             if data is None:
@@ -468,7 +528,30 @@ def get_month_ranges(start_date, end_date):
     return ranges
 
 
+def inicio_da_janela(hoje, normal, max_dias=31):
+    """Primeiro dia a pedir na corrida normal: em regra, 6 dias antes de hoje.
+
+    Se a API esteve parada mais tempo do que isso, os dias que ficaram sem dados
+    reais ja nao voltavam a ser pedidos. Nesse caso a janela comeca no primeiro
+    deles, ate max_dias atras.
+    """
+    meses = {}
+    dia = hoje - timedelta(days=max_dias)
+    while dia < normal:
+        year_month = dia.strftime("%Y-%m")
+        if year_month not in meses:
+            meses[year_month] = load_monthly_file(year_month)
+        paises = meses[year_month].get(dia.isoformat(), {})
+        reais = sum(1 for v in paises.values()
+                    if v.get("production") and v.get("source", "real") == "real")
+        if reais < len(COUNTRIES) / 2:
+            return dia
+        dia += timedelta(days=1)
+    return normal
+
+
 def main():
+    global _parada, _prazo
     os.makedirs(DATA_DIR, exist_ok=True)
 
     # Configuração dos argumentos de linha de comando
@@ -516,7 +599,14 @@ def main():
         tomorrow = today + timedelta(days=1)
         start_date = today - timedelta(days=6)
         end_date = tomorrow
-        print(f"Modo DIARIO: {start_date} a {end_date} (6 dias anteriores + hoje + amanha)")
+        # Depois de uma paragem longa da API, recuar ate ao primeiro dia por corrigir
+        primeiro = start_date if args.countries else inicio_da_janela(today, start_date)
+        if primeiro < start_date:
+            start_date = primeiro
+            print(f"Modo DIARIO: {start_date} a {end_date} (desde o primeiro dia sem dados reais)")
+        else:
+            print(f"Modo DIARIO: {start_date} a {end_date} (6 dias anteriores + hoje + amanha)")
+        _prazo = time.monotonic() + MAX_MINUTOS * 60
 
     # Cache de ficheiros mensais carregados
     monthly_cache = {}
@@ -538,8 +628,12 @@ def main():
     metadata_limit = None if backfill else (today + timedelta(days=1)).isoformat()
 
     total_countries = len(countries_to_run)
+    sem_dados = []  # paises que esta corrida nao conseguiu recolher
 
     for i, country in enumerate(countries_to_run, 1):
+        if not backfill and (_parada or sem_tempo()):
+            sem_dados += countries_to_run[i - 1:]
+            break
         print(f"[{i}/{total_countries}] A recolher {country.upper()}...", end=" ")
 
         if backfill:
@@ -602,6 +696,7 @@ def main():
                 time.sleep(5)
             except Exception as e:
                 print(f"ERRO: {e}")
+                sem_dados.append(country)
                 time.sleep(1)
 
     # --- PREVISOES DAY-AHEAD (apenas modo diario) ---
@@ -612,7 +707,11 @@ def main():
         yesterday_str = str(yesterday)
 
         print(f"\nA recolher previsões day-ahead ({today_str}, {tomorrow_str})...")
+        _parada = False  # as previsoes sao outro pedido: tentar pelo menos o primeiro pais
         for i, country in enumerate(countries_to_run, 1):
+            if _parada or sem_tempo():
+                print(f"  Ficam por pedir as previsões de {total_countries - i + 1} país(es).")
+                break
             print(f"  [{i}/{total_countries}] Previsão {country.upper()}...", end=" ")
             try:
                 tz_name = COUNTRY_TIMEZONES.get(country, "Europe/Berlin")
@@ -711,6 +810,15 @@ def main():
             except Exception as e:
                 print(f"ERRO: {e}")
                 time.sleep(1)
+
+        if not monthly_cache:
+            # Codigo != 0, para a falha ficar a vista na lista de corridas
+            print("\n::error::A Energy-Charts não respondeu a nenhum pedido: esta corrida não "
+                  "recolheu nada e os ficheiros ficam como estavam.")
+            sys.exit(1)
+        if sem_dados:
+            print(f"\n::warning::Sem produção nova da Energy-Charts em {len(sem_dados)} de "
+                  f"{total_countries} países: {', '.join(c.upper() for c in sem_dados)}")
 
     # Guardar todos os ficheiros mensais atualizados
     print(f"\nA guardar {len(monthly_cache)} ficheiro(s) mensal(is)...")

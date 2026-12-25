@@ -199,6 +199,18 @@ AVISO_EUROSTAT_ESTADO = ("estado junta as marcas do Eurostat dos valores da linh
                          "p provisório, d definição diferente, b quebra de série, n pouco "
                          "significativo, u pouco fiável.")
 
+
+def tolerancia_co2(hoje):
+    """Dias de atraso aceites nos leilões de CO2: 5, e 35 na pausa do Natal.
+
+    A EEX faz uma pausa todos os anos: o último leilão é entre 14 e 20 de dezembro e o
+    primeiro entre 7 e 15 de janeiro (21 a 28 dias depois, de 2021 a 2027). Com 5 dias o
+    ano inteiro, o alarme tocava sempre no Natal sem haver nada para corrigir.
+    """
+    dia = (hoje.month, hoje.day)
+    return 35 if dia >= (12, 15) or dia <= (1, 20) else 5
+
+
 REGISTO = [
     # ---------- OMIE ----------
     dict(id="omie-atuais", grupo="omie", caminho="data/omie/omie_dados_atuais.csv",
@@ -917,14 +929,16 @@ REGISTO = [
                    "União Europeia, desde 07/01/2020: preço de fecho em EUR/tCO2, "
                    "volume, rácio de cobertura, receita total e a parte que cabe "
                    "a Portugal. Fonte: EEX, plataforma comum de leilões da UE.",
-         cadencia="1x/dia", tolerancia_dias=5, deteccao="csv_col_iso:data_iso",
+         cadencia="1x/dia", tolerancia_dias=tolerancia_co2(date.today()),
+         deteccao="csv_col_iso:data_iso",
          avisos=["É o preço do mercado PRIMÁRIO (fecho do leilão), não o spot do "
                  "mercado secundário; diferem tipicamente algumas dezenas de cêntimos.",
                  "A chave é (data_iso, leilao, contrato): há dias com dois leilões, "
                  "com preços diferentes.",
                  "Filtre por tipo='EUA' para as licenças gerais; 'EUAA' são de "
                  "aviação e são outro instrumento.",
-                 "Só há leilões em dias úteis, e nem todos: cerca de 220 por ano."]),
+                 "Só há leilões em dias úteis, e nem todos: cerca de 220 por ano, com uma "
+                 "pausa de três a quatro semanas no Natal."]),
 
     # ---------- Preços ao consumidor (Eurostat) ----------
     # A última data é o último dia do último período publicado (30/06 ou 31/12), lida
