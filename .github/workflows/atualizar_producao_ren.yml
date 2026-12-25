@@ -1,6 +1,8 @@
 # Atualiza os dados de produção elétrica de Portugal (REN Data Hub).
 #
 # atualizar_producao_REN.py       → data/producao/producao_dados_atuais.csv
+#                                   (na viragem do ano, o que acabou passa para
+#                                   data/producao/historico/producao_historico_AAAA.csv)
 # atualizar_producao_bombagem.py  → data/producao/producao_bombagem_diaria.csv
 #                                   (últimos 14 dias; ao domingo, os últimos 365)
 # gerar_records_producao.py       → data/producao/records_producao.json
@@ -105,4 +107,4 @@ jobs:
         uses: ./.github/actions/commit-with-retry
         with:
           commit_message: "BOT: Atualização automática dos dados de produção REN"
-          file_pattern: "data/producao/producao_dados_atuais.csv data/producao/producao_bombagem_diaria.csv data/producao/records_producao.json"
+          file_pattern: "data/producao/producao_dados_atuais.csv data/producao/historico/producao_historico_*.csv data/producao/producao_bombagem_diaria.csv data/producao/records_producao.json"
