@@ -13,8 +13,8 @@
 :root {
   --bg: #f4f6f8; --card: #ffffff; --texto: #2c3e50; --texto-2: #5a6a7a;
   --acento: #2563eb; --acento-2: #3498db; --borda: #dde4ea; --code-bg: #eef2f6;
-  --ok: #15803d; --ok-bg: #dcfce7; --aviso: #a16207; --aviso-bg: #fef3c7;
-  --mau: #b91c1c; --mau-bg: #fee2e2; --neutro: #64748b; --neutro-bg: #f1f5f9;
+  --ok: #15803d; --ok-bg: #dcfce7; --aviso: #975b06; --aviso-bg: #fef3c7;
+  --mau: #b91c1c; --mau-bg: #fee2e2; --neutro: #5f6f86; --neutro-bg: #f1f5f9;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -63,7 +63,18 @@ code { background: var(--code-bg); border: 1px solid var(--borda); border-radius
 .nota { font-size: .85rem; color: var(--texto-2); }
 footer { text-align: center; padding: 20px 16px 40px; color: var(--texto-2); font-size: .85rem; }
 #erro { background: var(--mau-bg); color: var(--mau); border-radius: 8px; padding: 14px 16px; }
-@media (max-width: 600px) { .esconde-mobile { display: none; } }
+@media (max-width: 600px) {
+  .esconde-mobile { display: none; }
+  /* Cada dataset passa a um bloco: o nome a toda a largura e, por baixo, a data, o atraso e o estado */
+  table, tbody { display: block; }
+  thead { display: none; }
+  tbody tr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 10px 0; border-bottom: 1px solid var(--borda); }
+  tbody tr:last-child { border-bottom: 0; }
+  td { padding: 0; border-bottom: 0; }
+  td.nome { flex: 1 0 100%; overflow-wrap: anywhere; }
+  td:nth-child(2)::before { content: "Última data: "; color: var(--texto-2); }
+  td:nth-child(3)::before { content: "Atraso: "; color: var(--texto-2); }
+}
 </style>
 </head>
 <body>

@@ -64,7 +64,14 @@ pre code { background: none; border: none; padding: 0; }
 .nota { font-size: .85rem; color: var(--texto-2); }
 footer { text-align: center; padding: 22px 16px 40px; color: var(--texto-2); font-size: .85rem; }
 footer a { color: var(--acento); }
-@media (max-width: 640px) { td:last-child { white-space: normal; } }
+@media (max-width: 640px) {
+  /* No telemóvel, cada ficheiro passa a um bloco: o nome, o conteúdo e a atualização por baixo uns dos outros */
+  table, tbody, tr, td { display: block; }
+  tr { padding: 9px 0; border-bottom: 1px solid var(--borda); }
+  tr:first-child { display: none; }
+  td { padding: 1px 0; border-bottom: 0; overflow-wrap: anywhere; }
+  td:last-child { white-space: normal; }
+}
 </style>
 </head>
 <body>
