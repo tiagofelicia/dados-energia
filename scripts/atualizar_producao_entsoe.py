@@ -24,6 +24,12 @@ Modos:
   python atualizar_producao_entsoe.py --backfill         # desde 2026-01-01
   python atualizar_producao_entsoe.py --lacunas --weeks 8 --countries pt,es
                                                          # só repõe a previsão da véspera que falta
+  python atualizar_producao_entsoe.py --weeks 1 --minutos 180
+                                                         # termina ao fim de 180 minutos, com o que já tiver
+
+Os países são pedidos 3 de cada vez (PARALELO), primeiro os que estão há mais tempo sem atualização.
+Quando o prazo (--minutos) acaba a meio, os já recolhidos ficam gravados e os que faltam são os
+primeiros da corrida seguinte.
 
 Previsão da véspera que falta: a ENTSO-E às vezes ainda não a tem quando a semana é pedida (ou a
 resposta vem incompleta), e a semana só volta a ser pedida durante 3 semanas. Por isso:
@@ -61,6 +67,7 @@ import sys
 import time
 import bisect
 import statistics
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -102,6 +109,9 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT_DIR = os.path.dirname(SCRIPT_DIR)
 DATA_DIR = os.path.join(ROOT_DIR, "data", "producao", "producao-entsoe")
 BACKFILL_START = "2026-01-01"
+# Países pedidos ao mesmo tempo. Quase todo o tempo é espera pela resposta da ENTSO-E (15 s por
+# pedido em dezembro de 2026), e com 3 fica-se longe do limite de 400 pedidos por minuto.
+PARALELO = 3
 ROUND_DECIMALS = 1     # MW
 PRICE_DECIMALS = 2     # EUR/MWh
 
@@ -279,7 +289,7 @@ def collect_actuals(country, start_local, end_local, token):
     if not parciais:
         return None
     if len(zonas) > 1:
-        print(f"[{len(parciais)}/{len(zonas)} zonas]", end=" ", flush=True)
+        print(f"  {country.upper()}: {len(parciais)}/{len(zonas)} zonas")
     gen_typed = _somar_zonas(parciais)
     if not gen_typed:
         return None
@@ -589,7 +599,7 @@ def save_week(country, iso_year, iso_week, tz_name, start_local, end_local,
     antigo = ler_semana(country, iso_year, iso_week)
     forecast, repostos = juntar_previsao(forecast, (antigo or {}).get("forecast"))
     if repostos:
-        print(f"    (previsão: {repostos} valores que a ENTSO-E não devolveu agora ficam como estavam)")
+        print(f"  {country.upper()}: (previsão: {repostos} valores que a ENTSO-E não devolveu agora ficam como estavam)")
     body = {
         "country": country,
         "iso_year": iso_year,
@@ -733,6 +743,8 @@ def completar_previsoes(country, week_list, token):
 # ---------- Pipeline ----------
 
 def process_country_weeks(country, week_list, token):
+    """Recolhe e grava as semanas do país. Devolve (semanas gravadas, completo); completo é False
+    quando o prazo (--minutos) acabou a meio."""
     tz_name = COUNTRY_TIMEZONES.get(country, "Europe/Berlin")
     tz = ZoneInfo(tz_name)
     ok = 0
@@ -740,8 +752,15 @@ def process_country_weeks(country, week_list, token):
         start_local, end_local = iso_week_bounds_local(iso_year, iso_week, tz)
         try:
             actuals = collect_actuals(country, start_local, end_local, token)
+            # Vazio porque o país não publicou, ou porque a ENTSO-E deixou de responder? No segundo caso
+            # espera que ela volte (até ao prazo): saltando os países, uma falha de poucos minutos
+            # chegava para percorrer a lista toda sem recolher nada.
+            while actuals is None and entsoe_client.PRAZO and not entsoe_client.responde(token):
+                print(f"  {country.upper()}: a ENTSO-E não responde; nova tentativa dentro de 1 minuto")
+                time.sleep(60)
+                actuals = collect_actuals(country, start_local, end_local, token)
             if actuals is None:
-                print(f"  {iso_year}-W{iso_week:02d}: sem actuals (skip)")
+                print(f"  {country.upper()} {iso_year}-W{iso_week:02d}: sem actuals (skip)")
                 time.sleep(1.0)
                 continue
 
@@ -765,12 +784,14 @@ def process_country_weeks(country, week_list, token):
                 + ("X" if exchanges else "-")   # A09
                 + ("G" if total_gen_fc else "-")  # A71 day-ahead
             )
-            print(f"  {iso_year}-W{iso_week:02d}: OK [{tags}]")
+            print(f"  {country.upper()} {iso_year}-W{iso_week:02d}: OK [{tags}]")
             time.sleep(1.0)
+        except entsoe_client.SemTempo:
+            return ok, False
         except Exception as e:
-            print(f"  ERRO {iso_year}-W{iso_week:02d}: {e}")
+            print(f"  {country.upper()} {iso_year}-W{iso_week:02d}: ERRO {e}")
             time.sleep(2.5)
-    return ok
+    return ok, True
 
 
 def main():
@@ -803,6 +824,11 @@ def main():
         return None
     weeks_arg = _parse_int_flag("--weeks")
     days_arg = _parse_int_flag("--days")
+    # --minutos N   prazo da recolha. Sem ele, uma corrida que chegue ao timeout do workflow é
+    # cancelada e perde tudo, porque o commit é o último passo.
+    minutos_arg = _parse_int_flag("--minutos")
+    if minutos_arg:
+        entsoe_client.PRAZO = time.monotonic() + minutos_arg * 60
 
     # --countries pt,es,fr   filtra a lista por códigos (case-insensitive, ignora desconhecidos)
     selected_countries = COUNTRIES
@@ -854,7 +880,11 @@ def main():
         for i, country in enumerate(selected_countries, 1):
             weeks = list(weeks_between(start, end))
             print(f"[{i}/{len(selected_countries)}] {country.upper()} ({len(weeks)} semana(s))")
-            p, r = completar_previsoes(country, weeks, token)
+            try:
+                p, r = completar_previsoes(country, weeks, token)
+            except entsoe_client.SemTempo:
+                print(f"::warning::Passaram {minutos_arg} minutos: a previsão em falta ficou por acabar.")
+                break
             tot_p += p
             tot_r += r
         print(f"\nConcluido. {tot_p} semana(s) com buracos pedidas de novo; {tot_r} com valores repostos.")
@@ -862,25 +892,36 @@ def main():
 
     meta = load_metadata()
     total_ok = 0
+    por_fazer = []
+    weeks = list(weeks_between(start, end))
+    # Primeiro os que estão há mais tempo sem atualização (ver o cabeçalho)
+    ordem = sorted(selected_countries, key=lambda c: meta.get(c, {}).get("actualizado_em", ""))
+    print(f"{len(ordem)} país(es), {len(weeks)} semana(s) de cada, {PARALELO} ao mesmo tempo")
 
-    for i, country in enumerate(selected_countries, 1):
-        tz = ZoneInfo(COUNTRY_TIMEZONES.get(country, "Europe/Berlin"))
-        start_local = datetime.combine(start, datetime.min.time()).replace(tzinfo=tz)
-        end_local = datetime.combine(end, datetime.min.time()).replace(tzinfo=tz)
-        weeks = list(weeks_between(start_local.date(), end_local.date()))
-        print(f"[{i}/{len(selected_countries)}] {country.upper()} ({len(weeks)} semana(s))")
-        n = process_country_weeks(country, weeks, token)
-        total_ok += n
-        if weeks:
-            last = weeks[-1]
-            meta[country] = {
-                "ultima_iso_year": last[0],
-                "ultima_iso_week": last[1],
-                "eic": entsoe_client.EIC_MAP.get(country),
-                "actualizado_em": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            }
+    with ThreadPoolExecutor(max_workers=PARALELO) as grupo:
+        resultados = grupo.map(lambda c: process_country_weeks(c, weeks, token), ordem)
+        for country, (n, completo) in zip(ordem, resultados):
+            total_ok += n
+            if not completo:
+                por_fazer.append(country)
+            elif weeks:
+                last = weeks[-1]
+                meta[country] = {
+                    "ultima_iso_year": last[0],
+                    "ultima_iso_week": last[1],
+                    "eic": entsoe_client.EIC_MAP.get(country),
+                    "actualizado_em": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                }
+
+    if not total_ok:
+        # Sem isto, uma ENTSO-E em baixo acabava a verde e com todos os países dados como atualizados
+        print("\n::error::A ENTSO-E não deu dados de nenhum país: nada foi gravado.")
+        sys.exit(1)
 
     save_metadata(meta)
+    if por_fazer:
+        print(f"\n::warning::Passaram {minutos_arg} minutos. Ficam para a próxima corrida "
+              f"{len(por_fazer)} de {len(ordem)} países: {', '.join(c.upper() for c in por_fazer)}")
     print(f"\nConcluido. {total_ok} ficheiros semanais gravados.")
 
 

@@ -26,6 +26,16 @@ import requests
 
 ENTSOE_BASE = "https://web-api.tp.entsoe.eu/api"
 
+# Prazo marcado por quem chama, em time.monotonic(): depois dele, _get não faz mais pedidos.
+# None = sem prazo.
+PRAZO = None
+
+
+class SemTempo(BaseException):
+    """Passou o PRAZO. Não deriva de Exception de propósito: os 'except Exception' à volta de
+    cada pedido deixam-na passar, e um país a meio não é dado como completo."""
+
+
 # EIC codes principais por pais (bidding zone usado nos leiloes day-ahead).
 # Para paises com multiplas zonas, escolhida zona representativa (DE-LU uniao,
 # DK1, NO2, SE3, IT-North, IE-SEM).
@@ -207,6 +217,8 @@ def _get(params, token, retries=3):
     params['securityToken'] = token
     url = ENTSOE_BASE + "?" + urllib.parse.urlencode(params)
     for attempt in range(retries):
+        if PRAZO is not None and time.monotonic() >= PRAZO:
+            raise SemTempo()
         try:
             resp = requests.get(url, timeout=60)
         except Exception as e:
@@ -225,6 +237,25 @@ def _get(params, token, retries=3):
             continue
         return resp.text
     return None
+
+
+def responde(token):
+    """A ENTSO-E está a responder? Faz um só pedido, sem insistir. Um 400 (sem dados) também é uma
+    resposta; um erro do servidor, um 429 ou o silêncio, não."""
+    fim = datetime.now(timezone.utc) - timedelta(days=1)
+    params = {
+        'documentType': 'A65',
+        'processType': 'A16',
+        'outBiddingZone_Domain': EIC_MAP['fr'],
+        'periodStart': _fmt_period(fim - timedelta(days=1)),
+        'periodEnd': _fmt_period(fim),
+        'securityToken': token,
+    }
+    try:
+        resp = requests.get(ENTSOE_BASE + "?" + urllib.parse.urlencode(params), timeout=60)
+    except requests.exceptions.RequestException:
+        return False
+    return resp.status_code < 500 and resp.status_code != 429
 
 
 def _strip_ns(tag):
