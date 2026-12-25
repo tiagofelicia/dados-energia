@@ -18,6 +18,10 @@
 #     {"ref":"main","inputs":{"modo":"manual","weeks":"3","countries":"at,bg,cz,dk,es,fr,hr,ie,lt,me,no,pt,rs,si,al,xk,cy,md"}}
 #     {"ref":"main","inputs":{"modo":"manual","weeks":"3","countries":"be,ch,de,ee,fi,gr,hu,it,lv,nl,pl,ro,se,sk,mk,ba,ge"}}
 #   Ao acrescentar um país ao COUNTRIES do script, acrescentá-lo também a uma das metades.
+# Prazo: cada modo passa ao script um --minutos (MINUTOS, no passo dos parâmetros) abaixo do
+# timeout do job. Quando acaba, os países já recolhidos ficam gravados e a corrida seguinte
+# começa pelos que faltam. Sem isto, de 21 a 25/12/2026, com a ENTSO-E lenta, 6 das 9 corridas
+# de todos os países chegaram aos 240 min e foram canceladas sem commit.
 # Previsão da véspera em falta: no modo pt-es, depois da recolha, PT e ES voltam a pedir a previsão
 # das semanas das últimas 8 em que ela falta (--lacunas; normalmente nenhuma). O modo 'lacunas', à
 # mão, faz o mesmo para todos os países desde 2026 (só pede as semanas com buracos).
@@ -44,7 +48,7 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: 'Modo: manual (usa os campos abaixo), pt-es (PT+ES, ontem+hoje, o de 3 em 3 h), semana (todos, 1 semana) ou 3-semanas (todos, 3 semanas: já passa das 6 h e é cancelada; usar 2 metades de países no modo manual)'
+        description: 'Modo: manual (usa os campos abaixo), pt-es (PT+ES, ontem+hoje, o de 3 em 3 h), semana (todos, 1 semana) ou 3-semanas (todos, 3 semanas: não cabe no prazo e grava só os países que couberem; usar 2 metades de países no modo manual)'
         type: choice
         options:
           - manual
@@ -107,6 +111,8 @@ jobs:
     # Disparado de fora com o input 'modo', vale o timeout do cron equivalente
     # (pt-es = 40, semana = 240, 3-semanas = 350).
     #
+    # O script termina antes (MINUTOS, no passo dos parâmetros): ao mudar um valor aqui, ver o de lá.
+    #
     # Os valores vêm do histórico real da API (execução do job, não tempo de
     # run — este workflow tem fila ~0, ao contrário do mapa de produção).
     # O p50 de 5 min e os 327 min das 3 semanas (outubro de 2026; em novembro já
@@ -162,16 +168,24 @@ jobs:
           esac
 
           # O modo (do cron ou do input) define o âmbito; 'manual' ou vazio usa os inputs
+          # MINUTOS é o prazo da recolha, abaixo do timeout do job (40, 240 e 350) e a contar com a
+          # fila, onde só fica uma corrida à espera:
+          #   semana  180  a das 14:00 acaba até às 17:00 e a de PT+ES das 15:00 ainda corre: às 17:20
+          #                costuma chegar outra (o cron 30 10, atrasado), que lhe tira o lugar na fila
+          #   manual  270  à segunda, a metade das 00:30 acaba antes das 06:00, a hora a que a corrida
+          #                de PT+ES tira o lugar na fila à metade das 04:00 (aconteceu a 21/12/2026,
+          #                quando a primeira metade levou 337 min)
           LACUNAS=""
+          MINUTOS="270"
           case "$MODO" in
-            pt-es)     COUNTRIES="pt,es"; SCOPE="--days 2";  BACKFILL="false"; LACUNAS="--lacunas --weeks 8 --countries pt,es" ;;
-            semana)    COUNTRIES="";      SCOPE="--weeks 1"; BACKFILL="false" ;;
-            3-semanas) COUNTRIES="";      SCOPE="--weeks 3"; BACKFILL="false" ;;
-            lacunas)   COUNTRIES="";      SCOPE="";          BACKFILL="false"; LACUNAS="--lacunas --backfill" ;;
+            pt-es)     COUNTRIES="pt,es"; SCOPE="--days 2";  BACKFILL="false"; MINUTOS="25"; LACUNAS="--lacunas --weeks 8 --countries pt,es --minutos 8" ;;
+            semana)    COUNTRIES="";      SCOPE="--weeks 1"; BACKFILL="false"; MINUTOS="180" ;;
+            3-semanas) COUNTRIES="";      SCOPE="--weeks 3"; BACKFILL="false"; MINUTOS="330" ;;
+            lacunas)   COUNTRIES="";      SCOPE="";          BACKFILL="false"; LACUNAS="--lacunas --backfill --minutos 330" ;;
           esac
 
           if [ "$BACKFILL" = "true" ]; then
-            ARGS="--backfill"
+            ARGS="--backfill"; MINUTOS="330"
           else
             ARGS="$SCOPE"
           fi
@@ -181,13 +195,14 @@ jobs:
 
           echo "args=$ARGS" >> "$GITHUB_OUTPUT"
           echo "lacunas=$LACUNAS" >> "$GITHUB_OUTPUT"
-          echo "Modo: ${MODO:-manual} · âmbito: ${COUNTRIES:-todos} · ${ARGS:-(sem recolha)} · ${LACUNAS:-(sem lacunas)}"
+          echo "minutos=$MINUTOS" >> "$GITHUB_OUTPUT"
+          echo "Modo: ${MODO:-manual} · âmbito: ${COUNTRIES:-todos} · ${ARGS:-(sem recolha)} · até ${MINUTOS} min · ${LACUNAS:-(sem lacunas)}"
 
       - name: Atualizar produção ENTSO-E
         if: steps.params.outputs.args != ''
         env:
           ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
-        run: python scripts/atualizar_producao_entsoe.py ${{ steps.params.outputs.args }}
+        run: python scripts/atualizar_producao_entsoe.py ${{ steps.params.outputs.args }} --minutos ${{ steps.params.outputs.minutos }}
 
       # A previsão da véspera que ainda falta (ver o cabeçalho): uma falha aqui não impede o commit
       - name: Repor a previsão da véspera em falta
