@@ -603,7 +603,12 @@ def _mix_ag(x):
 
 
 def producao(alvo):
-    bruto = ler_csv_producao(os.path.join(DATA, "producao", "producao_dados_atuais.csv"))
+    partes = []
+    ant = os.path.join(DATA, "producao", "historico", f"producao_historico_{alvo.year - 1}.csv")
+    if alvo.month == 1 and os.path.exists(ant):      # a 1 de janeiro, «ontem» já está no histórico
+        partes.append(ler_csv_producao(ant))
+    partes.append(ler_csv_producao(os.path.join(DATA, "producao", "producao_dados_atuais.csv")))
+    bruto = pd.concat(partes, ignore_index=True)
     bruto["_d"] = pd.to_datetime(bruto["dia"], format="%d/%m/%Y", errors="coerce").dt.date
     bruto = bruto.dropna(subset=["_d"])
     linha, dia, g = None, None, None

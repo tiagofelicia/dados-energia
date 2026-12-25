@@ -3,12 +3,15 @@ import pandas as pd
 import numpy as np
 import requests
 import openpyxl
+import calendar
 import csv
 from datetime import datetime
 import io
 import re
 import os
 import shutil
+
+from gerar_records_omie import ler_csv_omie   # lê um CSV do OMIE sem as tabelas do fim
 
 print("✅ Bibliotecas carregadas para [Atualizar omie dados atuais]")
 
@@ -30,6 +33,9 @@ FICHEIRO_FUTUROS_CSV = os.path.join(ROOT_DIR, "data", "omie", "futuros_omip.csv"
 FICHEIRO_RECENTES_CSV = os.path.join(ROOT_DIR, "data", "omie", "omie_recentes.csv")
 DIAS_RECENTES = 100
 FICHEIRO_MIBEL_CSV = os.path.join(ROOT_DIR, "data", "omie", "MIBEL_ano_atual_ACUM.csv") # input
+# Os anos já terminados, um ficheiro por ano (omie_historico_AAAA.csv), com as mesmas colunas e sem
+# as tabelas do fim. O ano que acaba nasce aqui na primeira corrida do ano novo (ver fechar_ano).
+PASTA_HISTORICO = os.path.join(ROOT_DIR, "data", "omie", "historico")
 # Ano dos dados: o ano civil corrente em Portugal. O ficheiro cobre-o todo (real +
 # estimado com os futuros) e ainda o 1 de janeiro seguinte: a última hora de 31/12 em
 # Portugal já é o dia de mercado de 1/1 em Espanha. Na viragem do ano passa sozinho ao
@@ -64,6 +70,50 @@ def escrever_versao_recente(df_principal, df_atualizacao, futuros_pt, futuros_es
             f.write("\nTABELA_FUTUROS_ES\n")
             futuros_es.to_csv(f, index=False, decimal='.', float_format='%.2f')
     return len(df_recente)
+
+# ===================================================================
+# FECHO DO ANO (omie_historico_AAAA.csv)
+# ===================================================================
+def caminho_historico(ano):
+    return os.path.join(PASTA_HISTORICO, f"omie_historico_{ano}.csv")
+
+def quartos_do_ano(ano):
+    """96 por dia: os 4 que faltam no dia da mudança de março sobram no de outubro."""
+    return 96 * (366 if calendar.isleap(ano) else 365)
+
+def ano_fechado(ano):
+    """True se o histórico desse ano já existe e tem todos os quartos de hora."""
+    try:
+        return ler_csv_omie(caminho_historico(ano))['data_utc'].nunique() == quartos_do_ano(ano)
+    except (OSError, KeyError, ValueError):
+        return False
+
+def fechar_ano(ano, df_acum):
+    """Grava no histórico o ano que acabou, só com preços de mercado: as linhas estimadas com os futuros
+    reconhecem-se por não terem preço de Espanha.
+
+    df_acum são as linhas desse ano que vêm do ACUM da OMIE. O ACUM só cobre 366 dias: assim que sai o 2 de
+    janeiro (no dia 1, à hora do almoço), já não traz o 1 de janeiro do ano anterior. Por isso junta-se ao
+    que o histórico já tiver e ao ficheiro atual, que na primeira corrida do ano novo ainda tem o ano velho
+    inteiro (chamar ANTES de o reescrever). Nos repetidos fica o preço do ACUM. Devolve o nº de linhas
+    gravadas."""
+    ficheiro = caminho_historico(ano)
+    partes = [ler_csv_omie(f) for f in (ficheiro, FICHEIRO_CSV) if os.path.exists(f)] + [df_acum]
+    df = pd.concat(partes, ignore_index=True)
+    df = df[df['dia'].str.endswith(f'/{ano}', na=False) & df['preco_es'].notna()]
+    df = df.drop_duplicates('data_utc', keep='last').sort_values('data_utc')
+    if len(df):
+        os.makedirs(PASTA_HISTORICO, exist_ok=True)
+        df[list(df_acum.columns)].to_csv(ficheiro, index=False, decimal='.', float_format='%.2f', encoding='utf-8-sig')
+    return len(df)
+
+def avisar_fecho(mensagem):
+    """No log e, no GitHub Actions, no resumo da corrida (o log só fica como artefacto)."""
+    print(mensagem)
+    resumo = os.environ.get("GITHUB_STEP_SUMMARY")
+    if resumo:
+        with open(resumo, "a", encoding="utf-8") as f:
+            f.write(f"### Fecho do ano (OMIE)\n\n{mensagem}\n\n")
 
 # ===================================================================
 # FUNÇÃO PARA EXTRAIR E PROCESSAR FUTUROS (OMIP)
@@ -341,7 +391,9 @@ def run_analysis_process():
         if futuro_qh:
             futuro_qh = pd.DataFrame(futuro_qh)
         else:
-            futuro_qh = pd.DataFrame(columns=['Data', 'Hora'])
+            # A 31/12, depois do leilão, já não há dias por estimar. Com colunas vazias sem tipo, o concat
+            # deixava as datas como texto e o merge a seguir falhava
+            futuro_qh = dados_combinados_qh[['Data', 'Hora']].iloc[:0]
 
         # Combinar histórico + futuros
         dados_finais_es = pd.concat([dados_combinados_qh, futuro_qh], ignore_index=True)
@@ -384,8 +436,11 @@ def run_analysis_process():
         dados_finais_pt['Data'] = dados_finais_pt['datetime_pt'].dt.date
         dados_finais_pt['Hora'] = dados_finais_pt.groupby('Data').cumcount() + 1
 
-        # Selecionar apenas o ano atual e o seguinte (deste, só chega o 1 de janeiro)
-        dados_finais_pt = dados_finais_pt[dados_finais_pt['datetime_pt'].dt.year.isin([ANO, ANO + 1])].copy()
+        # Selecionar apenas o ano atual e o seguinte (deste, só chega o 1 de janeiro). O ano anterior
+        # só entra enquanto não estiver fechado, para o passo 5b-2 o levar para o histórico
+        por_fechar = not ano_fechado(ANO - 1)
+        anos = [ANO - 1, ANO, ANO + 1] if por_fechar else [ANO, ANO + 1]
+        dados_finais_pt = dados_finais_pt[dados_finais_pt['datetime_pt'].dt.year.isin(anos)].copy()
 
         # Selecionar as colunas finais, MANTENDO o datetime_pt para o passo seguinte
         dados_finais_pt = dados_finais_pt[['Data', 'Hora', 'Preco_PT', 'Preco_ES', 'datetime_pt']].copy()
@@ -477,6 +532,21 @@ def run_analysis_process():
         df_principal.rename(columns={'Preco_PT': 'preco_pt', 'Preco_ES': 'preco_es'}, inplace=True)
         colunas_finais = ['dia', 'hora', 'intervalo', 'Simples', 'BD', 'BS', 'TD', 'TS', 'preco_pt', 'preco_es', 'data_utc']
         df_principal = df_principal[colunas_finais]
+
+        # --- 5b-2. Fechar o ano anterior ---
+        # Uma falha aqui não trava os preços do dia: fica o aviso, e a corrida seguinte volta a tentar.
+        if por_fechar:
+            do_anterior = df_principal['dia'].str.endswith(f'/{ANO - 1}')
+            try:
+                n, total = fechar_ano(ANO - 1, df_principal[do_anterior]), quartos_do_ano(ANO - 1)
+                if n == total:
+                    avisar_fecho(f"✅ {ANO - 1} fechado: omie_historico_{ANO - 1}.csv com os {n} quartos de hora do ano.")
+                else:
+                    avisar_fecho(f"⚠️ omie_historico_{ANO - 1}.csv com {n} dos {total} quartos de hora do ano: "
+                                 f"a próxima corrida tenta completá-lo.")
+            except Exception as e:
+                avisar_fecho(f"⚠️ {ANO - 1} por fechar: {type(e).__name__}: {e}")
+            df_principal = df_principal[~do_anterior]
 
         # --- 5c. Preparar Tabela de Atualização ---
         # A data OMIE é agora a data máxima do nosso ficheiro histórico

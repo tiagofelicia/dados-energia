@@ -40,10 +40,13 @@ O QUE VERIFICA
                os dias de RO/PL/BG na moeda local estão convertidos para euros
   resolucao    a resolucao_nativa declarada corresponde aos dados
   cobertura    nenhuma coluna deixou de vir preenchida
+  fecho        o ano que acabou está inteiro no histórico (OMIE e produção) e
+               nenhum quarto de hora está também no ficheiro atual
 
-As duas primeiras aplicam-se a TODOS os datasets, porque saem do manifesto. As
-outras seis só aos que estão declarados em REGRAS: exigem conhecer o ficheiro,
-e mais vale não verificar do que verificar mal.
+As duas primeiras aplicam-se a TODOS os datasets, porque saem do manifesto. A
+última, só aos dois históricos de FECHO_ANO. As outras seis só aos que estão
+declarados em REGRAS: exigem conhecer o ficheiro, e mais vale não verificar do
+que verificar mal.
 
 FALSOS ALARMES
 --------------
@@ -72,6 +75,7 @@ USO
 """
 
 import argparse
+import calendar
 import json
 import os
 import re
@@ -274,6 +278,9 @@ REGRAS = {
 # ser verificada sempre — é barata e é a que interessa.
 LENTOS = {"omie-historico", "producao-historico", "producao-entsoe",
           "mapas-precos", "mapas-producao", "erc-brp", "erc-tipo"}
+
+# Os históricos com um ficheiro por ano, e o ficheiro atual de onde cada ano sai quando acaba
+FECHO_ANO = {"omie-historico": "omie-atuais", "producao-historico": "producao-atuais"}
 
 # Zonas-dias que ficaram com os 96 valores antigos quando se refizeram os dias de
 # mudança de hora, a 24/10/2026: a ENTSO-E já não tem estes dias da IT-Calabria.
@@ -706,6 +713,35 @@ def ver_lacunas_mapa(regra, ficheiros, ultima, rel, janela=60):
                   f"volta a tentar os últimos 30 dias; o resto com refazer=lacunas): {amostra(falta, 6)}")
 
 
+def ver_fecho_ano(ident, ficheiros, hoje, rel):
+    """O ano que acabou passou inteiro para o histórico e não ficou também no ficheiro atual.
+
+    Quem o fecha são os bots do OMIE e da REN, nas primeiras corridas de janeiro. Se
+    falharem, o ano desaparece do site, e a tolerância de 400 dias dos históricos não o
+    deixa ver. Corre sempre, também sem --lentos. Só conta a partir de 2 de janeiro, para
+    dar o dia 1 inteiro a essas corridas.
+    """
+    if ident not in FECHO_ANO:
+        return
+    ano = (hoje - timedelta(days=1)).year - 1
+    esperados = 96 * (366 if calendar.isleap(ano) else 365)
+    do_ano = [f for f in ficheiros if f.endswith(f"_{ano}.csv")]
+    if not do_ano:
+        rel.erro(f"falta o ficheiro de {ano}: o ano não foi fechado")
+    else:
+        n = ler_csv(do_ano[0], ["data_utc"])["data_utc"].nunique()
+        if n != esperados:
+            rel.erro(f"{os.path.basename(do_ano[0])}: {n} quartos de hora distintos, esperados {esperados}")
+
+    atual = next(e for e in REGISTO if e["id"] == FECHO_ANO[ident])
+    no_atual = {u for f in ficheiros_de(atual["caminho"])
+                for u in ler_csv(f, ["data_utc"], tolerante=True)["data_utc"].dropna()}
+    repetidos = no_atual & set(ler_csv(ficheiros[-1], ["data_utc"])["data_utc"].dropna())
+    if repetidos:
+        rel.erro(f"{len(repetidos)} quarto(s) de hora de {os.path.basename(ficheiros[-1])} estão também no "
+                 f"ficheiro atual e contam a dobrar nos agregados: {amostra(sorted(repetidos))}")
+
+
 # ============================================================
 
 def main():
@@ -747,6 +783,8 @@ def main():
         ultima = ver_frescura(entrada, ficheiros, hoje, rel)
 
         regra = REGRAS.get(ident)
+        if not args.rapido:
+            ver_fecho_ano(ident, ficheiros, hoje, rel)
         if regra and not args.rapido:
             ver_lacunas_mapa(regra, ficheiros, ultima, rel)
         if regra and not args.rapido and (args.lentos or ident not in LENTOS):

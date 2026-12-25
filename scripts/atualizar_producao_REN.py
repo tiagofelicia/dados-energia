@@ -14,10 +14,14 @@ Uso:
 Comportamento:
   • Modo default (sem args): pede sempre os últimos 14 dias e funde no CSV existente
     (substitui as linhas desses dias). A REN publica correções retroativas em dias
-    provisórios, daí re-pedir sempre.
-  • Fallback automático para "ano completo" quando:
-        – o CSV ainda não existe; ou
-        – o ano do CSV é diferente do ano corrente (rollover de ano).
+    provisórios, daí re-pedir sempre. Se a última recolha for mais antiga do que isso
+    (a REN esteve parada), o pedido recua até ela, para não ficarem dias em falta.
+  • Fallback automático para "ano completo" quando o CSV ainda não existe.
+  • Fecho do ano: cada linha vai para o ficheiro do seu ano. Na primeira corrida em que a
+    REN já traz linhas de 1 de janeiro, o ano que acabou passa inteiro para
+    data/producao/historico/producao_historico_AAAA.csv e o CSV atual recomeça no ano
+    novo. Nas duas semanas seguintes, as correções da REN aos últimos dias de dezembro
+    vão para o histórico.
   • Cada pedido tem retry com exponential backoff (3 tentativas: 2s, 4s, 8s).
   • Timeout de 60s (REN datahub tem latência variável).
   • Última coluna 'data_utc': início do intervalo em UTC ('AAAA-MM-DD HH:MM'). É por
@@ -44,6 +48,7 @@ Gás Natural (ATENÇÃO):
 """
 
 import argparse
+import calendar
 import io
 import os
 import sys
@@ -71,6 +76,8 @@ ENDPOINTS_REN = (
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT_DIR = os.path.dirname(SCRIPT_DIR)
 OUT_PATH = os.path.join(ROOT_DIR, "data", "producao", "producao_dados_atuais.csv")
+# Os anos já terminados, um ficheiro por ano (producao_historico_AAAA.csv)
+PASTA_HISTORICO = os.path.join(ROOT_DIR, "data", "producao", "historico")
 
 HEADERS = {
     'Cache-Control': 'no-cache, no-store, must-revalidate',
@@ -242,13 +249,12 @@ def carregar_csv_existente():
         return None
 
 
-def fundir_e_gravar(df_existente, df_novo):
+def fundir(df_existente, df_novo):
     """
-    Funde df_novo no df_existente:
+    Funde df_novo no df_existente e devolve o resultado:
       - Remove de df_existente as linhas cujos 'dia' aparecem em df_novo
       - Anexa df_novo
       - Ordena cronologicamente por data_utc
-      - Grava em OUT_PATH
     """
     if df_existente is None or df_existente.empty:
         final = df_novo.copy()
@@ -269,7 +275,54 @@ def fundir_e_gravar(df_existente, df_novo):
     # ordenando por ela, as duas passagens pela hora 01:00 ficavam intercaladas. O texto
     # 'AAAA-MM-DD HH:MM' ordena-se como a data.
     final = final.dropna(subset=['data_utc']).sort_values('data_utc', kind='stable').reset_index(drop=True)
-    final = final[[c for c in final.columns if c != 'data_utc'] + ['data_utc']]
+    return final[[c for c in final.columns if c != 'data_utc'] + ['data_utc']]
+
+
+def arquivar_ano(ano, df_ano):
+    """
+    Junta as linhas de um ano já terminado ao seu ficheiro do histórico, com a mesma regra
+    do CSV atual: os dias que vêm agora substituem os que lá estavam. Cria o ficheiro se
+    ainda não existir e só o reescreve se alguma coisa mudou.
+    """
+    caminho = os.path.join(PASTA_HISTORICO, f"producao_historico_{ano}.csv")
+    antes, fim_de_linha = None, '\n'
+    if os.path.exists(caminho):
+        with open(caminho, 'rb') as f:
+            antes = f.read()
+        if b'\r\n' in antes:  # os ficheiros até 2025 têm finais de linha do Windows
+            fim_de_linha = '\r\n'
+        df_ano = fundir(pd.read_csv(io.BytesIO(antes), encoding='utf-8-sig'), df_ano)
+
+    agora = df_ano.to_csv(index=False, lineterminator=fim_de_linha).encode('utf-8-sig')
+    if agora == antes:
+        print(f"\nHistórico de {ano}: sem alterações.")
+    else:
+        os.makedirs(PASTA_HISTORICO, exist_ok=True)
+        with open(caminho, 'wb') as f:
+            f.write(agora)
+        print(f"\nHistórico de {ano}: '{caminho}' guardado com {len(df_ano)} registos.")
+
+    # 96 quartos de hora por dia: os 4 que faltam em março sobram em outubro
+    esperados = 96 * (366 if calendar.isleap(ano) else 365)
+    if len(df_ano) != esperados or df_ano['data_utc'].duplicated().any():
+        print(f"::warning::{os.path.basename(caminho)}: {len(df_ano)} quartos de hora "
+              f"({df_ano['data_utc'].nunique()} distintos), esperados {esperados}.")
+
+
+def gravar(final):
+    """
+    Grava cada linha no ficheiro do seu ano: as do ano mais recente em OUT_PATH, as dos
+    anteriores no histórico. É assim que o ano se fecha sozinho (ver "Fecho do ano" no
+    docstring do módulo). Quem manda é o que a REN já traz, e não o relógio: enquanto não
+    houver linhas do ano novo, fica tudo em OUT_PATH.
+
+    O histórico grava-se primeiro: se falhar, o script pára aqui e o CSV atual, que ainda
+    tem o ano inteiro, fica como estava.
+    """
+    anos = final['dia'].str[-4:].astype(int)
+    for ano in sorted(anos.unique())[:-1]:
+        arquivar_ano(int(ano), final[anos == ano])
+    final = final[anos == anos.max()]
 
     final.to_csv(OUT_PATH, index=False, encoding='utf-8-sig')
     print(f"\nSUCESSO! '{OUT_PATH}' guardado com {len(final)} registos.")
@@ -297,34 +350,33 @@ def main():
     # Determinar intervalo de pedido
     if args.ano_completo:
         d0, d1 = date(hoje.year, 1, 1), hoje
-        descartar_existente = True  # ano completo substitui tudo do ano corrente
         modo = "ano completo"
+        # Substitui tudo do ano corrente. Linhas de um ano anterior ainda por fechar ficam,
+        # para seguirem para o histórico.
+        if df_existente is not None:
+            df_existente = df_existente[~df_existente['dia'].str.endswith(f"/{hoje.year}")]
     elif args.dfrom and args.dto:
         d0 = datetime.strptime(args.dfrom, '%Y-%m-%d').date()
         d1 = datetime.strptime(args.dto, '%Y-%m-%d').date()
-        descartar_existente = False
         modo = "backfill custom"
     else:
         # Modo default: últimos N dias
         d1 = hoje
         d0 = d1 - timedelta(days=max(1, args.dias) - 1)
-        descartar_existente = False
         modo = f"últimos {args.dias} dias"
 
-        # Fallback: se o CSV ainda não existe, ou é de um ano anterior, baixar ano completo
-        precisa_fallback = False
         if df_existente is None or df_existente.empty:
-            precisa_fallback = True
+            # Fallback: se o CSV ainda não existe, baixar ano completo
             print("  [!] CSV ainda não existe — fallback para ano completo.")
-        else:
-            ano_existente = str(df_existente['dia'].iloc[-1]).split('/')[-1]
-            if ano_existente != str(hoje.year):
-                precisa_fallback = True
-                print(f"  [!] CSV existente é de {ano_existente}, ano corrente é {hoje.year} — fallback para ano completo.")
-        if precisa_fallback:
-            d0, d1 = date(hoje.year, 1, 1), hoje
-            descartar_existente = True
+            d0 = date(hoje.year, 1, 1)
             modo = "ano completo (fallback)"
+        else:
+            # Se a última recolha já ficou para trás, recuar até ela (e aos dias que ainda
+            # podiam ter correções): senão, os dias pelo meio nunca eram pedidos
+            ultimo = datetime.strptime(df_existente['dia'].iloc[-1], '%d/%m/%Y').date()
+            if ultimo < d0:
+                d0 = ultimo - timedelta(days=max(1, args.dias) - 1)
+                modo = f"desde a última recolha, de {ultimo}"
 
     print(f"[modo: {modo}] {d0} a {d1}")
 
@@ -336,7 +388,7 @@ def main():
     if df_novo is None or df_novo.empty:
         sys.exit("Falha na transformação ou dados vazios.")
 
-    fundir_e_gravar(None if descartar_existente else df_existente, df_novo)
+    gravar(fundir(df_existente, df_novo))
     print("--- SCRIPT TERMINADO ---")
 
 

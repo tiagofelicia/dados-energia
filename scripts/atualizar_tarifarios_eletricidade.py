@@ -584,9 +584,12 @@ def run_update_process():
         dados_finais_es['datetime_pt'] = dados_finais_es['datetime_es'].dt.tz_convert('Europe/Lisbon')
         dados_finais_es['Data_PT'] = dados_finais_es['datetime_pt'].dt.date
 
-        # Renumerar horas em hora de Portugal
+        # Renumerar horas em hora de Portugal: a posição de cada quarto de hora, contada desde a
+        # meia-noite. O ACUM da OMIE começa sempre com a última hora de um dia; numerar as linhas
+        # por ordem dava esses preços à primeira hora (em janeiro, no ficheiro do ano anterior)
         dados_finais_pt = dados_finais_es.sort_values('datetime_pt').copy()
-        dados_finais_pt['Hora_PT'] = dados_finais_pt.groupby('Data_PT').cumcount() + 1
+        desde_meia_noite = dados_finais_pt['datetime_pt'] - dados_finais_pt['datetime_pt'].dt.normalize()
+        dados_finais_pt['Hora_PT'] = desde_meia_noite // pd.Timedelta(minutes=15) + 1
 
         # Selecionar apenas os anos abertos (os fechados não voltam a ser escritos)
         dados_finais_pt = dados_finais_pt[dados_finais_pt['datetime_pt'].dt.year.isin(anos_calculo)].copy()
