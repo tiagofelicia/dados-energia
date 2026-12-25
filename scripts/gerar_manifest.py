@@ -282,7 +282,7 @@ REGISTO = [
     dict(id="omie-hoje", grupo="omie", caminho="data/omie/hoje.json",
          titulo="Instantâneo OMIE do dia",
          descricao="Preços de hoje e de amanhã para dashboards e widgets (~8 KB).",
-         cadencia="a cada actualização", tolerancia_dias=1, deteccao="meta:_hoje_data",
+         cadencia="a cada atualização", tolerancia_dias=1, deteccao="meta:_hoje_data",
          resolucao_nativa=RESOLUCAO_MIBEL),
     dict(id="mibel-acum", grupo="omie", caminho="data/omie/MIBEL_ano_atual_ACUM.csv",
          titulo="MIBEL acumulado (intermédio de pipeline)",
@@ -602,7 +602,7 @@ REGISTO = [
          titulo="Instantâneo de produção do dia",
          descricao="Mix quarto-horário, resumo diário e estado no último "
                    "intervalo, para dashboards (~15 KB).",
-         cadencia="a cada actualização", tolerancia_dias=1, deteccao="meta:data",
+         cadencia="a cada atualização", tolerancia_dias=1, deteccao="meta:data",
          resolucao_nativa=RESOLUCAO_REN),
     dict(id="producao-entsoe", grupo="producao", caminho="data/producao/producao-entsoe/*/*.json",
          titulo="Produção europeia intra-diária (ENTSO-E)",
@@ -709,7 +709,7 @@ REGISTO = [
          descricao="Último índice diário PT e ES, variação face ao dia anterior, "
                    "médias e extremos de 30 dias e a série desses 30 dias, para "
                    "dashboards e widgets (~2 KB).",
-         cadencia="a cada actualização", tolerancia_dias=2, deteccao="meta:data"),
+         cadencia="a cada atualização", tolerancia_dias=2, deteccao="meta:data"),
     dict(id="gas-futuros", grupo="gas", caminho="data/gas/mibgas_futuros.csv",
          titulo="Curva forward do gás ibérico",
          descricao="Produtos a prazo negociados no MIBGAS em preço absoluto, "
@@ -1144,7 +1144,7 @@ REGISTO = [
                    "as comparações), as emissões de CO2 e a de hoje até agora, o consumo e o "
                    "abastecimento; a água nas albufeiras (SNIRH e InfoÁgua); as reservas "
                    "de gás PT, ES e UE; e os leilões de CO2.",
-         cadencia="a cada actualização", tolerancia_dias=1, deteccao="meta:dia",
+         cadencia="a cada atualização", tolerancia_dias=1, deteccao="meta:dia",
          avisos=["Deriva dos outros ficheiros deste repositório: não há nada de novo, "
                  "só as contas feitas.",
                  "No OMIE, um quarto de hora conta se o seu dia de mercado já foi "
@@ -1455,7 +1455,7 @@ def _indice_html(pasta, conteudo, subpastas):
             f'<h2>{e(ent["titulo"])}</h2>\n'
             f'<p>{e(ent["descricao"])}</p>\n'
             + (f'<ul>{avisos}</ul>\n' if avisos else "")
-            + f'<p class="nota">{len(ficheiros)} ficheiros · <code>{e(ent["caminho"])}</code> · '
+            + f'<p class="nota">{len(ficheiros)} ficheiro{"" if len(ficheiros) == 1 else "s"} · <code>{e(ent["caminho"])}</code> · '
               f'{e(ent["cadencia"])}</p>\n'
             f'{lista}\n'
             f'</section>')
@@ -1488,12 +1488,16 @@ def _indice_html(pasta, conteudo, subpastas):
 """
 
 
+# Pastas de ficheiros soltos (um dataset por ficheiro) para onde as páginas do site ligam
+PASTAS_COM_INDICE = ("data/gas/", "data/renovaveis/")
+
+
 def escrever_indices():
     """Escreve (ou deixa como está) o index.html de cada pasta de um dataset de
-    vários ficheiros. Devolve (pastas, escritas)."""
+    vários ficheiros e das PASTAS_COM_INDICE. Devolve (pastas, escritas)."""
     pastas = {}
     for ent in REGISTO:
-        if "*" not in ent["caminho"]:
+        if "*" not in ent["caminho"] and os.path.dirname(ent["caminho"]) + "/" not in PASTAS_COM_INDICE:
             continue
         ficheiros = ficheiros_de(ent["caminho"])
         if not ficheiros:
