@@ -7,10 +7,11 @@
 #   → exporta as cinco folhas do xlsx (já com o MIBGAS do dia) como CSVs + manifest.json
 #     em data/simuladores/simulador-tarifarios-gas/csv/ — como os do simulador de
 #     eletricidade; é deles que os simuladores (gás e Dual) leem a BD
+#   → da folha TOS sai também data/regulado/tos_municipios.json (página /lista-cur-gas)
 # Deploy: os CSVs + manifest para o espaço Hugging Face (reserva, em data/csv/).
 #
 # O xlsx atualizado NÃO é committed: no git, o xlsx é a base de tarifários mantida
-# manualmente; o bot usa-o em runtime. Só os CSVs exportados vão para o git.
+# manualmente; o bot usa-o em runtime. Só os ficheiros exportados vão para o git.
 
 name: Atualizar Tarifários Gás Natural (MIBGAS)
 
@@ -131,12 +132,12 @@ jobs:
           path: logs/tarifarios_gas.log
           retention-days: 30
 
-      # O xlsx atualizado NÃO é committed — só os CSVs exportados.
+      # O xlsx atualizado NÃO é committed — só os ficheiros exportados.
       - name: Fazer commit dos CSVs do simulador (com retry)
         uses: ./.github/actions/commit-with-retry
         with:
           commit_message: "🔥 BOT: Atualização Tarifários Gás Natural (CSVs)"
-          file_pattern: "data/simuladores/simulador-tarifarios-gas/csv/*"
+          file_pattern: "data/simuladores/simulador-tarifarios-gas/csv/* data/regulado/tos_municipios.json"
 
       # =========================================================
       # DEPLOY — Hugging Face (reserva)
