@@ -27,6 +27,14 @@ Uma linha pode servir várias opções horárias com os mesmos preços, separada
 por vírgula ("Bi-horário - Ciclo Diário, Bi-horário - Ciclo Semanal"): os
 simuladores (v65, Dual v19 e motor_elet.js) leem-na como uma linha por opção.
 
+Verifica as linhas e as colunas opcionais da alteração das TAR (regras_tar.js
+e transicao_tar.py): as datas TAR_Seguinte_* (MM/DD/AAAA), a coluna
+valor_seguinte das Constantes (um "0,0457" escrito como texto é ignorado e a
+vista "A partir de …" fica com o valor de hoje) e a coluna regra_tar_seguinte
+dos tarifários (ver_regra_tar: mal escrita, não dá erro nenhum no simulador). E
+lembra a passagem: passada a data, com a coluna valor_seguinte ainda preenchida,
+o --passagem chumba (ver DIAS_ATE_ALARME_PASSAGEM).
+
 Verifica também a tabela OMIE_PERDAS_CICLOS, que deixou de ser uma folha do
 xlsx e passou a ser um ficheiro por ano (ver omie_perdas_ciclos.py): as bases
 exportadas pelo autor (base/) e os ficheiros publicados (csv/). Aí o que se
@@ -43,6 +51,9 @@ ONDE CORRE
      e uma vez por dia. É ele o alarme: chumba, e o GitHub manda email.
   3. À mão, antes de enviar o xlsx (e as bases, se as houver):
        python scripts/validar_tarifarios_eletricidade.py [caminho.xlsx] [--base pasta]
+  4. Com --passagem, num passo à parte do mesmo workflow: só o lembrete da
+     passagem das TAR. Chumba (email) sem travar nada — como erro do validar(),
+     o Passo 6 deixava de exportar os CSVs, e o simulador funciona bem até lá.
 
 ERROS E AVISOS
 --------------
@@ -65,6 +76,7 @@ USO
   python validar_tarifarios_eletricidade.py               # o xlsx, as bases e os anos do repositório
   python validar_tarifarios_eletricidade.py outro.xlsx --base "G:/O meu disco"
   python validar_tarifarios_eletricidade.py --so-avisar   # sai sempre com 0
+  python validar_tarifarios_eletricidade.py --passagem    # só o lembrete da passagem das TAR
 """
 
 import argparse
@@ -192,7 +204,7 @@ CONSTANTES_NO_TARIFARIO = [
 # Estas também costumam ser iguais, mas não mudam o preço: só avisam
 QUASE_CONSTANTES_NO_TARIFARIO = ["tipo", "segmento", "100_Verde", "site_adesao",
                                  "fidelizacao_meses", "fidelizacao_nota", "condicao_adesao", "fatura_gratis_n",
-                                 "so_novos_clientes", "ficha_padronizada"]
+                                 "so_novos_clientes", "ficha_padronizada", "regra_tar_seguinte"]
 # Datas de adesão (colunas opcionais; vazio = sem limite). Os simuladores comparam-nas com o dia de HOJE:
 #   oferta_desde / oferta_ate — fora delas a linha sai da lista (com oferta_desde preparam-se preços novos);
 #   campanha_desde / campanha_ate — fora delas o tarifário fica, sem o desconto da campanha (desconto_fatura_mes,
@@ -231,6 +243,26 @@ CONSTANTES_USADAS = [
 ]
 # Escritas pelo bot (B90–B92), em MM/DD/AAAA. A do ERC só existe no xlsx do bot.
 DATAS_CONSTANTES = {"Data_Valores_OMIE": True, "Data_Valores_OMIP": True, "Data_Valores_ERC": False}
+
+# Alteração anunciada das TAR (regras_tar.js; a passagem é o transicao_tar.py). Tudo opcional:
+#   Constantes, linhas TAR_Seguinte_Em_Vigor / TAR_Seguinte_Mostrar_Desde (datas MM/DD/AAAA, como as de cima) e
+#   TAR_Seguinte_Forcar (1 = o seletor aparece já); coluna valor_seguinte (o valor a partir da data; vazio = não muda);
+#   tarifários, coluna regra_tar_seguinte (vazia = mantem_final nos fixos, repercute_tar nos indexados).
+#   Uma linha com oferta_desde na data da alteração ou depois traz o preço feito e o simulador não lhe mexe: sem regra
+#   (ou com preco_publicado) mostra "Preço confirmado"; com repercute_tar ou mantem_final, a estimativa dessa regra.
+DATAS_TAR_SEGUINTE = ["TAR_Seguinte_Em_Vigor", "TAR_Seguinte_Mostrar_Desde"]
+K_FORCAR = "TAR_Seguinte_Forcar"
+COL_SEGUINTE = "valor_seguinte"
+REGRAS_TAR = {"mantem_final", "repercute_tar", "preco_publicado"}
+# Lembrete da passagem (--passagem): passada a data, com valores na coluna valor_seguinte, chumba a partir deste
+# número de dias depois da data; antes disso é só aviso. Até à passagem o simulador funciona (estado 'so_seguinte'),
+# e convém rever primeiro os preços de janeiro: a passagem grava as estimativas nos preços.
+DIAS_ATE_ALARME_PASSAGEM = 7
+# valor_seguinte mais de FATOR_SEGUINTE vezes acima ou abaixo do atual (os dois positivos): vírgula no sítio errado?
+# Só avisa — uma TAR pode mudar muito de um ano para o outro (as de 2027 desceram até 0,68×)
+FATOR_SEGUINTE = 3
+# Folga (€/kWh ou €/dia) ao conferir o preço feito com a diferença das TAR: preços arredondados às milésimas
+FOLGA_TAR = 0.0006
 
 # OMIE_PERDAS_CICLOS (bases e ficheiros por ano)
 CICLOS_VALIDOS = {"Simp": {"S"}, "BD": {"V", "F"}, "BS": {"V", "F"},
@@ -799,9 +831,194 @@ def ver_cadeias(regs_por_aba, rel):
         rel.erro(aba, f"{nome}: nome_pos_promo preenchido sem meses_promo — linha(s) {linhas(lns)}")
 
 
+def data_tar_seguinte(v):
+    """As datas das linhas TAR_Seguinte_*, como o dataConstante() do regras_tar.js: MM/DD/AAAA, AAAA-MM-DD, data ou
+    número de série do Excel. date, ou None."""
+    if vazio(v):
+        return None
+    if isinstance(v, (datetime, pd.Timestamp, date)) or numero(v) is not None:
+        return data_adesao(v)
+    s = str(v).strip()
+    try:
+        m = re.match(r"^(\d{4})-(\d{2})-(\d{2})", s)
+        if m:
+            return date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        m = re.match(r"^(\d{1,2})/(\d{1,2})/(\d{4})$", s)
+        if m:
+            return date(int(m.group(3)), int(m.group(1)), int(m.group(2)))
+    except ValueError:
+        return None
+    return None
+
+
+def dia_trocado(v):
+    """A data lida como MM/DD não cai no dia 1 e lida ao contrário (DD/MM) cai: quase de certeza o dia e o mês
+    trocados (as alterações das TAR são ao dia 1; as datas dos tarifários escrevem-se DD/MM). date da leitura
+    DD/MM, ou None."""
+    m = re.match(r"^(\d{1,2})/(\d{1,2})/(\d{4})$", str(v).strip())
+    if not m:
+        return None
+    mes, dia, ano = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    if dia != 1 and mes == 1 and dia <= 12:
+        return date(ano, dia, 1)
+    return None
+
+
+def ler_tar_seguinte(df):
+    """(data da alteração, {constante: (valor atual, valor seguinte)}) das Constantes; a data é None se não houver.
+    Contam só os números, como no regras_tar.js (lerConstantes)."""
+    em_vigor, tar = None, {}
+    for r in [] if df is None else df.to_dict("records"):
+        if vazio(r.get("constante")):
+            continue
+        nome = str(r["constante"]).strip()
+        if nome == "TAR_Seguinte_Em_Vigor":
+            em_vigor = data_tar_seguinte(r.get("valor_unitário"))
+        elif numero(r.get(COL_SEGUINTE)) is not None:
+            tar[nome] = (numero(r.get("valor_unitário")), numero(r.get(COL_SEGUINTE)))
+    return em_vigor, tar
+
+
+def passagem_pendente(df, hoje=None):
+    """Passada a data da alteração, a coluna valor_seguinte ainda tem valores? (data, dias desde a data, [constantes])
+    ou None. É o que o transicao_tar.py resolve: passa-os para valor_unitário e esvazia a coluna e as linhas
+    TAR_Seguinte_*."""
+    hoje = hoje or HOJE
+    em_vigor, tar = ler_tar_seguinte(df)
+    if not em_vigor or not tar or hoje < em_vigor:
+        return None
+    return em_vigor, (hoje - em_vigor).days, list(tar)
+
+
+def precos_com_tar(r):
+    """{coluna do preço: constante da TAR que está lá dentro} de uma linha (a chaveTarEnergia do regras_tar.js)."""
+    kva = numero(r.get("potencia_kva")) or 0
+    res = {}
+    if booleano(r.get("tar_incluida_potencia")):
+        res["preco_potencia_dia"] = f"TAR_Potencia {kva:g}"
+    if booleano(r.get("tar_incluida_energia")):
+        opcao = (opcoes_da_linha(r) or [""])[0]
+        tri = "TAR_Energia_Tri_27.6_" if kva > 20.7 else "TAR_Energia_Tri_"
+        if opcao == "Simples":
+            res["preco_energia_simples"] = "TAR_Energia_Simples"
+        elif opcao.startswith("Bi"):
+            res.update(preco_energia_fora_vazio="TAR_Energia_Bi_ForaVazio", preco_energia_vazio_bi="TAR_Energia_Bi_Vazio")
+        elif opcao.startswith("Tri"):
+            res.update(preco_energia_ponta=tri + "Ponta", preco_energia_cheias=tri + "Cheias",
+                       preco_energia_vazio_tri=tri + "Vazio")
+    return res
+
+
+def ver_regra_tar(aba, regs, constantes, rel):
+    """A coluna regra_tar_seguinte. Uma regra mal escrita não dá erro em lado nenhum: o regras_tar.js usa a regra por
+    omissão e, numa linha que já começa na data da alteração, mostra "Preço confirmado". Nessas linhas o preço já vem
+    feito e a regra só escolhe a etiqueta, por isso confere-se com o da linha que acaba na véspera: com repercute_tar
+    tem de mudar, e nunca mais do que a TAR (menos, se ela entrar antes de um desconto em %); com mantem_final, nada."""
+    em_vigor, tar = ler_tar_seguinte(constantes)
+    tse = abs(tar["Financiamento_TSE"][1] - (tar["Financiamento_TSE"][0] or 0)) if "Financiamento_TSE" in tar else 0
+    problemas = defaultdict(list)
+    acabam = defaultdict(list)  # chave → [(oferta_ate, linha, registo)]
+    for ln, r in regs:
+        ate = janela_oferta(r)[1]
+        for k in chaves(r) if ate else ():
+            acabam[k].append((ate, ln, r))
+
+    for ln, r in regs:
+        regra = "" if vazio(r.get("regra_tar_seguinte")) else str(r["regra_tar_seguinte"]).strip().lower()
+        desde = janela_oferta(r)[0]
+        preco_feito = bool(em_vigor and desde and desde >= em_vigor)
+        if regra and regra not in REGRAS_TAR:
+            efeito = "mostraria \"Preço confirmado\"" if preco_feito else "usaria a regra por omissão"
+            problemas[("erro", f"regra_tar_seguinte desconhecida: \"{r['regra_tar_seguinte']}\" (aceita "
+                               f"{', '.join(sorted(REGRAS_TAR))}; o simulador {efeito})")].append(ln)
+        if not preco_feito or regra not in ("repercute_tar", "mantem_final"):
+            continue
+        antes = [a for k in chaves(r) for a in acabam.get(k, ()) if a[0] < desde]
+        if not antes:
+            continue
+        ate, _, antiga = max(antes, key=lambda a: a[:2])
+        mudou = []  # (coluna, quanto mudou o preço, quanto muda a TAR, folga)
+        for c, k in precos_com_tar(r).items():
+            a, b = numero(antiga.get(c)), numero(r.get(c))
+            if a is None or b is None or k not in tar or tar[k][0] is None:
+                continue
+            com_tse = c != "preco_potencia_dia" and booleano(r.get("financiamento_tse_incluido"))
+            mudou.append((c, b - a, tar[k][1] - tar[k][0], FOLGA_TAR + (tse if com_tse else 0)))
+        if regra == "repercute_tar" and any(abs(dt) > FOLGA_TAR for _, _, dt, _ in mudou) \
+                and all(abs(d) < 1e-9 for _, d, _, _ in mudou):
+            problemas[("erro", f"repercute_tar com os preços da linha que acaba a {ate:%d/%m/%Y}: nas linhas a partir de "
+                               f"{em_vigor:%d/%m/%Y} o simulador já não soma a diferença das TAR — escreva o preço com ela "
+                               f"(ou mantem_final, se o preço se mantém)")].append(ln)
+            continue
+        fora = [c for c, d, dt, folga in mudou
+                if not min(0, dt if regra == "repercute_tar" else 0) - folga <= d
+                <= max(0, dt if regra == "repercute_tar" else 0) + folga]
+        if fora:
+            problemas[("aviso", f"{regra}, mas {', '.join(fora)} não {'mudou' if len(fora) == 1 else 'mudaram'} como a "
+                                f"regra diz, face à linha que acaba a {ate:%d/%m/%Y}: se já é o preço do comercializador, "
+                                f"escreva preco_publicado")].append(ln)
+
+    for (nivel, msg), lns in problemas.items():
+        getattr(rel, nivel)(aba, f"{msg} — linha(s) {linhas(lns)}")
+
+
+def ver_tar_seguinte(valores, seguintes, tem_coluna, rel):
+    """As linhas TAR_Seguinte_* e a coluna valor_seguinte (ver DATAS_TAR_SEGUINTE). Nada disto bloqueia a
+    publicação, salvo um valor_seguinte que não é número (a vista "A partir de …" ficava com o valor de hoje)."""
+    aba = "Constantes"
+    datas = {}
+    for nome in DATAS_TAR_SEGUINTE:
+        if nome not in valores or vazio(valores[nome][1]):
+            continue
+        ln, v = valores[nome]
+        d = data_tar_seguinte(v)
+        if d is None:
+            rel.aviso(aba, f"{nome} (linha {ln}) não é uma data MM/DD/AAAA: \"{fmt(v)}\" — o seletor das TAR não liga")
+            continue
+        datas[nome] = d
+        trocada = dia_trocado(v)
+        if trocada:
+            rel.aviso(aba, f"{nome} (linha {ln}) = \"{v}\" lê-se MM/DD: {d:%d/%m/%Y} — se queria {trocada:%d/%m/%Y}, "
+                           f"escreva {trocada:%m/%d/%Y} (nas Constantes as datas são MM/DD/AAAA)")
+    em_vigor, desde = datas.get("TAR_Seguinte_Em_Vigor"), datas.get("TAR_Seguinte_Mostrar_Desde")
+    if em_vigor and desde and desde > em_vigor:
+        rel.aviso(aba, f"TAR_Seguinte_Mostrar_Desde ({desde:%d/%m/%Y}) depois de TAR_Seguinte_Em_Vigor "
+                       f"({em_vigor:%d/%m/%Y}): o seletor nunca aparece")
+    if K_FORCAR in valores and not vazio(valores[K_FORCAR][1]) and booleano(valores[K_FORCAR][1]) is None:
+        ln, v = valores[K_FORCAR]
+        rel.aviso(aba, f"{K_FORCAR} (linha {ln}) = \"{fmt(v)}\": só 1 (ou TRUE) mostra o seletor antes do dia")
+
+    if not tem_coluna:
+        return
+    com = []
+    for nome, (ln, vs) in seguintes.items():
+        if vazio(vs):
+            continue
+        n = numero(vs)
+        if n is None:
+            rel.erro(aba, f"{nome} (linha {ln}): valor_seguinte não é um número: \"{fmt(vs)}\" (o simulador ignora-o e "
+                          f"a vista \"A partir de …\" fica com o valor de hoje)")
+            continue
+        com.append(nome)
+        atual = numero(valores.get(nome, (None, None))[1])
+        if atual and atual > 0 and n > 0 and max(n / atual, atual / n) > FATOR_SEGUINTE:
+            rel.aviso(aba, f"{nome} (linha {ln}): valor_seguinte {fmt(n)} é {n / atual:.2g}× o atual ({fmt(atual)}) — "
+                           f"vírgula no sítio errado?")
+    if com and not em_vigor:
+        rel.aviso(aba, f"valor_seguinte preenchido ({', '.join(com[:5])}{'…' if len(com) > 5 else ''}) sem "
+                       f"TAR_Seguinte_Em_Vigor: não faz nada")
+    if com and em_vigor and em_vigor <= HOJE:
+        limite = em_vigor + timedelta(days=DIAS_ATE_ALARME_PASSAGEM)
+        rel.aviso(aba, f"TAR_Seguinte_Em_Vigor ({em_vigor:%d/%m/%Y}) já passou e a coluna valor_seguinte ainda tem "
+                       f"{len(com)} valor(es): falta a passagem (transicao_tar.py, primeiro em ensaio e depois com "
+                       f"--gravar)" + (f" — o lembrete do workflow chumba a partir de {limite:%d/%m/%Y}"
+                                       if HOJE < limite else ""))
+
+
 def ver_constantes(df, rel):
     aba = "Constantes"
     valores = {}
+    seguintes = {}
     contagem = Counter()
     for i, r in enumerate(df.to_dict("records")):
         nome = r.get("constante")
@@ -810,6 +1027,7 @@ def ver_constantes(df, rel):
         nome = str(nome).strip()
         contagem[nome] += 1
         valores[nome] = (i + 2, r.get("valor_unitário"))
+        seguintes[nome] = (i + 2, r.get(COL_SEGUINTE))
 
     for nome, n in contagem.items():
         if n > 1:
@@ -830,8 +1048,10 @@ def ver_constantes(df, rel):
             ln, v = valores[nome]
             rel.erro(aba, f"{nome} (linha {ln}) não é uma data MM/DD/AAAA: \"{fmt(v)}\"")
 
+    ver_tar_seguinte(valores, seguintes, COL_SEGUINTE in df.columns, rel)
+
     for nome, (ln, v) in valores.items():
-        if nome in CONSTANTES_USADAS or nome in DATAS_CONSTANTES:
+        if nome in CONSTANTES_USADAS or nome in DATAS_CONSTANTES or nome in DATAS_TAR_SEGUINTE or nome == K_FORCAR:
             continue
         if not vazio(v) and numero(v) is None:
             rel.aviso(aba, f"{nome} (linha {ln}) não é um número: \"{fmt(v)}\"")
@@ -989,6 +1209,7 @@ def validar(abas, anos=None, bases=None, estado=None):
     regs = {aba: linhas_com_dados(ok[aba]) for aba in ABAS_TARIFARIOS if aba in ok}
     for aba, rs in regs.items():
         ver_linhas(aba, rs, rel)
+        ver_regra_tar(aba, rs, ok.get("Constantes"), rel)
         ver_coerencia(aba, rs, rel, ignorar=ver_arrasto(aba, rs, rel))
         ver_condicao_pelo_nome(aba, rs, rel)
         ver_diario_semanal(aba, rs, rel)
@@ -1012,7 +1233,35 @@ def validar(abas, anos=None, bases=None, estado=None):
     return rel
 
 
+def lembrar_passagem(caminho, hoje=None):
+    """--passagem: só o lembrete da passagem das TAR (ver DIAS_ATE_ALARME_PASSAGEM). Sai com 1 (a corrida chumba e o
+    GitHub manda email) a partir desse dia; antes, só avisa. Não lê as bases nem os anos da OMIE_PERDAS_CICLOS."""
+    hoje = hoje or HOJE
+    pend = passagem_pendente(ler_abas(caminho).get("Constantes"), hoje)
+    if not pend:
+        print("Passagem das TAR: nada por fazer.")
+        return 0
+    em_vigor, dias, com = pend
+    limite = em_vigor + timedelta(days=DIAS_ATE_ALARME_PASSAGEM)
+    chumba = hoje >= limite
+    msg = (f"As TAR novas estão em vigor desde {em_vigor:%d/%m/%Y} (há {dias} dia(s)) e a coluna valor_seguinte das "
+           f"Constantes ainda tem {len(com)} valor(es) ({', '.join(com[:4])}{'…' if len(com) > 4 else ''}): falta a "
+           f"passagem — transicao_tar.py, primeiro em ensaio e depois com --gravar; a seguir, enviar o xlsx e o "
+           f"Tarifarios_Dual.csv. Até lá o simulador funciona, só com os preços novos.")
+    if not chumba:
+        msg += f" Este lembrete chumba a corrida a partir de {limite:%d/%m/%Y}."
+    print(("❌ " if chumba else "⚠️ ") + msg)
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        print(f"::{'error' if chumba else 'warning'}::{msg}")
+        caminho_resumo = os.environ.get("GITHUB_STEP_SUMMARY")
+        if caminho_resumo:
+            with open(caminho_resumo, "a", encoding="utf-8") as f:
+                f.write(f"### Passagem das TAR\n\n{'❌' if chumba else '⚠️'} {msg}\n")
+    return 1 if chumba else 0
+
+
 def main():
+    global HOJE
     p = argparse.ArgumentParser(description="Valida a BD do simulador de eletricidade: o xlsx, "
                                             "as bases e os ficheiros por ano da OMIE_PERDAS_CICLOS.")
     p.add_argument("xlsx", nargs="?", default=FICHEIRO_EXCEL, help="por omissão, o xlsx do repositório")
@@ -1020,7 +1269,15 @@ def main():
     p.add_argument("--csv", default=opc.PASTA_CSV, help="pasta dos ficheiros por ano publicados")
     p.add_argument("--so-avisar", dest="so_avisar", action="store_true",
                    help="reportar tudo mas sair sempre com 0")
+    p.add_argument("--passagem", action="store_true",
+                   help=f"só o lembrete da passagem das TAR: sai com 1 a partir de {DIAS_ATE_ALARME_PASSAGEM} dias "
+                        f"depois da data, se a coluna valor_seguinte ainda tiver valores")
+    p.add_argument("--hoje", help=argparse.SUPPRESS)   # AAAA-MM-DD (testes)
     args = p.parse_args()
+    if args.hoje:
+        HOJE = date.fromisoformat(args.hoje)
+    if args.passagem:
+        return lembrar_passagem(args.xlsx)
 
     print(f"validar_tarifarios_eletricidade — {os.path.basename(args.xlsx)}")
     estado = opc.estado_dos_anos(args.csv, args.base)
