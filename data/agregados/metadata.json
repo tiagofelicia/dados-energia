@@ -1,20 +1,20 @@
 {
   "omie": {
     "primeira_data": "2010-01-01",
-    "ultima_data": "2026-12-25",
-    "dias": 6203
+    "ultima_data": "2026-12-26",
+    "dias": 6204
   },
   "omie_es": {
     "primeira_data": "2010-01-01",
-    "ultima_data": "2026-12-25",
-    "dias": 6203,
+    "ultima_data": "2026-12-26",
+    "dias": 6204,
     "dia": "espanhol (CET/CEST)"
   },
   "producao": {
     "primeira_data": "2010-01-01",
-    "ultima_data": "2026-12-24",
-    "dias": 6202
+    "ultima_data": "2026-12-25",
+    "dias": 6203
   },
-  "gerado_em": "2026-12-25T01:30:37+00:00",
+  "gerado_em": "2026-12-26T01:27:33+00:00",
   "nota": "Derivados de data/omie/ e data/producao/. Os dias futuros estimados a partir dos futuros OMIP estão excluídos."
 }
