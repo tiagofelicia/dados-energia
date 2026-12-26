@@ -18,6 +18,11 @@
 #     depois de o enviar, com a lista no resumo da corrida e email do GitHub;
 #   * uma vez por dia, para o email se repetir enquanto o xlsx não for corrigido.
 #
+# Tem também o lembrete da passagem das TAR (--passagem, num passo à parte): passada a data
+# TAR_Seguinte_Em_Vigor, se a coluna valor_seguinte das Constantes ainda tiver valores, chumba a
+# partir de DIAS_ATE_ALARME_PASSAGEM dias depois (antes disso só avisa). Não pode ser um erro do
+# validar(): o Passo 6 deixava de exportar os CSVs, e o simulador funciona bem até à passagem.
+#
 # Não precisa de secrets nem de permissões de escrita: só lê o checkout.
 
 name: Validar BD Tarifários Eletricidade
@@ -79,3 +84,8 @@ jobs:
       # Os erros saem como anotações no topo da corrida e no resumo; sai !=0 se houver algum
       - name: Validar
         run: python scripts/validar_tarifarios_eletricidade.py
+
+      # Corre mesmo que a validação tenha chumbado (são coisas independentes)
+      - name: Lembrar a passagem das TAR
+        if: ${{ !cancelled() }}
+        run: python scripts/validar_tarifarios_eletricidade.py --passagem

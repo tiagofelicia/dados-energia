@@ -1,0 +1,70 @@
+# Valida a BD do simulador de gás natural (o xlsx mantido à mão) e o CSV dos tarifários dual.
+#
+# validar_tarifarios_gas_dual.py
+#   → não escreve nada. Lê o xlsx do gás e o Tarifarios_Dual.csv do repositório, reporta e chumba se houver erro.
+#
+# PORQUÊ
+# ------
+# Os simuladores leem os dois ficheiros sem rede de segurança: um preço escrito como texto, uma constante em falta
+# ou um indexado com o nome fora das fórmulas não dão erro em lado nenhum — o simulador calcula, só que mal (ver o
+# cabeçalho do script). A eletricidade tem o validar_bd_eletricidade.yml; este é o equivalente para o gás e o Dual.
+#
+# Este workflow é o alarme e NÃO bloqueia nada: o atualizar_tarifarios_gas.yml continua a exportar os CSVs do gás
+# (com o MIBGAS do dia) e o Dual lê o CSV tal como está. Corre:
+#   * a cada push do xlsx do gás, do CSV dual ou do script — o erro aparece no próprio commit (✗) minutos depois
+#     de o enviar, com a lista no resumo da corrida e email do GitHub;
+#   * uma vez por dia, para o email se repetir enquanto não for corrigido.
+#
+# Não precisa de secrets nem de permissões de escrita: só lê o checkout.
+
+name: Validar BD Tarifários Gás e Dual
+
+on:
+  push:
+    paths:
+      - 'data/simuladores/simulador-tarifarios-gas/tarifarios_gas_natural_Tiago_Felicia.xlsx'
+      - 'data/simuladores/simulador-tarifarios-dual/Tarifarios_Dual.csv'
+      - 'scripts/validar_tarifarios_gas_dual.py'
+      - '.github/workflows/validar_bd_gas_dual.yml'
+  schedule:
+    # 20:25 UTC — depois do bot do gás (18:55 UTC) e do validar_bd_eletricidade.yml (20:15 UTC)
+    - cron: '25 20 * * *'
+  workflow_dispatch:
+
+# Antecipar o default Node24 (silencia o aviso de deprecação Node 20)
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+# Não commita nada. O grupo serve só para não haver duas validações em paralelo.
+concurrency:
+  group: validar-bd-gas-dual
+  cancel-in-progress: false
+
+jobs:
+  validar:
+    name: Validar xlsx do gás e CSV dual
+    # Mesma label dos outros workflows (ver atualizar_tarifarios_gas.yml).
+    # Marcha-atrás: 'ubuntu-24.04'.
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v6
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      # O script só precisa do openpyxl (sem pandas nem o resto do requirements.txt)
+      - name: Instalar dependências
+        run: |
+          python -m pip install --upgrade pip
+          pip install openpyxl
+
+      # Os erros saem como anotações no topo da corrida e no resumo; sai !=0 se houver algum
+      - name: Validar
+        run: python scripts/validar_tarifarios_gas_dual.py
