@@ -32,7 +32,8 @@ xlsx e passou a ser um ficheiro por ano (ver omie_perdas_ciclos.py): as bases
 exportadas pelo autor (base/) e os ficheiros publicados (csv/). Aí o que se
 verifica é o calendário — todos os dias do ano, 96 quartos de hora por dia e
 92/100 nos dias em que o relógio muda — os ciclos horários, os perfis BTN (que
-somam 1000 num ano), as perdas, e no ficheiro publicado o OMIE e o ERC.
+somam 1000 num ano), as perdas, e no ficheiro publicado o OMIE e o ERC. A janela
+do arranque dos simuladores tem de ser a fatia exata dos ficheiros por ano.
 
 ONDE CORRE
 ----------
@@ -936,6 +937,32 @@ def ver_estado_anos(estado, rel, ano_atual=None):
         rel.aviso(aba, f"não há base de {ano_atual}: os simuladores estimam {ano_atual} a partir do ano anterior")
 
 
+def ver_janela(pasta_csv, rel):
+    """A janela do arranque publicada (csv/OMIE_PERDAS_CICLOS_janela.csv) e as somas das
+    perdas do manifest têm de bater com os ficheiros por ano publicados ao lado: é com
+    elas que os simuladores fazem as contas ao abrir."""
+    aba = opc.NOME_JANELA
+    manifest = opc.ler_manifest(pasta_csv)
+    if not manifest.get(aba):
+        rel.aviso(aba, "não está no manifest: os simuladores abrem com os ficheiros dos anos inteiros (mais devagar)")
+        return
+    try:
+        inicio, fim = (date.fromisoformat(manifest["janela"][k]) for k in ("inicio", "fim"))
+        ficheiros = {a: opc.caminho_ano(a, pasta_csv) for a in opc.anos_publicados(pasta_csv)}
+        texto, perdas_ano = opc.montar_janela(ficheiros, inicio, fim)
+        with open(os.path.join(pasta_csv, f"{aba}.csv"), encoding="utf-8-sig", newline="") as f:
+            publicada = f.read()
+    except (OSError, KeyError, TypeError, ValueError) as e:
+        rel.erro(aba, f"não se consegue verificar: {e}")
+        return
+    if publicada.splitlines() != texto.splitlines():
+        rel.erro(aba, f"não é igual às linhas de {inicio} a {fim} dos ficheiros por ano")
+    if manifest.get("perdas_ano") != perdas_ano:
+        rel.erro(aba, "as somas das perdas (perdas_ano, no manifest) não são as dos ficheiros por ano")
+    if fim < opc.hoje_pt() + timedelta(days=31) and fim < date(max(ficheiros), 12, 31):
+        rel.aviso(aba, f"acaba a {fim}: já não cobre o mês com que os simuladores abrem")
+
+
 # ============================================================
 # Entrada
 # ============================================================
@@ -1002,6 +1029,7 @@ def main():
     print(f"bases: {sorted(bases) or '—'} · anos publicados: {sorted(anos) or '—'} "
           f"(fechados: {sorted(estado['fechados']) or '—'})")
     rel = validar(ler_abas(args.xlsx), anos=anos, bases=bases, estado=estado)
+    ver_janela(args.csv, rel)
     print(rel.texto())
 
     if os.environ.get("GITHUB_ACTIONS") == "true":

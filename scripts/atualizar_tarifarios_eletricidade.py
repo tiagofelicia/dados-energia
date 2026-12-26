@@ -42,7 +42,8 @@ FICHEIRO_MIBEL_CSV = os.path.join(ROOT_DIR, "data", "omie", "MIBEL_ano_atual_ACU
 # xlsx — um ficheiro por ano (csv/OMIE_PERDAS_CICLOS_AAAA.csv), montado a partir da
 # base do ano (base/OMIE_PERDAS_CICLOS_base_AAAA.csv). Ver omie_perdas_ciclos.py.
 # Os ficheiros de data/simuladores/ não são CC BY 4.0 (todos os direitos reservados): fica escrito no próprio
-# manifest.json, que é o que quem reutiliza os dados lê (os simuladores só leem as chaves dos ficheiros e "anos")
+# manifest.json, que é o que quem reutiliza os dados lê (os simuladores só leem as chaves dos ficheiros, "anos",
+# "janela" e "perdas_ano")
 LICENCA_SIMULADORES = ("© Tiago Felícia — todos os direitos reservados; não é CC BY 4.0: "
                        "https://dados.tiagofelicia.pt/data/simuladores/LICENSE.md")
 PASTA_CSV = opc.PASTA_CSV
@@ -248,7 +249,7 @@ def validar_e_exportar_csvs(anos_novos, estado, fechar):
     """
     Valida as três abas do xlsx e os anos abertos acabados de montar e, só se não
     houver erros, exporta tudo: os CSVs das abas, um ficheiro por ano aberto, o
-    ficheiro único da transição (PUBLICAR_COMBINADO) e o manifest.
+    ficheiro único da transição (PUBLICAR_COMBINADO), a janela do arranque e o manifest.
 
     anos_novos: {ano: DataFrame} dos ficheiros a escrever (abertos, importados e
     fechados que mudaram); estado: o de opc.estado_dos_anos() no início da corrida;
@@ -328,6 +329,33 @@ def validar_e_exportar_csvs(anos_novos, estado, fechar):
             print(f"   ✅ {opc.NOME}_{ano}.csv ({estado_ano}, {nota}) [{h}]")
         manifest["anos"] = {str(ano): (opc.FECHADO if (ano in estado["fechados"] or ano in fechar) else opc.ABERTO)
                             for ano in tabelas}
+
+        # A janela do arranque é só velocidade: se falhar, publica-se o resto sem ela (os
+        # simuladores leem os anos, como dantes) e fica o aviso na corrida
+        final = os.path.join(PASTA_CSV, f"{opc.NOME_JANELA}.csv")
+        try:
+            inicio, fim = opc.limites_janela(tabelas)
+            texto, perdas_ano = opc.montar_janela(
+                {ano: opc.caminho_ano(ano) + (".tmp" if df is not None else "") for ano, (df, _) in tabelas.items()},
+                inicio, fim)
+            with open(final + ".tmp", "w", encoding="utf-8-sig", newline="") as f:
+                f.write(texto)
+            manifest[opc.NOME_JANELA] = md5(final + ".tmp")
+            manifest["janela"] = {"inicio": inicio.isoformat(), "fim": fim.isoformat()}
+            manifest["perdas_ano"] = perdas_ano
+            trocas.append((final + ".tmp", final))
+            print(f"   ✅ {opc.NOME_JANELA}.csv ({inicio} a {fim}) [{manifest[opc.NOME_JANELA]}]")
+        except Exception as e:
+            for chave in (opc.NOME_JANELA, "janela", "perdas_ano"):
+                manifest.pop(chave, None)
+            if os.path.exists(final + ".tmp"):
+                os.remove(final + ".tmp")
+            print(f"   ⚠️ {opc.NOME_JANELA}.csv não foi publicado: {e}")
+            resumo = os.environ.get("GITHUB_STEP_SUMMARY")
+            if resumo:
+                with open(resumo, "a", encoding="utf-8") as f:
+                    f.write(f"⚠️ A janela do arranque dos simuladores não foi publicada ({e}): "
+                            f"abrem mais devagar, com os ficheiros dos anos inteiros.\n")
 
         manifest["licenca"] = LICENCA_SIMULADORES
         final = os.path.join(PASTA_CSV, "manifest.json")

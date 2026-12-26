@@ -13,7 +13,11 @@ O QUE HÁ
   csv/OMIE_PERDAS_CICLOS.csv              transição: ano anterior + ano atual num
                                           só ficheiro, para as versões publicadas
                                           dos simuladores que ainda o leem
+  csv/OMIE_PERDAS_CICLOS_janela.csv       janela do arranque: as linhas dos ficheiros
+                                          por ano à volta de hoje, tal e qual
   csv/manifest.json → "anos"              {"2025": "fechado", "2026": "aberto"}
+                    → "janela"            {"inicio": "2026-11-20", "fim": "2027-02-03"}
+                    → "perdas_ano"        somas das perdas de cada ano, por ciclo e período
 
 Um ano ABERTO é reescrito pelo bot a cada corrida a partir da base: OMIE real e
 futuros, ERC real e previsão própria. Um ano FECHADO já não tem estimativas: o
@@ -21,6 +25,11 @@ OMIE fica congelado (não é revisto), mas o ERC acompanha as correções que a 
 faz meses depois e a base do ano, se for corrigida — o ficheiro só é reescrito
 quando um destes muda, por isso na prática deixa de mudar cerca de um ano depois
 (o coletor do ERC só revê os últimos 365 dias).
+
+A JANELA existe para os simuladores abrirem depressa: com as datas por omissão (um mês
+a partir de amanhã) só precisam dela e das somas das perdas do ano, e não dos ficheiros
+de dois anos inteiros. Os anos continuam a ser lidos quando as datas os pedem. É refeita
+a cada corrida e pode faltar: sem ela no manifest, os simuladores leem os anos.
 
 Um ano PASSADO que ainda não exista (ex.: 2024) entra pela base: o bot junta-lhe o
 OMIE do histórico (data/omie/historico/omie_historico_AAAA.csv) e o ERC real, e
@@ -56,6 +65,13 @@ COLUNAS_ANO = ["Data", "Hora", "Simp", "BD", "BS", "TD", "TS", "BTN_A", "BTN_B",
 COLUNAS_TEXTO = ["Data", "Hora", "Simp", "BD", "BS", "TD", "TS"]
 
 FECHADO, ABERTO = "fechado", "aberto"
+
+# Janela do arranque: dias antes e depois de hoje. Os simuladores precisam dos 31 dias
+# antes de hoje (as médias dos ciclos dos 30 dias até ao último OMIE real) e de um mês a
+# partir de amanhã; a folga é para continuar a servir se o bot parar uma semana.
+NOME_JANELA = NOME + "_janela"
+JANELA_ANTES, JANELA_DEPOIS = 35, 40
+PERIODOS_CICLO = {"BD": ("V", "F"), "BS": ("V", "F"), "TD": ("V", "C", "P"), "TS": ("V", "C", "P")}
 FUSO = "Europe/Lisbon"
 # 1.º dia com ERC da REN (atualizar_erc_ren.DATA_INICIAL): antes, um ano fechado
 # fica sem ERC e os simuladores usam a constante, como em qualquer dia sem ERC
@@ -172,3 +188,68 @@ def ficheiros_para_leitura(pasta=None):
         return [caminho_ano(a, pasta) for a in sorted(anos, reverse=True)]
     combinado = os.path.join(pasta, FICHEIRO_COMBINADO)
     return [combinado] if os.path.exists(combinado) else []
+
+
+def limites_janela(anos, hoje=None):
+    """(início, fim) da janela do arranque, sem sair dos anos publicados."""
+    hoje = hoje or hoje_pt()
+    return (max(hoje - timedelta(days=JANELA_ANTES), date(min(anos), 1, 1)),
+            min(hoje + timedelta(days=JANELA_DEPOIS), date(max(anos), 12, 31)))
+
+
+def montar_janela(ficheiros, inicio, fim):
+    """Janela do arranque e somas das perdas, a partir dos ficheiros por ano.
+
+    ficheiros: {ano: caminho do CSV}. Devolve (texto, perdas_ano):
+
+      texto       o cabeçalho e as linhas de [inicio, fim], copiadas tal e qual;
+      perdas_ano  {"2026": {"S": [soma, n], "BD_V": [soma, n], ...}, ...}: é com isto que
+                  os simuladores fazem as médias anuais das perdas sem lerem o ano. A soma
+                  é feita linha a linha, pela ordem do ficheiro e só com valores > 0, como
+                  eles a fazem, para dar o mesmo número até à última casa.
+
+    Lança ValueError se os ficheiros não forem o que se espera; quem chama publica sem
+    janela, em vez de publicar uma incompleta.
+    """
+    cabecalho, saida, perdas_ano, por_dia = None, [], {}, {}
+    for ano in sorted(ficheiros):
+        with open(ficheiros[ano], encoding="utf-8-sig", newline="") as f:
+            linhas = f.read().splitlines()
+        if not linhas or '"' in linhas[0]:
+            raise ValueError(f"{os.path.basename(ficheiros[ano])}: sem cabeçalho")
+        if cabecalho is None:
+            cabecalho = linhas[0]
+        elif linhas[0] != cabecalho:
+            raise ValueError(f"{os.path.basename(ficheiros[ano])}: colunas diferentes das dos outros anos")
+        col = {c: i for i, c in enumerate(cabecalho.split(","))}
+        somas = {"S": [0.0, 0]}
+        for ciclo, periodos in PERIODOS_CICLO.items():
+            for p in periodos:
+                somas[f"{ciclo}_{p}"] = [0.0, 0]
+        for linha in linhas[1:]:
+            if not linha:
+                continue
+            campos = linha.split(",")
+            if len(campos) != len(col):
+                raise ValueError(f"{os.path.basename(ficheiros[ano])}: linha com {len(campos)} campos: {linha[:60]}")
+            mes, dia, a = (int(x) for x in campos[col["Data"]].split("/"))
+            if a != ano:
+                raise ValueError(f"{os.path.basename(ficheiros[ano])}: linha de {a}")
+            valor = float(campos[col["Perdas"]] or 0)
+            if valor > 0:
+                chaves = ["S"] + [f"{c}_{campos[col[c]]}" for c in PERIODOS_CICLO]
+                for k in chaves:
+                    if k in somas:
+                        somas[k][0] += valor
+                        somas[k][1] += 1
+            d = date(a, mes, dia)
+            if inicio <= d <= fim:
+                saida.append(linha)
+                por_dia[d] = por_dia.get(d, 0) + 1
+        perdas_ano[str(ano)] = somas
+    d = inicio
+    while d <= fim:
+        if por_dia.get(d, 0) != quartos_do_dia(d):
+            raise ValueError(f"{d}: {por_dia.get(d, 0)} quartos de hora, em vez de {quartos_do_dia(d)}")
+        d += timedelta(days=1)
+    return "\n".join([cabecalho] + saida) + "\n", perdas_ano
