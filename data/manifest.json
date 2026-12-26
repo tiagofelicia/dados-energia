@@ -413,7 +413,7 @@
    "avisos": [
     "A última coluna, data_utc, é o início do intervalo em UTC (AAAA-MM-DD HH:MM). Nos dias de mudança de hora o 'intervalo' repete-se (outubro) ou salta (março); o data_utc não."
    ],
-   "bytes": 4432372,
+   "bytes": 4432489,
    "cadencia": "cada 2h",
    "caminho": "data/producao/producao_dados_atuais.csv",
    "colunas": [
@@ -1113,7 +1113,7 @@
    "url": "https://dados.tiagofelicia.pt/data/producao/records_producao.json"
   },
   {
-   "bytes": 8694,
+   "bytes": 9923,
    "cadencia": "a cada atualização",
    "caminho": "data/producao/hoje.json",
    "descricao": "Mix quarto-horário, resumo diário e estado no último intervalo, para dashboards (~15 KB).",
@@ -2494,7 +2494,7 @@
    "url": "https://dados.tiagofelicia.pt/data/regulado/"
   }
  ],
- "gerado_em": "2026-12-26T14:14:05+00:00",
+ "gerado_em": "2026-12-26T14:17:20+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -2526,7 +2526,7 @@
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 649671119,
+  "bytes": 649672465,
   "datasets": 83,
   "ficheiros": 2592
  }
