@@ -687,7 +687,7 @@
     "A fronteira Espanha–Marrocos não está na ENTSO-E.",
     "Uma tecnologia sem valor numa hora fica vazia, e não a zero."
    ],
-   "bytes": 12898574,
+   "bytes": 12899101,
    "cadencia": "diária",
    "caminho": "data/producao/entsoe-es-fr-horario/",
    "colunas": [
@@ -737,7 +737,7 @@
     "A previsão sai por dia de mercado (de meia-noite a meia-noite em Madrid): a hora das 23:00 UTC de um dia vem no documento do dia seguinte.",
     "Uma série sem valor numa hora fica vazia, e não a zero. Há dias sem a previsão do vento e do sol (por exemplo, julho de 2018)."
    ],
-   "bytes": 4404383,
+   "bytes": 4404384,
    "cadencia": "diária",
    "caminho": "data/producao/entsoe-pt-previsao/",
    "colunas": [
@@ -1777,7 +1777,7 @@
     "O saldo importador é o da REN, quarto de hora a quarto de hora. Quando Portugal exporta, o que sai leva a mistura portuguesa desse momento.",
     "Emissões de CICLO DE VIDA, como em intensidade_*.csv."
    ],
-   "bytes": 539608,
+   "bytes": 539623,
    "cadencia": "diária",
    "caminho": "data/emissoes/",
    "colunas": [
@@ -1814,7 +1814,7 @@
    "url": "https://dados.tiagofelicia.pt/data/emissoes/"
   },
   {
-   "bytes": 5045626,
+   "bytes": 5045660,
    "cadencia": "diária",
    "caminho": "data/emissoes/origem_importacoes_horaria/",
    "colunas": [
@@ -2369,7 +2369,7 @@
     "No OMIE, um quarto de hora conta se o seu dia de mercado já foi leiloado: em hora de Portugal, o último dia publicado acaba às 23:00.",
     "Os blocos que falharam vêm a null e são listados em 'erros'."
    ],
-   "bytes": 25871,
+   "bytes": 25870,
    "cadencia": "a cada atualização",
    "caminho": "data/resumo/resumo_dia.json",
    "descricao": "Para a página Resumo do dia do site, tudo já calculado num só ficheiro (~20 KB): o OMIE PT de hoje, de amanhã e dos últimos 14 dias em hora de Portugal e em hora de mercado (CET), com o OMIE ES do dia de mercado, o contexto desde 2010 e os novos máximos e mínimos quarto-horários; o preço final nos tarifários indexados (mediana e intervalo); Portugal entre as zonas de preço europeias; o índice MIBGAS PT e ES; os futuros OMIP PT e MIBGAS ES do mês, do trimestre e do ano seguintes, com a variação face à sessão anterior e a uma semana; o ERC (último dia, 7 dias, mês e a previsão própria); a produção por fonte do último dia completo da REN (com o perfil quarto-horário, os picos, os recordes desde 2010 e as comparações), as emissões de CO2 e a de hoje até agora, o consumo e o abastecimento; a água nas albufeiras (SNIRH e InfoÁgua); as reservas de gás PT, ES e UE; e os leilões de CO2.",
@@ -2387,7 +2387,7 @@
     "Os dias de 23/10 a 29/11/2026, antes da página, foram reconstruídos com o estado deste repositório no fim de cada dia (o último commit antes da meia-noite de Lisboa). Antes de 23/10/2026 os ficheiros ainda não tinham data_utc e não dá para os reconstruir.",
     "Nesses dias faltam as albufeiras até 30/10 e as reservas de gás até 22/11 (o bloco vem a null e o motivo em 'erros')."
    ],
-   "bytes": 1682450,
+   "bytes": 1682449,
    "cadencia": "1 ficheiro por dia",
    "caminho": "data/resumo/",
    "descricao": "O resumo de cada dia, como ficou na última atualização desse dia, num ficheiro por dia (resumo_AAAA-MM-DD.json), numa pasta por ano, desde 23/10/2026. O mesmo formato do resumo_dia.json.",
@@ -2494,7 +2494,7 @@
    "url": "https://dados.tiagofelicia.pt/data/regulado/"
   }
  ],
- "gerado_em": "2026-12-27T12:47:31+00:00",
+ "gerado_em": "2026-12-27T13:08:51+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -2526,7 +2526,7 @@
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 650295126,
+  "bytes": 650295701,
   "datasets": 83,
   "ficheiros": 2593
  }
