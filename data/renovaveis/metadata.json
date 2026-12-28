@@ -54,10 +54,10 @@
    "codigo_eurostat": "nrg_cb_e",
    "titulo_eurostat": "Electricity supply, transformation and consumption - annual data",
    "url_eurostat": "https://ec.europa.eu/eurostat/databrowser/view/nrg_cb_e/default/table?lang=en",
-   "atualizado_eurostat": "2026-10-22T23:00:00+0200",
+   "atualizado_eurostat": "2026-12-17T23:00:00+0100",
    "primeiro_ano": "1995",
    "ultimo_ano": "2025",
-   "linhas": 1234,
+   "linhas": 1233,
    "paises": 43
   }
  }
