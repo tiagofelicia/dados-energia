@@ -1,6 +1,6 @@
 {
  "agora": {
-  "consumo_mw": 5667.6,
+  "consumo_mw": 5704.7,
   "fontes_mw": {
    "baterias_consumo": 0.0,
    "baterias_injecao": 1.0,
@@ -9,23 +9,23 @@
    "carvao": 0.0,
    "eolica": 2875.1,
    "exportacao": 0.0,
-   "gas_ciclo_combinado": 508.4,
+   "gas_ciclo_combinado": 506.6,
    "gas_cogeracao": 65.9,
-   "hidrica": 832.4,
+   "hidrica": 871.8,
    "importacao": 2388.4,
    "ondas": 0.0,
    "outra_termica": 14.2,
    "solar": 0.0
   },
   "hora": "23:45",
-  "perc_renovavel": 87.25
+  "perc_renovavel": 87.39
  },
  "completo": true,
  "data": "2026-12-27",
  "dias_atraso": 1,
  "e_hoje": false,
  "fonte": "REN Data Hub",
- "gerado_em": "2026-12-28T00:14:23+00:00",
+ "gerado_em": "2026-12-28T00:17:48+00:00",
  "horas": [
   "00:00",
   "00:15",
@@ -128,13 +128,13 @@
  "intervalos": 96,
  "intervalos_no_ficheiro": 96,
  "resumo": {
-  "consumo_gwh": 142.71,
-  "perc_renovavel": 89.83,
+  "consumo_gwh": 142.75,
+  "perc_renovavel": 89.84,
   "pico_consumo_hora": "20:00",
   "pico_consumo_mw": 7718.4,
-  "producao_nac_gwh": 133.65,
-  "renovavel_gwh": 120.06,
-  "saldo_importador_gwh": 38.05
+  "producao_nac_gwh": 133.72,
+  "renovavel_gwh": 120.13,
+  "saldo_importador_gwh": 38.04
  },
  "series_mw": {
   "baterias_consumo": [
@@ -526,7 +526,7 @@
    582.2,
    1144.3,
    1157.6,
-   1247.3,
+   1325.4,
    1336.9
   ],
   "carvao": [
@@ -722,8 +722,8 @@
    6691.3,
    6368.3,
    6208.4,
-   5931.4,
-   5667.6
+   6061.1,
+   5704.7
   ],
   "eolica": [
    2061.4,
@@ -820,7 +820,7 @@
    3275.0,
    3185.8,
    3107.3,
-   2877.3,
+   3083.1,
    2875.1
   ],
   "exportacao": [
@@ -1016,8 +1016,8 @@
    465.6,
    507.2,
    518.0,
-   525.4,
-   508.4
+   524.8,
+   506.6
   ],
   "gas_cogeracao": [
    68.4,
@@ -1114,7 +1114,7 @@
    66.8,
    66.3,
    66.6,
-   66.0,
+   66.5,
    65.9
   ],
   "hidrica": [
@@ -1212,8 +1212,8 @@
    1090.2,
    812.4,
    834.8,
-   843.3,
-   832.4
+   870.2,
+   871.8
   ],
   "importacao": [
    1988.8,
@@ -1310,7 +1310,7 @@
    2045.2,
    2614.0,
    2512.4,
-   2533.2,
+   2508.4,
    2388.4
   ],
   "ondas": [
