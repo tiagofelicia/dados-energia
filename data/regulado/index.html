@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>data/regulado/ — Dados Abertos de Energia | Tiago Felícia</title>
-<meta name="description" content="Ficheiros de Tarifas de eletricidade desde 2009: TAR, tarifa regulada e tarifa social. Licença CC BY 4.0.">
+<meta name="description" content="Ficheiros de Fatores de perdas BT e MT; Tarifas de eletricidade desde 2009: TAR, tarifa regulada e tarifa social. Licença CC BY 4.0.">
 <meta name="robots" content="noindex, follow">
 <link rel="icon" type="image/svg+xml" href="https://www.tiagofelicia.pt/images/favicon.svg">
 <style>
@@ -38,6 +38,13 @@ ul.ficheiros.em-linha { display: flex; flex-wrap: wrap; gap: 2px 16px; }
 <p><a href="/">← Catálogo dos dados</a></p>
 <h1><code>data/regulado/</code></h1>
 <p class="nota">Os ficheiros desta pasta, sob licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt">CC BY 4.0</a> (atribuição: Tiago Felícia — www.tiagofelicia.pt). A última data de cada dataset está no <a href="/data/manifest.json">manifest.json</a> e no <a href="/status.html">estado dos dados</a>.</p>
+<section id="regulado-perdas">
+<h2>Fatores de perdas BT e MT</h2>
+<p>Fatores (1+perdas) calculados a partir dos perfis de perdas da E-Redes, um ficheiro por ano desde 2026.</p>
+<ul><li>Formato fora da convenção do repositório: separador &#x27;;&#x27;, vírgula decimal, data &#x27;1/jan/2026&#x27;, e 3 linhas decorativas antes do cabeçalho.</li></ul>
+<p class="nota">2 ficheiros · <code>data/regulado/Perdas_calculadas_*_TF.csv</code> · anual</p>
+<ul class="ficheiros"><li><a href="Perdas_calculadas_2026_TF.csv">Perdas_calculadas_2026_TF.csv</a></li><li><a href="Perdas_calculadas_2027_TF.csv">Perdas_calculadas_2027_TF.csv</a></li></ul>
+</section>
 <section id="regulado-tarifas-historico">
 <h2>Tarifas de eletricidade desde 2009: TAR, tarifa regulada e tarifa social</h2>
 <p>As tarifas de acesso às redes em BTN e em BTE, MT, AT e MAT, a tarifa regulada de venda em BTN (desde 2009) e a tarifa social (desde 2011), um período por cada alteração: tabela, secção, opção, escalão de potência ou período horário, unidade e valor. Só o Continente. Fonte: ERSE.</p>
