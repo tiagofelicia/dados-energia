@@ -558,7 +558,7 @@ Onde o AR5 não publica valor (linhite, petróleo, resíduos, turfa), `gco2eq_kw
 | Ficheiro | Conteúdo | Atualização |
 |---|---|---|
 | `perfis_erse_9.json` | Perfis de consumo BTN publicados pela ERSE | Anual |
-| `Perdas_calculadas_2026_TF.csv` | Fatores de perdas (1+perdas) calculados para BT e MT, a partir dos perfis de perdas da E-Redes | Anual |
+| `Perdas_calculadas_AAAA_TF.csv` | Fatores de perdas (1+perdas) calculados para BT e MT, a partir dos perfis de perdas da E-Redes, um ficheiro por ano desde 2026 | Anual |
 | `tos_municipios.json` | Taxa de Ocupação do Subsolo (TOS) por município + ORD/CUR de gás natural respetivo | Quando há alterações |
 | `tar_btn_historico.csv` | **Tarifas de acesso às redes (TAR) em BTN, desde 2009**, um período por cada alteração: `de` e `ate` (o período em vigor), `tabela` (o título da tabela da ERSE), `secao` (Potência, Energia ativa, Energia reativa), `opcao` (tarifa simples, bi-horária, tri-horária…), `escalao_kva_ou_periodo` (o escalão de potência, em kVA, ou o período horário), `unidade` e `valor` | Quando a ERSE publica |
 | `tar_bte_mt_at_mat_historico.csv` | **TAR em BTE, MT, AT e MAT, desde 2009**: as mesmas colunas (potência em EUR/(kW.dia)) | Quando a ERSE publica |
@@ -567,7 +567,7 @@ Onde o AR5 não publica valor (linhite, petróleo, resíduos, turfa), `gco2eq_kw
 
 Os quatro `*_historico.csv` vêm dos «Quadros de Tarifas e Preços» que a ERSE publica em cada alteração: de 2009 a 2024, dos ficheiros Excel; 2025 e 2026, dos quadros publicados (os mesmos valores das páginas do site). Só o Continente. A potência vem por dia (EUR/dia ou EUR/(kW.dia)); até 2021 a ERSE publicava também o valor mensal, que fica de fora. Os títulos e os rótulos seguem os da ERSE de cada ano, com a grafia atual («ativa»); a estrutura muda ao longo dos anos (por exemplo, até 2014 a BTN até 2,3 kVA tinha uma tabela à parte, e até 2015 a tarifa social ia só até 4,6 kVA). Períodos seguidos com os mesmos valores juntam-se num só.
 
-⚠️ `Perdas_calculadas_2026_TF.csv` está fora da convenção do resto do repositório: separador `;`, vírgula decimal, data no formato `1/jan/2026` e três linhas decorativas antes do cabeçalho real.
+⚠️ `Perdas_calculadas_AAAA_TF.csv` está fora da convenção do resto do repositório: separador `;`, vírgula decimal, data no formato `1/jan/2026` e três linhas decorativas antes do cabeçalho real.
 
 ## Fontes originais
 
