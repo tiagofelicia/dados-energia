@@ -1179,9 +1179,10 @@ REGISTO = [
          descricao="Perfis de consumo BTN publicados pela ERSE.",
          cadencia="anual", tolerancia_dias=400, deteccao="estatico"),
     dict(id="regulado-perdas", grupo="regulado",
-         caminho="data/regulado/Perdas_calculadas_2026_TF.csv",
+         caminho="data/regulado/Perdas_calculadas_*_TF.csv",
          titulo="Fatores de perdas BT e MT",
-         descricao="Fatores (1+perdas) calculados a partir dos perfis de perdas da E-Redes.",
+         descricao="Fatores (1+perdas) calculados a partir dos perfis de perdas da E-Redes, "
+                   "um ficheiro por ano desde 2026.",
          cadencia="anual", tolerancia_dias=400, deteccao="estatico",
          avisos=["Formato fora da convenção do repositório: separador ';', vírgula "
                  "decimal, data '1/jan/2026', e 3 linhas decorativas antes do cabeçalho."]),
