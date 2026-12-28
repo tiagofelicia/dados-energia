@@ -1286,7 +1286,10 @@ def main():
     print(f"bases: {sorted(bases) or '—'} · anos publicados: {sorted(anos) or '—'} "
           f"(fechados: {sorted(estado['fechados']) or '—'})")
     rel = validar(ler_abas(args.xlsx), anos=anos, bases=bases, estado=estado)
-    ver_janela(args.csv, rel)
+    # A janela do arranque só se confere no GitHub, onde o bot a refaz todos os dias. Noutro computador, a pasta csv é uma
+    # cópia com a data em que foi descarregada: o aviso falava dessa cópia, não do que está publicado
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        ver_janela(args.csv, rel)
     print(rel.texto())
 
     if os.environ.get("GITHUB_ACTIONS") == "true":
