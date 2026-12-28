@@ -1137,11 +1137,11 @@
    "avisos": [
     "A resolução varia por país e cada ficheiro declara a sua em interval_minutes: 15 minutos em 20 países, 60 em 13 (entre eles Portugal, que na ENTSO-E é horário apesar de a REN publicar a 15 minutos) e 30 em Chipre e Irlanda."
    ],
-   "bytes": 188872250,
+   "bytes": 188888466,
    "cadencia": "cada 3h (PT/ES) · 2x/dia (todos)",
    "caminho": "data/producao/producao-entsoe/",
    "descricao": "Geração por tecnologia, consumo, previsões day-ahead e intradiárias, preços e fluxos transfronteiriços, para 35 países. Um ficheiro por país e semana ISO.",
-   "ficheiros": 1772,
+   "ficheiros": 1773,
    "formato": "json",
    "grupo": "producao",
    "id": "producao-entsoe",
@@ -1222,7 +1222,7 @@
     "Só entram dias com a produção real completa; eólica = onshore + offshore.",
     "Para somar dias: preço capturado do período = Σ(preço × GWh) / Σ GWh."
    ],
-   "bytes": 697620,
+   "bytes": 697682,
    "cadencia": "cada 3h · 2x/dia",
    "caminho": "data/mapas/captura/",
    "descricao": "Por zona e dia: o preço day-ahead pesado pela produção solar e pela eólica do país (preço capturado) e essa produção em GWh. Um ficheiro por mês, desde 2026-01.",
@@ -1233,7 +1233,7 @@
    "padrao": "data/mapas/captura/*.json",
    "titulo": "Preço capturado solar e eólico",
    "tolerancia_dias": 3,
-   "ultima_data": "2026-12-26",
+   "ultima_data": "2026-12-27",
    "url": "https://dados.tiagofelicia.pt/data/mapas/captura/"
   },
   {
@@ -2494,7 +2494,7 @@
    "url": "https://dados.tiagofelicia.pt/data/regulado/"
   }
  ],
- "gerado_em": "2026-12-28T00:14:26+00:00",
+ "gerado_em": "2026-12-28T00:16:31+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -2526,8 +2526,8 @@
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 650707344,
+  "bytes": 650723622,
   "datasets": 83,
-  "ficheiros": 2594
+  "ficheiros": 2595
  }
 }
