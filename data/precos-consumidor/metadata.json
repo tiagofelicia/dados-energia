@@ -22,7 +22,7 @@
  "ficheiros": {
   "eletricidade_precos_familias.csv": {
    "codigo_eurostat": "nrg_pc_204",
-   "titulo_eurostat": "Electricity prices for household consumers - bi-annual data",
+   "titulo_eurostat": "Electricity prices for household consumers - half-yearly data",
    "url_eurostat": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table?lang=en",
    "atualizado_eurostat": "2026-10-19T23:00:00+0200",
    "primeiro_periodo": "2007-S1",
@@ -32,7 +32,7 @@
   },
   "eletricidade_precos_empresas.csv": {
    "codigo_eurostat": "nrg_pc_205",
-   "titulo_eurostat": "Electricity prices for non-household consumers - bi-annual data",
+   "titulo_eurostat": "Electricity prices for non-household consumers - half-yearly data",
    "url_eurostat": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table?lang=en",
    "atualizado_eurostat": "2026-10-19T11:00:00+0200",
    "primeiro_periodo": "2007-S1",
@@ -42,7 +42,7 @@
   },
   "gas_precos_familias.csv": {
    "codigo_eurostat": "nrg_pc_202",
-   "titulo_eurostat": "Gas prices for household consumers - bi-annual data",
+   "titulo_eurostat": "Gas prices for household consumers - half-yearly data",
    "url_eurostat": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_202/default/table?lang=en",
    "atualizado_eurostat": "2026-10-19T11:00:00+0200",
    "primeiro_periodo": "2007-S1",
@@ -52,7 +52,7 @@
   },
   "gas_precos_empresas.csv": {
    "codigo_eurostat": "nrg_pc_203",
-   "titulo_eurostat": "Gas prices for non-household consumers - bi-annual data",
+   "titulo_eurostat": "Gas prices for non-household consumers - half-yearly data",
    "url_eurostat": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_203/default/table?lang=en",
    "atualizado_eurostat": "2026-10-19T11:00:00+0200",
    "primeiro_periodo": "2007-S1",
