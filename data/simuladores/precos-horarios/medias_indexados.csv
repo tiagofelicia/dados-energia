@@ -4343,3 +4343,15 @@ data,intervalos,tarifario,S,BD,BS,TD,TS,TDA,TSA,origem
 2026-12-28,96,regulada,0.17110,0.16692,0.17819,0.16297,0.17387,,,publicado
 2026-12-28,96,regulada-medias-utilizacoes,,,,,,0.16422,0.17838,publicado
 2026-12-28,96,repsol-leve-sem-mais,0.17193,0.16652,0.17499,0.17585,0.18752,0.18027,0.19299,publicado
+2026-12-29,96,alfa-power-index,0.25938,0.25397,0.26244,0.26330,0.27497,0.26772,0.28045,publicado
+2026-12-29,96,coopernico-unico,0.24838,0.24297,0.25144,0.25230,0.26397,0.25672,0.26945,publicado
+2026-12-29,96,edp-indexada-horaria,0.25622,0.25081,0.25928,0.26014,0.27181,0.26455,0.27728,publicado
+2026-12-29,96,ezu-tarifa-indexada,0.26292,0.25751,0.26597,0.26683,0.27851,0.27125,0.28398,publicado
+2026-12-29,96,g9-smart-dynamic,0.25226,0.24685,0.25532,0.25618,0.26785,0.26060,0.27332,publicado
+2026-12-29,96,galp-plano-dinamico,0.24708,0.24167,0.25014,0.25100,0.26267,0.25542,0.26815,publicado
+2026-12-29,96,iberdrola-simples-indexado-dinamico,0.25862,,,,,,,publicado
+2026-12-29,96,meo-tarifa-dinamica,0.25232,0.24691,0.25537,0.25623,0.26791,0.26065,0.27338,publicado
+2026-12-29,96,plenitude-tendencia,0.24649,,,,,,,publicado
+2026-12-29,96,regulada,0.17110,0.16692,0.17819,0.16297,0.17387,,,publicado
+2026-12-29,96,regulada-medias-utilizacoes,,,,,,0.16422,0.17838,publicado
+2026-12-29,96,repsol-leve-sem-mais,0.25268,0.24728,0.25574,0.25660,0.26828,0.26102,0.27375,publicado
