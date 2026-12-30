@@ -323,7 +323,7 @@
     "dia_mercado e periodo são os da OMIE (hora de Espanha): o período 1 começa às 23:00 da véspera em Portugal. data_utc é o início do período.",
     "Os grupos de cada período são recalculados a partir de unidades.csv sempre que uma classificação muda. Faltam os dias em que o ficheiro da OMIE veio incompleto: metadata.json → dias_em_falta."
    ],
-   "bytes": 18228907,
+   "bytes": 18240371,
    "cadencia": "1x/dia (90 dias depois do dia de mercado)",
    "caminho": "data/omie/tecnologia-marginal/",
    "colunas": [
@@ -339,7 +339,7 @@
     "data_utc"
    ],
    "descricao": "Em cada período do mercado diário, desde 2018, as unidades com ofertas casadas (de venda e de compra) exatamente ao preço de Portugal e ao de Espanha, e os grupos de tecnologia a que pertencem, separados por lado: hídrica, bombagem, gás natural, carvão, nuclear, solar, eólica, cogeração, baterias, comercializadores e consumidores, interligações… Um ficheiro por mês. Fonte: OMIE (curvas do mercado diário com as unidades, nomes das unidades nas ofertas e lista de unidades).",
-   "ficheiros": 105,
+   "ficheiros": 106,
    "formato": "csv",
    "grupo": "omie",
    "id": "omie-tecnologia-marginal",
@@ -358,14 +358,14 @@
    ],
    "titulo": "Tecnologias ao preço do mercado diário (MIBEL)",
    "tolerancia_dias": 100,
-   "ultima_data": "2026-09-30",
+   "ultima_data": "2026-10-01",
    "url": "https://dados.tiagofelicia.pt/data/omie/tecnologia-marginal/"
   },
   {
    "avisos": [
     "origem: lista (lista de unidades da OMIE), nome (o nome nas ofertas: C.T. = carvão, C.C. = ciclo combinado…), codigo (padrão do código: …VDnn e …REnn = vendas de representantes do regime especial, …RMnn e …Cnn = compras de comercializadores), lado (só compra = comercializadores e consumidores), interligacao (ligações entre zonas) ou sem. grupo é o da unidade; nos ficheiros mensais, o de cada oferta depende também do lado (uma bateria a carregar é ARMC, uma interligação a exportar é INTC)."
    ],
-   "bytes": 403180,
+   "bytes": 403533,
    "cadencia": "1x/dia",
    "caminho": "data/omie/tecnologia-marginal/unidades.csv",
    "colunas": [
@@ -385,17 +385,17 @@
    "formato": "csv",
    "grupo": "omie",
    "id": "omie-tecnologia-marginal-unidades",
-   "linhas": 4148,
+   "linhas": 4151,
    "titulo": "Tecnologias ao preço — classificação das unidades",
    "tolerancia_dias": 100,
-   "ultima_data": "2026-09-30",
+   "ultima_data": "2026-10-01",
    "url": "https://dados.tiagofelicia.pt/data/omie/tecnologia-marginal/unidades.csv"
   },
   {
    "avisos": [
     "Em hora de Portugal (resumo.json) o último dia é a véspera do último dia de mercado (metadata.json → ultima_data_pt): a última hora do dia português, 23h–24h, pertence ao dia de mercado seguinte."
    ],
-   "bytes": 733855,
+   "bytes": 735843,
    "cadencia": "1x/dia",
    "caminho": "data/omie/tecnologia-marginal/",
    "descricao": "Para Portugal e Espanha, por ano, por mês e nos últimos 12 meses: horas com cada grupo ao preço (presença), horas com alguma oferta de venda e de compra ao preço, horas repartidas por igual pelos grupos de cada período, o preço médio quando cada grupo está ao preço, o mesmo nos 25 % de horas mais baratas e mais caras e, por ano, por hora do dia. É o que a página /quem-marca-o-preco lê. resumo.json conta Portugal pelo dia e pela hora de Portugal; resumo_cet.json, pelo dia de mercado (hora CET). Espanha conta sempre pelo dia e pela hora de Espanha.",
@@ -406,7 +406,7 @@
    "padrao": "data/omie/tecnologia-marginal/resumo*.json",
    "titulo": "Tecnologias ao preço — totais por ano e por mês (hora de Portugal e hora CET)",
    "tolerancia_dias": 100,
-   "ultima_data": "2026-09-30",
+   "ultima_data": "2026-10-01",
    "url": "https://dados.tiagofelicia.pt/data/omie/tecnologia-marginal/"
   },
   {
@@ -2494,7 +2494,7 @@
    "url": "https://dados.tiagofelicia.pt/data/regulado/"
   }
  ],
- "gerado_em": "2026-12-30T22:17:33+00:00",
+ "gerado_em": "2026-12-30T22:21:56+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -2526,8 +2526,8 @@
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 655840009,
+  "bytes": 655853814,
   "datasets": 83,
-  "ficheiros": 2633
+  "ficheiros": 2634
  }
 }
