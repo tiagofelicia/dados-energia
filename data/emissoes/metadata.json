@@ -4,9 +4,9 @@
   "ambito": "ciclo de vida (não comparável com inventários de emissões diretas)",
   "fatores": "IPCC AR5 WG3 Annex III, Tabela A.III.2 (medianas)",
   "primeira_data": "2010-01-01",
-  "ultima_data": "2026-12-29",
-  "dias": 6207,
-  "intensidade_media_periodo": 256.3,
+  "ultima_data": "2026-12-30",
+  "dias": 6208,
+  "intensidade_media_periodo": 256.2,
   "sensibilidade_outra_termica_pct": 1.13,
-  "gerado_em": "2026-12-30T17:47:06+00:00"
+  "gerado_em": "2026-12-31T01:48:50+00:00"
 }
