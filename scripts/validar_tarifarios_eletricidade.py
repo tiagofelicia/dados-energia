@@ -22,6 +22,9 @@ segue dá erro em lado nenhum — o simulador calcula, só que mal:
   * o ciclo diário e o semanal com preços diferentes, quando o comercializador
     cobra o mesmo nos dois. Caso real, 10/10/2026: a Ibelectra Solução Segura
     (-8%) tinha a potência do semanal errada em 27,6, 34,5 e 41,4 kVA.
+  * um preço novo com regra_tar_seguinte = preco_publicado, mas sem oferta_desde,
+    conta como antigo: o simulador aplica-lhe outra vez a diferença das TAR.
+    Caso real, 01/01/2027: 63 linhas da Plenitude com uns 8 €/mês a menos.
 
 Uma linha pode servir várias opções horárias com os mesmos preços, separadas
 por vírgula ("Bi-horário - Ciclo Diário, Bi-horário - Ciclo Semanal"): os
@@ -250,6 +253,7 @@ DATAS_CONSTANTES = {"Data_Valores_OMIE": True, "Data_Valores_OMIP": True, "Data_
 #   tarifários, coluna regra_tar_seguinte (vazia = mantem_final nos fixos, repercute_tar nos indexados).
 #   Uma linha com oferta_desde na data da alteração ou depois traz o preço feito e o simulador não lhe mexe: sem regra
 #   (ou com preco_publicado) mostra "Preço confirmado"; com repercute_tar ou mantem_final, a estimativa dessa regra.
+#   Sem essa data, preco_publicado não chega: o preço conta como o antigo e o simulador repercute-lhe a TAR.
 DATAS_TAR_SEGUINTE = ["TAR_Seguinte_Em_Vigor", "TAR_Seguinte_Mostrar_Desde"]
 K_FORCAR = "TAR_Seguinte_Forcar"
 COL_SEGUINTE = "valor_seguinte"
@@ -913,7 +917,9 @@ def ver_regra_tar(aba, regs, constantes, rel):
     """A coluna regra_tar_seguinte. Uma regra mal escrita não dá erro em lado nenhum: o regras_tar.js usa a regra por
     omissão e, numa linha que já começa na data da alteração, mostra "Preço confirmado". Nessas linhas o preço já vem
     feito e a regra só escolhe a etiqueta, por isso confere-se com o da linha que acaba na véspera: com repercute_tar
-    tem de mudar, e nunca mais do que a TAR (menos, se ela entrar antes de um desconto em %); com mantem_final, nada."""
+    tem de mudar, e nunca mais do que a TAR (menos, se ela entrar antes de um desconto em %); com mantem_final, nada.
+    Com preco_publicado falta ver o contrário: a linha que não começa nessa data, não acaba antes dela nem tem a versão
+    nova noutra linha. Só avisa: como erro, travava a exportação dos CSVs (com o OMIE do dia) por causa de uma data."""
     em_vigor, tar = ler_tar_seguinte(constantes)
     tse = abs(tar["Financiamento_TSE"][1] - (tar["Financiamento_TSE"][0] or 0)) if "Financiamento_TSE" in tar else 0
     problemas = defaultdict(list)
@@ -922,15 +928,23 @@ def ver_regra_tar(aba, regs, constantes, rel):
         ate = janela_oferta(r)[1]
         for k in chaves(r) if ate else ():
             acabam[k].append((ate, ln, r))
+    publicadas = {k for _, r in regs if em_vigor and (janela_oferta(r)[0] or date.min) >= em_vigor for k in chaves(r)}
 
     for ln, r in regs:
         regra = "" if vazio(r.get("regra_tar_seguinte")) else str(r["regra_tar_seguinte"]).strip().lower()
-        desde = janela_oferta(r)[0]
+        desde, acaba = janela_oferta(r)
         preco_feito = bool(em_vigor and desde and desde >= em_vigor)
         if regra and regra not in REGRAS_TAR:
             efeito = "mostraria \"Preço confirmado\"" if preco_feito else "usaria a regra por omissão"
             problemas[("erro", f"regra_tar_seguinte desconhecida: \"{r['regra_tar_seguinte']}\" (aceita "
                                f"{', '.join(sorted(REGRAS_TAR))}; o simulador {efeito})")].append(ln)
+        if regra == "preco_publicado" and em_vigor and tar and not preco_feito \
+                and not (acaba and acaba < max(em_vigor, HOJE)) and not publicadas.issuperset(chaves(r)):
+            falta = ("sem oferta_desde" if vazio(r.get("oferta_desde")) else
+                     f"com oferta_desde a {desde:%d/%m/%Y}" if desde else "com uma oferta_desde que não é data")
+            problemas[("aviso", f"{str(r.get('comercializador') or '').strip()}: preco_publicado {falta} — para o simulador "
+                                f"ainda é o preço antigo: aplica-lhe a diferença das TAR e mostra \"Estimativa\". A linha do "
+                                f"preço novo tem de ter oferta_desde = {em_vigor:%d/%m/%Y}")].append(ln)
         if not preco_feito or regra not in ("repercute_tar", "mantem_final"):
             continue
         antes = [a for k in chaves(r) for a in acabam.get(k, ()) if a[0] < desde]

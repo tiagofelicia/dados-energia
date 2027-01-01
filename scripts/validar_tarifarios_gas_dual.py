@@ -32,6 +32,10 @@ Dual (Tarifarios_Dual.csv, lido tal e qual pelo simulador Dual):
     faltam valem 0;
   * o preço do gás diferente entre linhas da mesma oferta faz o custo do gás
     depender da potência da eletricidade.
+  * um preço novo com regra_tar_seguinte = preco_publicado, mas sem oferta_desde,
+    conta como antigo: o Dual aplica-lhe outra vez a diferença das TAR. Caso real,
+    01/01/2027: 33 linhas da Plenitude com uns 8 €/mês a menos. A data das TAR
+    novas é a do Constantes.csv da eletricidade, o que o Dual lê.
 
 Também confere as colunas e linhas opcionais dos preços a partir de uma data
 (regras_tar.js): TAR_Seguinte_* e valor_seguinte nas Constantes do gás, e
@@ -46,6 +50,9 @@ sítio errado, não para julgar preços. Se um valor verdadeiro sair deles,
 alarga-se o limite aqui. As listas de fórmulas e de constantes saíram do código
 dos simuladores (motor_gas.js, gás v36, Dual v33): quando o código mudar,
 mudam aqui.
+
+O preco_publicado sem a data é ERRO aqui e só AVISO na eletricidade: aqui um erro
+não bloqueia nada, e sem ele não havia email; lá travava a exportação dos CSVs.
 
 ONDE CORRE
 ----------
@@ -80,6 +87,8 @@ ROOT_DIR = os.path.dirname(SCRIPT_DIR)
 FICHEIRO_GAS = os.path.join(ROOT_DIR, "data", "simuladores", "simulador-tarifarios-gas",
                             "tarifarios_gas_natural_Tiago_Felicia.xlsx")
 FICHEIRO_DUAL = os.path.join(ROOT_DIR, "data", "simuladores", "simulador-tarifarios-dual", "Tarifarios_Dual.csv")
+FICHEIRO_CONSTANTES_ELEC = os.path.join(ROOT_DIR, "data", "simuladores", "simulador-tarifarios-eletricidade", "csv",
+                                        "Constantes.csv")
 
 try:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -528,6 +537,40 @@ def ver_campos_comuns(r, ln, problemas, ler_numero, numericas, limites, booleana
                            f"data da alteração, mostra \"Preço confirmado\")")].append(ln)
 
 
+def data_das_tar_novas(constantes):
+    """A data TAR_Seguinte_Em_Vigor nos registos de uma tabela Constantes, ou None. Sem nenhum número em valor_seguinte
+    também é None: aí o regras_tar.js não mexe nos preços."""
+    em_vigor, ha_valores = None, False
+    for r in constantes:
+        nome = texto(r.get("constante"))
+        if nome == "TAR_Seguinte_Em_Vigor":
+            em_vigor = None if vazio(r.get("valor_unitário")) else data_constante(r.get("valor_unitário"))
+        elif nome and numero(r.get("valor_seguinte")) is not None:
+            ha_valores = True
+    return em_vigor if ha_valores else None
+
+
+def ver_preco_publicado(regs, em_vigor, chaves_da_linha, rel, aba):
+    """preco_publicado numa linha que não começa na data das TAR novas (falta a oferta_desde): para o regras_tar.js ainda é
+    o preço antigo. Não conta a linha que acaba antes dessa data nem a que já tem a versão nova noutra linha. O mesmo do
+    validar_tarifarios_eletricidade.py (ver_regra_tar)."""
+    if not em_vigor:
+        return
+    publicadas = {k for _, r in regs if (janela_oferta(r)[0] or date.min) >= em_vigor for k in chaves_da_linha(r)}
+    problemas = defaultdict(list)
+    for ln, r in regs:
+        desde, acaba = janela_oferta(r)
+        if texto(r.get("regra_tar_seguinte")).lower() != "preco_publicado" or (desde or date.min) >= em_vigor \
+                or (acaba and acaba < max(em_vigor, HOJE)) or publicadas.issuperset(chaves_da_linha(r)):
+            continue
+        falta = ("sem oferta_desde" if vazio(r.get("oferta_desde")) else
+                 f"com oferta_desde a {desde:%d/%m/%Y}" if desde else "com uma oferta_desde que não é data")
+        problemas[("erro", f"{texto(r.get('Comercializador'))}: preco_publicado {falta} — para o simulador ainda é o preço "
+                           f"antigo: aplica-lhe a diferença das TAR e mostra \"Estimativa\". A linha do preço novo tem de ter "
+                           f"oferta_desde = {em_vigor:%d/%m/%Y}")].append(ln)
+    agrupar(problemas, rel, aba)
+
+
 def ver_duplicados(regs, chaves_da_linha, rel, aba, nome_de, descr_chave):
     """A mesma chave duas vezes com datas de oferta que se sobrepõem: os simuladores mostram as duas.
     Um erro por tarifário (copiar um tarifário inteiro repete todas as chaves)."""
@@ -950,6 +993,8 @@ def validar_gas(folhas):
     if ABA_GAS in ok:
         regs = ok[ABA_GAS][1]
         ver_linhas_gas(regs, rel, constantes if "Constantes" in ok else defaultdict(lambda: 0))
+        ver_preco_publicado(regs, data_das_tar_novas([r for _, r in ok["Constantes"][1]] if "Constantes" in ok else []),
+                            chaves_gas, rel, ABA_GAS)
         ver_duplicados(regs, chaves_gas, rel, ABA_GAS, nome_gas, descr_gas)
         ver_intervalos(regs, chaves_gas, rel, ABA_GAS, nome_gas, descr_gas)
         ver_janelas_misturadas(regs, rel, ABA_GAS, "Comercializador", "Nome_Tarifa_G")
@@ -1134,8 +1179,9 @@ def ver_escaloes_dual(regs, rel, v1):
                                 f"outros a oferta não aparece")
 
 
-def validar_dual(cab, regs_brutos, avisos_leitura=()):
-    """cab, regs_brutos: o resultado de ler_csv_dual (linha, registo, n.º de campos)."""
+def validar_dual(cab, regs_brutos, avisos_leitura=(), em_vigor=None):
+    """cab, regs_brutos: o resultado de ler_csv_dual (linha, registo, n.º de campos). em_vigor: a data das TAR novas da
+    eletricidade (data_das_tar_novas), ou None se não houver."""
     rel = Relatorio()
     for a in avisos_leitura:
         rel.aviso(ABA_DUAL, a)
@@ -1153,6 +1199,7 @@ def validar_dual(cab, regs_brutos, avisos_leitura=()):
         return rel
     v1 = ver_linhas_dual(cab, regs_brutos, rel)
     regs = [(ln, r) for ln, r, n in regs_brutos if n <= len(cab) and not vazio(r.get("Nome_Tarifa_Dual"))]
+    ver_preco_publicado(regs, em_vigor, chaves_dual, rel, ABA_DUAL)
     ver_duplicados(regs, chaves_dual, rel, ABA_DUAL, nome_dual, descr_dual)
     ver_intervalos(regs, chaves_dual, rel, ABA_DUAL, nome_dual, descr_dual)
     ver_janelas_misturadas(regs, rel, ABA_DUAL, "Comercializador", "Nome_Tarifa_Dual")
@@ -1181,6 +1228,8 @@ def main():
     p = argparse.ArgumentParser(description="Valida a BD do simulador de gás natural (xlsx) e o CSV dos tarifários dual.")
     p.add_argument("--gas", default=FICHEIRO_GAS, help="xlsx do gás (por omissão, o do repositório)")
     p.add_argument("--dual", default=FICHEIRO_DUAL, help="Tarifarios_Dual.csv (por omissão, o do repositório)")
+    p.add_argument("--constantes", default=FICHEIRO_CONSTANTES_ELEC,
+                   help="Constantes.csv da eletricidade, com a data das TAR novas que o Dual usa (por omissão, o do repositório)")
     p.add_argument("--so-gas", dest="so_gas", action="store_true", help="validar só o xlsx do gás")
     p.add_argument("--so-dual", dest="so_dual", action="store_true", help="validar só o CSV dual")
     p.add_argument("--so-avisar", dest="so_avisar", action="store_true", help="reportar tudo mas sair sempre com 0")
@@ -1198,7 +1247,14 @@ def main():
     if not args.so_gas:
         print(f"\nvalidar_tarifarios_gas_dual — dual: {os.path.basename(args.dual)}")
         cab, regs, avisos = ler_csv_dual(args.dual)
-        rel_dual = validar_dual(cab, regs, avisos)
+        em_vigor = None
+        try:
+            with open(args.constantes, encoding="utf-8-sig", newline="") as f:
+                em_vigor = data_das_tar_novas(csv.DictReader(f))
+        except OSError:
+            avisos.append("não se encontra o Constantes.csv da eletricidade, com a data das TAR novas: as linhas com "
+                          "preco_publicado ficam por conferir")
+        rel_dual = validar_dual(cab, regs, avisos, em_vigor)
         print(rel_dual.texto())
         rels.append(rel_dual)
     rel = juntar(*rels)
