@@ -1,50 +1,53 @@
 {
  "agora": {
-  "consumo_mw": 5214.1,
+  "consumo_mw": 4829.1,
   "fontes_mw": {
-   "baterias_consumo": 11.2,
+   "baterias_consumo": 11.0,
    "baterias_injecao": 0.0,
-   "biomassa": 306.7,
-   "bombagem": 1183.8,
+   "biomassa": 307.9,
+   "bombagem": 1573.7,
    "carvao": 0.0,
-   "eolica": 1776.2,
+   "eolica": 2138.2,
    "exportacao": 0.0,
-   "gas_ciclo_combinado": 584.5,
-   "gas_cogeracao": 65.2,
-   "hidrica": 503.6,
-   "importacao": 3169.7,
+   "gas_ciclo_combinado": 403.2,
+   "gas_cogeracao": 64.9,
+   "hidrica": 246.6,
+   "importacao": 3249.8,
    "ondas": 0.0,
    "outra_termica": 10.0,
    "solar": 0.0
   },
-  "hora": "01:15",
-  "perc_renovavel": 79.68
+  "hora": "02:00",
+  "perc_renovavel": 84.92
  },
  "completo": false,
  "data": "2027-01-01",
  "dias_atraso": 0,
  "e_hoje": true,
  "fonte": "REN Data Hub",
- "gerado_em": "2027-01-01T01:27:19+00:00",
+ "gerado_em": "2027-01-01T02:17:39+00:00",
  "horas": [
   "00:00",
   "00:15",
   "00:30",
   "00:45",
   "01:00",
-  "01:15"
+  "01:15",
+  "01:30",
+  "01:45",
+  "02:00"
  ],
  "interval_minutes": 15,
- "intervalos": 6,
+ "intervalos": 9,
  "intervalos_no_ficheiro": 96,
  "resumo": {
-  "consumo_gwh": 8.15,
-  "perc_renovavel": 80.33,
-  "pico_consumo_hora": "00:30",
-  "pico_consumo_mw": 5546.5,
-  "producao_nac_gwh": 4.86,
-  "renovavel_gwh": 3.91,
-  "saldo_importador_gwh": 4.65
+  "consumo_gwh": 12.03,
+  "perc_renovavel": 81.37,
+  "pico_consumo_hora": "00:15",
+  "pico_consumo_mw": 5649.0,
+  "producao_nac_gwh": 7.34,
+  "renovavel_gwh": 5.98,
+  "saldo_importador_gwh": 7.17
  },
  "series_mw": {
   "baterias_consumo": [
@@ -53,7 +56,10 @@
    0.0,
    0.0,
    8.4,
-   11.2
+   11.5,
+   6.4,
+   6.0,
+   11.0
   ],
   "baterias_injecao": [
    0.5,
@@ -61,6 +67,9 @@
    0.6,
    9.8,
    8.0,
+   0.0,
+   0.0,
+   0.0,
    0.0
   ],
   "biomassa": [
@@ -69,17 +78,26 @@
    309.2,
    307.9,
    305.1,
-   306.7
+   306.7,
+   304.5,
+   305.9,
+   307.9
   ],
   "bombagem": [
    317.3,
    534.4,
    922.2,
    1221.9,
-   1225.8,
-   1183.8
+   1198.2,
+   1216.3,
+   1363.8,
+   1497.5,
+   1573.7
   ],
   "carvao": [
+   0.0,
+   0.0,
+   0.0,
    0.0,
    0.0,
    0.0,
@@ -88,22 +106,31 @@
    0.0
   ],
   "consumo": [
-   5519.2,
+   5649.0,
    5546.5,
    5539.4,
    5485.9,
-   5290.0,
-   5214.1
+   5492.1,
+   5403.7,
+   5325.3,
+   4835.6,
+   4829.1
   ],
   "eolica": [
-   1668.1,
+   1797.2,
    1828.4,
    1870.0,
    1864.7,
-   1758.3,
-   1776.2
+   1877.8,
+   1922.0,
+   2047.4,
+   2069.1,
+   2138.2
   ],
   "exportacao": [
+   0.0,
+   0.0,
+   0.0,
    0.0,
    0.0,
    0.0,
@@ -116,34 +143,49 @@
    533.6,
    521.6,
    548.4,
-   590.2,
-   584.5
+   589.6,
+   594.4,
+   563.2,
+   442.5,
+   403.2
   ],
   "gas_cogeracao": [
-   66.4,
+   67.0,
    66.9,
    66.2,
    66.0,
-   65.3,
-   65.2
+   65.8,
+   65.7,
+   65.2,
+   65.1,
+   64.9
   ],
   "hidrica": [
    532.1,
    458.6,
    474.6,
    498.8,
-   532.8,
-   503.6
+   519.1,
+   424.3,
+   312.4,
+   247.5,
+   246.6
   ],
   "importacao": [
    2677.2,
    2879.2,
    3216.8,
    3407.2,
-   3260.0,
-   3169.7
+   3328.0,
+   3313.6,
+   3397.6,
+   3206.1,
+   3249.8
   ],
   "ondas": [
+   0.0,
+   0.0,
+   0.0,
    0.0,
    0.0,
    0.0,
@@ -157,9 +199,15 @@
    10.0,
    10.4,
    10.3,
+   10.0,
+   10.3,
+   10.0,
    10.0
   ],
   "solar": [
+   0.0,
+   0.0,
+   0.0,
    0.0,
    0.0,
    0.0,
