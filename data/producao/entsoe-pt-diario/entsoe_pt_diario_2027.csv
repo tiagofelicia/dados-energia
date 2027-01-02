@@ -1,0 +1,2 @@
+﻿dia,data_iso,biomassa_gwh,gas_gwh,carvao_gwh,petroleo_gwh,residuos_gwh,outras_gwh,outras_renov_gwh,hidrica_fio_gwh,hidrica_albufeira_gwh,bombagem_producao_gwh,bombagem_consumo_gwh,eolica_terra_gwh,eolica_mar_gwh,solar_gwh,ondas_gwh,baterias_descarga_gwh,baterias_carga_gwh,consumo_centrais_gwh,outros_tipos_gwh,consumo_gwh,importacao_gwh,exportacao_gwh,horas_producao,horas_consumo,horas_trocas
+01/01/2027,2027-01-01,7.519,13.451,0.000,,,0.240,,6.316,1.053,3.861,47.092,82.502,0.374,4.922,,,,0.165,,135.468,62.796,0.000,24,24,24
