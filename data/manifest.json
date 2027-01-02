@@ -1201,7 +1201,7 @@
    "url": "https://dados.tiagofelicia.pt/data/mapas/precos_qh/"
   },
   {
-   "bytes": 5631382,
+   "bytes": 5631387,
    "cadencia": "3x/dia",
    "caminho": "data/mapas/producao/",
    "descricao": "Produção diária por país e tecnologia (GWh) e quota renovável, para 28 países, desde 2026-01.",
@@ -2493,7 +2493,7 @@
    "url": "https://dados.tiagofelicia.pt/data/regulado/"
   }
  ],
- "gerado_em": "2027-01-02T10:17:51+00:00",
+ "gerado_em": "2027-01-02T10:21:59+00:00",
  "grupos": {
   "agregados": "Séries pré-calculadas",
   "emissoes": "Emissões",
@@ -2525,7 +2525,7 @@
  "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
  "repositorio": "https://github.com/tiagofelicia/dados-energia",
  "totais": {
-  "bytes": 659417646,
+  "bytes": 659417651,
   "datasets": 83,
   "ficheiros": 2647
  }
